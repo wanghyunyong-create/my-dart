@@ -380,10 +380,17 @@ class MyDartHandler(BaseHTTPRequestHandler):
                 if api_key:
                     c_payload = fetch_dart.collect_company(api_key, new_comp, DATA_DIR / "raw_dart")
                 else:
-                    prices = fetch_dart.fetch_naver_weekly_prices(sc, years=3)
+                    prices = fetch_dart.fetch_naver_weekly_prices(sc, years=5)
+                    market, researches = fetch_dart.fetch_naver_stock_market(sc)
                     c_payload = {
                         "company": new_comp,
+                        "profile": {},
+                        "market": market,
+                        "shares": {},
+                        "disclosures": [],
+                        "researches": researches,
                         "quarters": [],
+                        "quarters_20": [],
                         "quarters_12": [],
                         "earnings_dates": {},
                         "prices": prices,

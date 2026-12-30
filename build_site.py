@@ -130,7 +130,7 @@ def build_site(out_dir: Path, repo_slug: str = "") -> None:
     (out_dir / "data").mkdir(parents=True, exist_ok=True)
 
     # 정적 에셋 복사
-    for fname in ("index.html", "styles.css", "app.js"):
+    for fname in ("index.html", "styles.css", "charts.js", "app.js"):
         src = STATIC_DIR / fname
         if src.exists():
             shutil.copy2(src, out_dir / fname)
