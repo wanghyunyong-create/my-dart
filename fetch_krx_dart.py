@@ -204,38 +204,45 @@ def _extract_multi_accounts(rows: list[dict[str, Any]]) -> dict[str, dict[str, d
     return result
 
 
-def fetch_multi_period_batch(
+def fetch_multi_periods_parallel(
     api_key: str,
     corp_codes: list[str],
-    bsns_year: int,
-    reprt_code: str,
-) -> dict[str, dict[str, Any]]:
+    period_specs: list[tuple[str, int, str]],
+) -> dict[str, dict[str, dict[str, Any]]]:
+    """여러 시점(연간 + 분기들)의 100개 기업 배치를 단일 스레드풀(14 workers)로 고속 병렬 수집합니다."""
     batches = [corp_codes[i : i + 100] for i in range(0, len(corp_codes), 100)]
-    merged: dict[str, dict[str, Any]] = {}
+    results: dict[str, dict[str, dict[str, Any]]] = {tag: {} for tag, _, _ in period_specs}
+    jobs = [(tag, yr, rc, b) for tag, yr, rc in period_specs for b in batches]
 
-    def _run_batch(batch: list[str]) -> dict[str, dict[str, Any]]:
+    def _run_job(tag: str, yr: int, rc: str, batch: list[str]) -> tuple[str, dict[str, dict[str, Any]]]:
         try:
             res = fetch_dart.dart_get_json(
                 "fnlttMultiAcnt.json",
                 api_key,
                 {
                     "corp_code": ",".join(batch),
-                    "bsns_year": str(bsns_year),
-                    "reprt_code": reprt_code,
+                    "bsns_year": str(yr),
+                    "reprt_code": rc,
                 },
-                timeout=22,
+                timeout=16,
             )
             if res.get("status") == "000" and res.get("list"):
-                return _extract_multi_accounts(res["list"])
+                return tag, _extract_multi_accounts(res["list"])
         except Exception:
             pass
-        return {}
+        return tag, {}
 
-    with ThreadPoolExecutor(max_workers=6) as pool:
-        futs = [pool.submit(_run_batch, b) for b in batches]
+    done = 0
+    total = len(jobs)
+    with ThreadPoolExecutor(max_workers=14) as pool:
+        futs = [pool.submit(_run_job, tag, yr, rc, b) for tag, yr, rc, b in jobs]
         for fut in as_completed(futs):
-            merged.update(fut.result())
-    return merged
+            tag, parsed = fut.result()
+            results[tag].update(parsed)
+            done += 1
+            if done % 25 == 0 or done == total:
+                print(f"[KRX-DART] 배치 진행 {done}/{total} 완료", flush=True)
+    return results
 
 
 def _safe_pct(num: float | None, den: float | None) -> float | None:
@@ -288,14 +295,19 @@ def collect_all_krx_dart(today: dt.date | None = None) -> dict[str, Any]:
             q_targets = [(1, "11013"), (2, "11012"), (3, "11014")]
 
     print(
-        f"[KRX-DART] 2/3 전 종목 다중회사 주요계정 배치 수집 중 "
+        f"[KRX-DART] 2/3 전 종목 다중회사 주요계정 통합 병렬 수집 중 "
         f"(연간 {ann_year} [3개년] + {q_year} 분기 {[q for q,_ in q_targets]})...",
         flush=True,
     )
-    annual_batch = fetch_multi_period_batch(api_key, corp_codes, ann_year, "11011")
-    q_batches: dict[int, dict[str, dict[str, Any]]] = {}
+    period_specs: list[tuple[str, int, str]] = [("annual", ann_year, "11011")]
     for q_num, rc in q_targets:
-        q_batches[q_num] = fetch_multi_period_batch(api_key, corp_codes, q_year, rc)
+        period_specs.append((f"q{q_num}", q_year, rc))
+
+    all_batches = fetch_multi_periods_parallel(api_key, corp_codes, period_specs)
+    annual_batch = all_batches.get("annual") or {}
+    q_batches: dict[int, dict[str, dict[str, Any]]] = {
+        q_num: (all_batches.get(f"q{q_num}") or {}) for q_num, _ in q_targets
+    }
 
     print(f"[KRX-DART] 3/3 전 종목 시계열(연간 3개년 + 최대 7개 분기 + TTM) 집계 중...", flush=True)
 

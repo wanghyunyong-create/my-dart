@@ -556,7 +556,8 @@ def fetch_single_report(
     for fs_div in ("CFS", "OFS"):
         cache_file = cache_dir / f"{corp_code}_{year}_{reprt_code}_{fs_div}.json"
         legacy_file = cache_dir / f"{corp_code}_{year}_{reprt_code}.json" if fs_div == "CFS" else None
-        if year < cur_year - 1:
+        is_settled_past = (year < cur_year - 1) or (year == cur_year - 1 and quarter in (1, 2, 3))
+        if is_settled_past:
             for cf in (cache_file, legacy_file):
                 if cf and cf.exists():
                     try:
