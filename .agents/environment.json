@@ -1,0 +1,9 @@
+{
+  "install": "python3 -m py_compile fetch_dart.py fetch_krx_dart.py fetch_industry_trade.py briefing.py build_site.py server.py && python3 build_site.py --out site --repo wanghyunyong-create/my-dart",
+  "terminals": [
+    {
+      "name": "Preview Server",
+      "command": "python3 -m http.server 8765 --directory site"
+    }
+  ]
+}

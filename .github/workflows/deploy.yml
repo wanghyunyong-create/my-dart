@@ -5,6 +5,8 @@ on:
     branches: ["main"]
     paths-ignore:
       - "README.md"
+      - "AGENTS.md"
+      - ".agents/**"
   schedule:
     # 매일 오전 07:30 KST (UTC 22:30)
     - cron: "30 22 * * *"
