@@ -33,6 +33,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     env:
       TZ: Asia/Seoul
     steps:
@@ -44,14 +45,25 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Restore DART raw cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            data/raw_dart
+            data/corp_code_map.json
+            data/corp_list.json
+          key: dart-raw-v1-${{ hashFiles('config.json') }}
+          restore-keys: |
+            dart-raw-v1-
+
       - name: Fetch latest DART data and build static site
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
         run: |
           if [ "${{ github.event.inputs.skip_fetch }}" = "true" ]; then
-            python3 build_site.py --out site --repo "${{ github.repository }}"
+            python3 -u build_site.py --out site --repo "${{ github.repository }}"
           else
-            python3 build_site.py --fetch --with-briefings --briefing-quarters 2 --out site --repo "${{ github.repository }}"
+            python3 -u build_site.py --fetch --with-briefings --briefing-quarters 2 --out site --repo "${{ github.repository }}"
           fi
 
       - name: Commit updated data snapshot
