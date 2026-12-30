@@ -1177,8 +1177,10 @@ html[data-theme="dark"] .feed-badge.cat-memo {
   font-weight: 800;
   color: var(--text-main);
   display: flex;
-  align-items: center;
+  align-items: baseline;
   gap: 6px;
+  flex-wrap: wrap;
+  word-break: keep-all;
 }
 
 .b-card-unit {

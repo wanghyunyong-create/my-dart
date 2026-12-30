@@ -394,8 +394,8 @@
       return;
     }
 
-    const W = 720;
-    const H = 250;
+    const W = Math.max(300, Math.round(container.clientWidth || 680));
+    const H = Math.max(190, Math.round(container.clientHeight || 250));
     const hasRight =
       lines.some((l) => l.axis === "right") || bars.some((b) => b.axis === "right");
     const padL = 56;
@@ -470,7 +470,7 @@
     const step = plotW / n;
     const xCenter = (i) => padL + step * i + step / 2;
 
-    let svg = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">`;
+    let svg = `<svg viewBox="0 0 ${W} ${H}">`;
 
     // Gridlines & Y labels
     for (let g = 0; g <= 4; g++) {
@@ -670,8 +670,8 @@
     const levels = [0, 0.25, 0.5, 0.75, 1.0].map((r) => Number((lo + span * r).toFixed(2)));
     const bandColors = ["#2bb6a3", "#7bc950", "#eab308", "#f97316", "#ec4899"];
 
-    const W = 740;
-    const H = 265;
+    const W = Math.max(320, Math.round(container.clientWidth || 720));
+    const H = Math.max(210, Math.round((container.clientHeight || 280) - 26));
     const padL = 62;
     const padR = 20;
     const padT = 18;
@@ -692,7 +692,7 @@
     const xOf = (i) => padL + (i / Math.max(1, timeline.length - 1)) * plotW;
     const yOf = (v) => padT + plotH - ((v - yMin) / Math.max(1, yMax - yMin)) * plotH;
 
-    let svg = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">`;
+    let svg = `<svg viewBox="0 0 ${W} ${H}">`;
     for (let g = 0; g <= 4; g++) {
       const gy = padT + (g / 4) * plotH;
       const gv = yMax - (g / 4) * (yMax - yMin);
@@ -794,8 +794,8 @@
           { label: "영업이익", start: 0, end: op, color: "#34d399", base: true },
         ];
 
-    const W = 320;
-    const H = 175;
+    const W = Math.max(240, Math.round(container.clientWidth || 320));
+    const H = Math.max(155, Math.round(container.clientHeight || 175));
     const padL = 46;
     const padR = 10;
     const padT = 18;
@@ -813,7 +813,7 @@
     const st = plotW / steps.length;
     const bw = Math.min(34, st * 0.58);
 
-    let svg = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">`;
+    let svg = `<svg viewBox="0 0 ${W} ${H}">`;
     for (let g = 0; g <= 3; g++) {
       const gy = padT + (g / 3) * plotH;
       const gv = mx - (g / 3) * (mx - mn);
@@ -922,8 +922,8 @@
       ];
     }
 
-    const W = 660;
-    const H = 235;
+    const W = Math.max(300, Math.round(container.clientWidth || 620));
+    const H = Math.max(195, Math.round(container.clientHeight || 235));
     const padL = 58;
     const padR = 18;
     const padT = 22;
@@ -941,7 +941,7 @@
     const st = plotW / bars.length;
     const bw = Math.min(64, st * 0.52);
 
-    let svg = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">`;
+    let svg = `<svg viewBox="0 0 ${W} ${H}">`;
     for (let g = 0; g <= 4; g++) {
       const gy = padT + (g / 4) * plotH;
       const gv = mx - (g / 4) * (mx - mn);
@@ -1005,8 +1005,8 @@
     const vis = enriched.filter((p) => new Date(p.date).getTime() >= cutoff);
     const data = vis.length >= 4 ? vis : enriched.slice(-52);
 
-    const W = 740;
-    const H = 285;
+    const W = Math.max(320, Math.round(container.clientWidth || 720));
+    const H = Math.max(230, Math.round(container.clientHeight || 285));
     const padL = 60;
     const padR = 18;
     const padT = 18;
@@ -1045,7 +1045,7 @@
     const xOf = (i) => padL + (i / Math.max(1, data.length - 1)) * plotW;
     const yOf = (v) => padT + priceH - ((v - minP) / (maxP - minP)) * priceH;
 
-    let svg = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">`;
+    let svg = `<svg viewBox="0 0 ${W} ${H}">`;
     for (let g = 0; g <= 4; g++) {
       const gy = padT + (g / 4) * priceH;
       const gv = maxP - (g / 4) * (maxP - minP);
