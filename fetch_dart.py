@@ -21,6 +21,7 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 import zipfile
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any
 
@@ -110,11 +111,21 @@ def http_get(url: str, params: dict[str, Any] | None = None, timeout: int = 30) 
         return resp.read()
 
 
-def dart_get_json(endpoint: str, api_key: str, params: dict[str, Any]) -> dict[str, Any]:
+def dart_get_json(endpoint: str, api_key: str, params: dict[str, Any], timeout: int = 12) -> dict[str, Any]:
     full_params = dict(params)
     full_params["crtfc_key"] = api_key
-    raw = http_get(f"{DART_API_BASE}/{endpoint}", full_params, timeout=30)
+    raw = http_get(f"{DART_API_BASE}/{endpoint}", full_params, timeout=timeout)
     return json.loads(raw.decode("utf-8", errors="replace"))
+
+
+def check_dart_reachable(api_key: str, sample_corp_code: str = "00126380") -> bool:
+    """OpenDART API가 현재 네트워크에서 응답하는지 빠르게 확인합니다."""
+    try:
+        res = dart_get_json("company.json", api_key, {"corp_code": sample_corp_code}, timeout=8)
+        return isinstance(res, dict) and "status" in res
+    except Exception as exc:
+        print(f"[경고] OpenDART 연결 확인 실패({exc}) — 기존 실적 캐시를 유지합니다.", file=sys.stderr, flush=True)
+        return False
 
 
 def load_config() -> dict[str, Any]:
@@ -467,6 +478,7 @@ def collect_company(
     end_year = today.year
 
     raw_reports: dict[tuple[int, int], dict[str, Any]] = {}
+    targets: list[tuple[int, int]] = []
     for y in range(start_year, end_year + 1):
         for q in (1, 2, 3, 4):
             if y == today.year:
@@ -478,12 +490,24 @@ def collect_company(
                     continue
                 if q == 4:
                     continue
-            try:
-                res = fetch_single_report(api_key, corp_code, y, q, cache_dir)
-                if res.get("status") == "000" and res.get("list"):
-                    raw_reports[(y, q)] = res
-            except Exception:
-                continue
+            targets.append((y, q))
+
+    def _fetch_one(yq: tuple[int, int]) -> tuple[tuple[int, int], dict[str, Any] | None]:
+        y, q = yq
+        try:
+            res = fetch_single_report(api_key, corp_code, y, q, cache_dir)
+            if res.get("status") == "000" and res.get("list"):
+                return yq, res
+        except Exception:
+            pass
+        return yq, None
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        futs = [pool.submit(_fetch_one, yq) for yq in targets]
+        for fut in as_completed(futs):
+            yq, res = fut.result()
+            if res is not None:
+                raw_reports[yq] = res
 
     cur_data: dict[tuple[int, int], dict[str, dict[str, int | None]]] = {}
     rcept_map: dict[tuple[int, int], str] = {}
@@ -595,11 +619,6 @@ def collect_company(
     for row in quarters_out:
         row["announcement_date"] = earnings_dates.get(row["period"], "")
 
-    try:
-        prices = fetch_naver_weekly_prices(stock_code, years=3)
-    except Exception:
-        prices = []
-
     return {
         "company": company,
         "quarters": quarters_out[-16:],
@@ -659,7 +678,13 @@ def fetch_all(force_prices_only: bool = False) -> dict[str, Any]:
             "DART_API_KEY를 찾지 못했습니다. 이 폴더의 .env 파일에 DART_API_KEY=발급받은키 형식으로 넣어 주세요."
         )
 
-    corp_map = get_corp_code_map(api_key)
+    if not force_prices_only and api_key:
+        sample_cc = next((c.get("corp_code") for c in cfg["companies"] if c.get("corp_code")), "00126380")
+        if not check_dart_reachable(api_key, sample_cc):
+            force_prices_only = True
+
+    needs_corp_map = any(not c.get("corp_code") for c in cfg["companies"])
+    corp_map = get_corp_code_map(api_key) if (needs_corp_map and not force_prices_only) else {}
     all_rows_12: list[dict[str, Any]] = []
     companies_payload: dict[str, Any] = {}
 
@@ -669,25 +694,37 @@ def fetch_all(force_prices_only: bool = False) -> dict[str, Any]:
             comp["corp_code"] = corp_map[sc]
 
         if force_prices_only:
+            print(f"[주가 갱신] {comp['name']} ({sc}) 조회 중...", flush=True)
             try:
                 prices = fetch_naver_weekly_prices(sc, years=3)
             except Exception:
                 prices = []
             prev = (existing.get("companies") or {}).get(sc, {})
             prev["company"] = comp
-            prev["prices"] = prices
+            if prices:
+                prev["prices"] = prices
+            else:
+                prev.setdefault("prices", [])
             prev.setdefault("quarters", [])
             prev.setdefault("quarters_12", [])
             prev.setdefault("earnings_dates", {})
             prev["updated_at"] = dt.datetime.now().isoformat(timespec="seconds")
             companies_payload[sc] = prev
             (DATA_DIR / f"stock_prices_{sc}.json").write_text(
-                json.dumps(prices, ensure_ascii=False, indent=2), encoding="utf-8"
+                json.dumps(prev["prices"], ensure_ascii=False, indent=2), encoding="utf-8"
             )
             continue
 
-        print(f"[수집] {comp['name']} ({sc}) 연결 재무제표·잠정실적·주가 조회 중...")
+        print(f"[수집] {comp['name']} ({sc}) 연결 재무제표·잠정실적·주가 조회 중...", flush=True)
         payload = collect_company(api_key, comp, cache_dir)
+        prev_existing = (existing.get("companies") or {}).get(sc, {})
+        if not payload.get("quarters_12") and prev_existing.get("quarters_12"):
+            print(f"[보존] {comp['name']} ({sc}) DART 응답 없음 — 기존 실적 유지", file=sys.stderr, flush=True)
+            payload["quarters"] = prev_existing.get("quarters", [])
+            payload["quarters_12"] = prev_existing.get("quarters_12", [])
+            payload["earnings_dates"] = prev_existing.get("earnings_dates", {})
+        if not payload.get("prices") and prev_existing.get("prices"):
+            payload["prices"] = prev_existing.get("prices", [])
         companies_payload[sc] = payload
         all_rows_12.extend(payload["quarters_12"])
         save_csv(DATA_DIR / f"financials_{sc}.csv", payload["quarters_12"])
