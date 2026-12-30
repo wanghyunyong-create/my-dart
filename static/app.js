@@ -32,6 +32,7 @@
       { id: "bands", label: "PBR · PER · PSR 밴드" },
       { id: "pershare", label: "주당지표 · 멀티플" },
     ],
+    trade: [],
     stock: [
       { id: "price", label: "주가 · 이동평균 · 수익률" },
       { id: "dividend", label: "배당 · 자사주" },
@@ -100,6 +101,9 @@
   // Company Workspace Controls
   let feedVisible = loadJson(LS_KEYS.FEED_OPEN, true);
   let companyFeedFilter = "all";
+  let reportSubFilter = "all"; // all | company | industry
+  let selectedHsCode = "";
+  let tradeRangeMonths = 24; // 12 | 24
   let activeTab = "summary";
   let activeSubTab = "";
   let aggMode = "ttm"; // ttm | q | y
@@ -900,6 +904,57 @@
   /* ==========================================================================
      Left Sub-Pane: Company Feed (Disclosures + Broker Reports + Earnings Briefings + Memos)
      ========================================================================== */
+  function getIndustryReportsForCompany(comp) {
+    if (Array.isArray(comp.industry_reports) && comp.industry_reports.length) {
+      return comp.industry_reports;
+    }
+    const pool = appData?.industry_reports_pool || [];
+    if (!pool.length) return [];
+    const nm = (comp.company?.name || "").toLowerCase();
+    const sectorTxt = `${comp.company?.sector || ""} ${comp.sector_profile?.industry_label || ""}`.toLowerCase();
+    const kwHints = [
+      { match: /반도체|웨이퍼|소부장|메모리|장비/, cats: ["반도체"], kws: ["반도체", "hbm", "메모리"] },
+      { match: /자동차|차량|전장|모빌리티|타이어/, cats: ["자동차"], kws: ["자동차", "전기차", "부품"] },
+      { match: /식품|음식|제과|라면|음료|주류/, cats: ["음식료"], kws: ["음식료", "식품", "라면", "k-푸드"] },
+      { match: /화장품|뷰티|화학|소재/, cats: ["화장품", "석유화학"], kws: ["화장품", "뷰티", "화학"] },
+      { match: /제약|바이오|의약|헬스/, cats: ["제약", "바이오"], kws: ["제약", "바이오", "신약"] },
+      { match: /증권|투자/, cats: ["증권", "금융"], kws: ["증권", "브로커리지"] },
+      { match: /보험|화재|생명/, cats: ["보험", "금융"], kws: ["보험", "손해보험"] },
+      { match: /금융|은행|지주/, cats: ["금융", "은행", "지주회사"], kws: ["금융", "밸류업", "은행"] },
+      { match: /엔터|미디어|콘텐츠|방송|음반/, cats: ["미디어"], kws: ["엔터", "콘서트", "미디어", "k-pop"] },
+      { match: /게임|소프트웨어/, cats: ["게임", "IT"], kws: ["게임", "ai", "소프트웨어"] },
+      { match: /조선|해운/, cats: ["조선", "해운"], kws: ["조선", "해운"] },
+      { match: /건설|건축|인프라/, cats: ["건설"], kws: ["건설", "인프라"] },
+      { match: /철강|금속|비철/, cats: ["철강금속"], kws: ["철강", "금속"] },
+      { match: /에너지|전력|가스|유틸리티|배터리|전기장비/, cats: ["에너지", "유틸리티", "전기전자"], kws: ["전력", "에너지", "배터리"] },
+    ];
+    const matchedCats = new Set();
+    const matchedKws = new Set();
+    if (nm.length >= 2) matchedKws.add(nm);
+    kwHints.forEach((h) => {
+      if (h.match.test(sectorTxt) || h.match.test(nm)) {
+        h.cats.forEach((c) => matchedCats.add(c));
+        h.kws.forEach((k) => matchedKws.add(k));
+      }
+    });
+    if (!matchedCats.size) return [];
+    const scored = [];
+    pool.forEach((r) => {
+      let sc = 0;
+      if (matchedCats.has(r.category)) sc += 2;
+      const tl = (r.title || "").toLowerCase();
+      for (const kw of matchedKws) {
+        if (tl.includes(kw)) {
+          sc += 1;
+          break;
+        }
+      }
+      if (sc > 0) scored.push({ sc, r });
+    });
+    scored.sort((a, b) => b.sc - a.sc || (b.r.date || "").localeCompare(a.r.date || ""));
+    return scored.slice(0, 12).map((x) => x.r);
+  }
+
   function collectFeedItemsForCompany(comp) {
     const code = comp.company.stock_code;
     const name = comp.company.name;
@@ -921,10 +976,11 @@
       });
     });
 
-    // 2. Naver Securities Research Reports
+    // 2A. Company Research Reports
     (comp.researches || []).forEach((r) => {
       items.push({
         type: "report",
+        subType: "company",
         badge: "기업리포트",
         badgeCls: "cat-report",
         date: r.date,
@@ -934,6 +990,53 @@
         desc: `작성: ${r.broker || "증권사 리서치"}${r.views ? ` · 조회 ${r.views.toLocaleString("ko-KR")}` : ""}`,
         source: r.broker || "증권사 리포트",
         url: r.url,
+      });
+    });
+
+    // 2B. Industry Research Reports (Naver sector-matched)
+    getIndustryReportsForCompany(comp).forEach((r) => {
+      items.push({
+        type: "report",
+        subType: "industry",
+        badge: `산업리포트 · ${r.category || "업종"}`,
+        badgeCls: "cat-industry",
+        date: r.date,
+        code,
+        companyName: name,
+        title: r.title,
+        desc: `산업분석 · ${r.broker || "증권사 리서치"}${r.views ? ` · 조회 ${r.views.toLocaleString("ko-KR")}` : ""}`,
+        source: `${r.broker || "증권사"} · ${r.category || "산업"}`,
+        url: r.url,
+      });
+    });
+
+    // 2C. Korea Customs Service Export/Import Trend Cards
+    (comp.trade_data || []).forEach((td) => {
+      const mList = td.monthly || [];
+      if (!mList.length) return;
+      const lat = mList[mList.length - 1];
+      const latDate = `${lat.ym.slice(0, 4)}-${lat.ym.slice(4, 6)}-28`;
+      const yoyTxt =
+        lat.exp_yoy !== null && lat.exp_yoy !== undefined
+          ? ` (YoY ${lat.exp_yoy > 0 ? "+" : ""}${lat.exp_yoy}%)`
+          : "";
+      const top3 = (td.top_countries || [])
+        .slice(0, 3)
+        .map((c) => `${c.name} ${c.share_pct}%`)
+        .join(" · ");
+      items.push({
+        type: "trade",
+        badge: `수출입 · HS ${td.hs_code}`,
+        badgeCls: "cat-trade",
+        date: latDate,
+        code,
+        companyName: name,
+        hsCode: td.hs_code,
+        title: `${td.label} ${lat.label} 수출 ${C.fmtUsd(lat.exp_dlr)}${yoyTxt}`,
+        desc: `수입 ${C.fmtUsd(lat.imp_dlr)} · 무역수지 ${C.fmtUsd(lat.bal_dlr)}${top3 ? `\n상위 수출국: ${top3}` : ""}`,
+        source: "관세청 공식 수출입 (nitemtrade)",
+        jumpTab: "trade",
+        url: "",
       });
     });
 
@@ -984,6 +1087,13 @@
     document.querySelectorAll("#companyFeedTabs .feed-pill").forEach((b) => {
       b.classList.toggle("active", b.dataset.feed === companyFeedFilter);
     });
+    const rSubBar = $("feedReportSubFilter");
+    if (rSubBar) {
+      rSubBar.classList.toggle("hidden", companyFeedFilter !== "report");
+      rSubBar.querySelectorAll(".sub-chip").forEach((b) => {
+        b.classList.toggle("active", b.dataset.rsub === reportSubFilter);
+      });
+    }
 
     $("memoComposer").classList.toggle(
       "hidden",
@@ -1012,7 +1122,13 @@
     const filtered =
       companyFeedFilter === "all"
         ? allItems
-        : allItems.filter((it) => it.type === companyFeedFilter);
+        : companyFeedFilter === "report"
+          ? allItems.filter(
+              (it) =>
+                it.type === "report" &&
+                (reportSubFilter === "all" || it.subType === reportSubFilter)
+            )
+          : allItems.filter((it) => it.type === companyFeedFilter);
 
     const listEl = $("companyFeedList");
     if (!filtered.length) {
@@ -1063,6 +1179,12 @@
     listEl.querySelectorAll("[data-feedidx]").forEach((card) => {
       card.addEventListener("click", () => {
         const it = filtered[Number(card.dataset.feedidx)];
+        if (it?.jumpTab === "trade") {
+          activeTab = "trade";
+          selectedHsCode = it.hsCode || "";
+          renderCompanyAnalysisTabs(comp);
+          return;
+        }
         openInlineFeedDetail(it);
       });
     });
@@ -1150,13 +1272,16 @@
     $("exTreasuryWrap").classList.toggle("hidden", activeTab !== "valuation");
     $("aggModeGroup").classList.toggle(
       "hidden",
-      activeTab === "stock" && activeSubTab === "price"
+      activeTab === "trade" || (activeTab === "stock" && activeSubTab === "price")
     );
+    $("horizonGroup").classList.toggle("hidden", activeTab === "trade");
+    $("stockOverlayWrap").classList.toggle("hidden", activeTab === "trade");
+    $("displayModeGroup").classList.toggle("hidden", activeTab === "trade");
 
     const canvas = $("analysisCanvas");
     const series = C.buildFinancialSeries(comp, aggMode, horizonYears, exTreasury);
 
-    if (displayMode === "table" && activeTab !== "compare") {
+    if (displayMode === "table" && activeTab !== "compare" && activeTab !== "trade") {
       renderFullMetricsTableMode(canvas, comp, series);
       return;
     }
@@ -1165,6 +1290,7 @@
     else if (activeTab === "financials") renderFinancialsTab(canvas, comp, series);
     else if (activeTab === "fundamental") renderFundamentalTab(canvas, comp, series);
     else if (activeTab === "valuation") renderValuationTab(canvas, comp, series);
+    else if (activeTab === "trade") renderTradeTab(canvas, comp);
     else if (activeTab === "stock") renderStockTab(canvas, comp, series);
     else if (activeTab === "compare") renderCompareTab(canvas, comp);
   }
@@ -1399,6 +1525,21 @@
         </div>
         <div class="svg-chart-box tall" id="sumChartPbrBand"></div>
       </div>
+
+      ${
+        (comp.trade_data || []).length
+          ? `<div class="section-heading-row">
+              <span class="section-heading">연관 품목 수출입동향 (관세청 공식)</span>
+              <button type="button" class="ghost-btn" id="jumpTradeTabBtn" style="height:25px;font-size:11.5px;">상세 수출입·국가별 비중 보기 →</button>
+            </div>
+            <div class="b-card">
+              <div class="b-card-head">
+                <div class="b-card-title">HS ${esc(comp.trade_data[0].hs_code)} · ${esc(comp.trade_data[0].label)} <span class="b-card-unit">월간 USD · 수출 YoY(%)</span></div>
+              </div>
+              <div class="svg-chart-box" id="sumChartTrade"></div>
+            </div>`
+          : ""
+      }
     `;
 
     // 1. Butler Signature Stacked Performance Chart
@@ -1481,6 +1622,238 @@
 
     // 6. PBR Band
     C.renderValuationBandChart($("sumChartPbrBand"), comp, "pbr", horizonYears, exTreasury);
+
+    // 7. Compact Trade Summary Card (when HS trade data exists)
+    if ((comp.trade_data || []).length && $("sumChartTrade")) {
+      const td0 = comp.trade_data[0];
+      C.renderComboChart($("sumChartTrade"), {
+        data: (td0.monthly || []).slice(-12),
+        bars: [
+          { key: "exp_dlr", label: "수출액", color: "#5b42f3", axis: "left", kind: "usd" },
+          { key: "imp_dlr", label: "수입액", color: "#cbd5e1", axis: "left", kind: "usd" },
+        ],
+        lines: [{ key: "exp_yoy", label: "수출 YoY(%, 우)", color: "#e12d39", axis: "right", kind: "pct" }],
+        leftKind: "usd",
+        rightKind: "pct",
+      });
+      $("jumpTradeTabBtn")?.addEventListener("click", () => {
+        activeTab = "trade";
+        selectedHsCode = td0.hs_code;
+        renderCompanyAnalysisTabs(comp);
+      });
+    }
+  }
+
+  /* ---- TAB 4.5: 수출입동향 (Korea Customs Service Official nitemtrade) ---- */
+  function renderTradeTab(canvas, comp) {
+    const tradeList = comp.trade_data || [];
+    const sp = comp.sector_profile || {};
+    const note = sp.trade_note || "";
+
+    if (!tradeList.length) {
+      canvas.innerHTML = `
+        <div class="b-card" style="text-align:center;padding:42px 20px;">
+          <h3 style="font-size:15px;font-weight:800;">연관 품목 수출입동향 (HS 무역통계)</h3>
+          <p style="color:var(--text-muted);margin-top:8px;max-width:520px;margin-left:auto;margin-right:auto;line-height:1.6;">
+            ${esc(note || "이 종목에 매핑된 관세청 HS 코드 수출입 데이터가 없습니다. config.json에 hs_codes를 지정하면 자동으로 24개월 월간 수출입·국가별 비중을 수집합니다.")}
+          </p>
+          <button type="button" class="primary-sm-btn" id="jumpIndustryFeedBtn" style="margin-top:14px;">좌측 산업리포트 보기 →</button>
+        </div>
+      `;
+      $("jumpIndustryFeedBtn")?.addEventListener("click", () => {
+        feedVisible = true;
+        companyFeedFilter = "report";
+        reportSubFilter = "industry";
+        renderCompanyWorkspace();
+      });
+      return;
+    }
+
+    if (!selectedHsCode || !tradeList.some((t) => t.hs_code === selectedHsCode)) {
+      selectedHsCode = tradeList[0].hs_code;
+    }
+    const td = tradeList.find((t) => t.hs_code === selectedHsCode) || tradeList[0];
+    const mAll = td.monthly || [];
+    const mVis = tradeRangeMonths === 12 ? mAll.slice(-12) : mAll.slice(-24);
+    const latest = mAll[mAll.length - 1] || {};
+    const countries = td.top_countries || [];
+
+    const fmtYoySpan = (v) => {
+      if (v === null || v === undefined || Number.isNaN(v)) return `<span class="val-flat">—</span>`;
+      const arrow = v > 0 ? "▲" : v < 0 ? "▼" : "";
+      return `<span class="${chgClass(v)}">${arrow} ${Math.abs(v).toFixed(1)}%</span>`;
+    };
+
+    canvas.innerHTML = `
+      <div class="b-card">
+        <div class="b-card-head" style="margin-bottom:${tradeList.length > 1 ? "8px" : "0"};">
+          <div>
+            <div class="b-card-title">관세청 품목별 수출입동향 <span class="b-card-unit">(전국 · 공식 nitemtrade API)</span></div>
+            <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">HS ${esc(td.hs_code)} · ${esc(td.label)} ${td.hs_desc ? `(${esc(td.hs_desc)})` : ""}</div>
+          </div>
+          <div class="seg-group" id="tradeRangeBtns">
+            <button type="button" class="seg-btn ${tradeRangeMonths === 12 ? "active" : ""}" data-trm="12">12개월</button>
+            <button type="button" class="seg-btn ${tradeRangeMonths === 24 ? "active" : ""}" data-trm="24">24개월</button>
+          </div>
+        </div>
+        ${
+          tradeList.length > 1
+            ? `<div class="chip-check-list" id="tradeHsPills">
+                ${tradeList
+                  .map(
+                    (t) =>
+                      `<button type="button" class="pill-toggle ${t.hs_code === td.hs_code ? "active" : ""}" data-hscode="${esc(t.hs_code)}">HS ${esc(t.hs_code)} · ${esc(t.label)}</button>`
+                  )
+                  .join("")}
+              </div>`
+            : ""
+        }
+      </div>
+
+      <div class="pf-kpi-row">
+        <div class="pf-kpi-card">
+          <div class="pf-kpi-label">${esc(latest.label || "")} 월간 수출액</div>
+          <div class="pf-kpi-val">${C.fmtUsd(latest.exp_dlr)}</div>
+          <div class="pf-kpi-sub">전년 동월 대비 ${fmtYoySpan(latest.exp_yoy)}</div>
+        </div>
+        <div class="pf-kpi-card">
+          <div class="pf-kpi-label">${esc(latest.label || "")} 월간 수입액</div>
+          <div class="pf-kpi-val">${C.fmtUsd(latest.imp_dlr)}</div>
+          <div class="pf-kpi-sub">전년 동월 대비 ${fmtYoySpan(latest.imp_yoy)}</div>
+        </div>
+        <div class="pf-kpi-card">
+          <div class="pf-kpi-label">${esc(latest.label || "")} 무역수지</div>
+          <div class="pf-kpi-val ${chgClass(latest.bal_dlr)}">${C.fmtUsd(latest.bal_dlr)}</div>
+          <div class="pf-kpi-sub">${latest.bal_dlr >= 0 ? "흑자" : "적자"}</div>
+        </div>
+        <div class="pf-kpi-card">
+          <div class="pf-kpi-label">최근 12개월 누적 수출</div>
+          <div class="pf-kpi-val">${C.fmtUsd(td.rec12_exp)}</div>
+          <div class="pf-kpi-sub">직전 12M 대비 ${fmtYoySpan(td.rec12_exp_yoy)}</div>
+        </div>
+      </div>
+
+      <div class="b-card">
+        <div class="b-card-head">
+          <div class="b-card-title">월간 수출 · 수입 추이 & 수출 YoY(%)</div>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="legend-dot" style="background:#5b42f3"></span>수출액</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#cbd5e1"></span>수입액</span>
+            <span class="legend-item"><span class="legend-line" style="background:#e12d39"></span>수출 YoY(%, 우)</span>
+          </div>
+        </div>
+        <div class="svg-chart-box tall" id="tradeMainChart"></div>
+      </div>
+
+      ${
+        countries.length
+          ? `<div class="b-card">
+              <div class="b-card-head">
+                <div class="b-card-title">주요 수출국 비중 & 증감률 <span class="b-card-unit">(최근 12개월 누적 기준)</span></div>
+              </div>
+              <div class="sheet-scroll">
+                <table class="screener-table">
+                  <thead>
+                    <tr>
+                      <th class="col-left">국가</th>
+                      <th>12개월 누적 수출</th>
+                      <th class="col-left">비중</th>
+                      <th>12M YoY</th>
+                      <th>최근월(${esc(latest.label || "")}) 수출</th>
+                      <th>최근월 YoY</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${countries
+                      .map(
+                        (c) => `
+                      <tr>
+                        <td class="col-left" style="font-weight:700;">${esc(c.name)} <span style="font-size:11px;color:var(--text-muted);font-weight:500;">${esc(c.code)}</span></td>
+                        <td style="font-weight:700;">${C.fmtUsd(c.exp_12m)}</td>
+                        <td class="col-left">
+                          <span class="share-bar-track"><span class="share-bar-fill" style="width:${Math.min(100, c.share_pct)}%;"></span></span>
+                          <strong>${c.share_pct.toFixed(1)}%</strong>
+                        </td>
+                        <td>${fmtYoySpan(c.exp_12m_yoy)}</td>
+                        <td>${C.fmtUsd(c.latest_exp)}</td>
+                        <td>${fmtYoySpan(c.latest_yoy)}</td>
+                      </tr>
+                    `
+                      )
+                      .join("")}
+                  </tbody>
+                </table>
+              </div>
+            </div>`
+          : ""
+      }
+
+      <div class="b-card">
+        <div class="b-card-head">
+          <div class="b-card-title">월별 상세 수출입 표 <span class="b-card-unit">(단위: USD / 단가 $/kg)</span></div>
+        </div>
+        <div class="sheet-scroll">
+          <table class="screener-table">
+            <thead>
+              <tr>
+                <th class="col-left">연월</th>
+                <th>수출액</th>
+                <th>수출 YoY</th>
+                <th>수입액</th>
+                <th>수입 YoY</th>
+                <th>무역수지</th>
+                <th>수출단가($/kg)</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${mVis
+                .slice()
+                .reverse()
+                .map(
+                  (m) => `
+                <tr>
+                  <td class="col-left" style="font-weight:700;">${esc(m.label)}</td>
+                  <td style="font-weight:700;">${C.fmtUsd(m.exp_dlr)}</td>
+                  <td>${fmtYoySpan(m.exp_yoy)}</td>
+                  <td>${C.fmtUsd(m.imp_dlr)}</td>
+                  <td>${fmtYoySpan(m.imp_yoy)}</td>
+                  <td class="${chgClass(m.bal_dlr)}">${C.fmtUsd(m.bal_dlr)}</td>
+                  <td>${m.unit_price !== null && m.unit_price !== undefined ? `$${m.unit_price.toFixed(1)}` : "—"}</td>
+                </tr>
+              `
+                )
+                .join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      ${note ? `<div class="trade-note-box">ℹ️ ${esc(note)}</div>` : ""}
+    `;
+
+    C.renderComboChart($("tradeMainChart"), {
+      data: mVis,
+      bars: [
+        { key: "exp_dlr", label: "수출액", color: "#5b42f3", axis: "left", kind: "usd" },
+        { key: "imp_dlr", label: "수입액", color: "#cbd5e1", axis: "left", kind: "usd" },
+      ],
+      lines: [{ key: "exp_yoy", label: "수출 YoY(%, 우)", color: "#e12d39", axis: "right", kind: "pct" }],
+      leftKind: "usd",
+      rightKind: "pct",
+    });
+
+    canvas.querySelectorAll("[data-hscode]").forEach((b) => {
+      b.addEventListener("click", () => {
+        selectedHsCode = b.dataset.hscode;
+        renderTradeTab(canvas, comp);
+      });
+    });
+    canvas.querySelectorAll("[data-trm]").forEach((b) => {
+      b.addEventListener("click", () => {
+        tradeRangeMonths = Number(b.dataset.trm);
+        renderTradeTab(canvas, comp);
+      });
+    });
   }
 
   /* ---- TAB 2: 재무정보 (IS / BS / CF / YoY Waterfall) ---- */
@@ -2422,7 +2795,13 @@
       all = all.concat(collectFeedItemsForCompany(getCompany(c)));
     });
     if (globalInsightFilter !== "all") {
-      all = all.filter((it) => it.type === globalInsightFilter);
+      if (globalInsightFilter === "report_company") {
+        all = all.filter((it) => it.type === "report" && it.subType === "company");
+      } else if (globalInsightFilter === "report_industry") {
+        all = all.filter((it) => it.type === "report" && it.subType === "industry");
+      } else {
+        all = all.filter((it) => it.type === globalInsightFilter);
+      }
     }
     all.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
 
@@ -3162,6 +3541,13 @@
     document.querySelectorAll("#companyFeedTabs .feed-pill").forEach((b) => {
       b.addEventListener("click", () => {
         companyFeedFilter = b.dataset.feed;
+        const comp = getCompany();
+        if (comp) renderCompanyFeed(comp);
+      });
+    });
+    document.querySelectorAll("#feedReportSubFilter .sub-chip").forEach((b) => {
+      b.addEventListener("click", () => {
+        reportSubFilter = b.dataset.rsub;
         const comp = getCompany();
         if (comp) renderCompanyFeed(comp);
       });

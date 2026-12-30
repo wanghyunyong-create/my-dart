@@ -762,6 +762,61 @@ body.static-mode .local-only {
   flex-shrink: 0;
 }
 
+.feed-subfilter-bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-soft);
+  flex-shrink: 0;
+}
+
+.sub-chip {
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--text-sec);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sub-chip.active {
+  background: var(--bg-active-pill);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.share-bar-track {
+  display: inline-block;
+  width: 68px;
+  height: 7px;
+  border-radius: 4px;
+  background: var(--border-soft);
+  vertical-align: middle;
+  margin-right: 6px;
+  overflow: hidden;
+}
+.share-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 4px;
+}
+
+.trade-note-box {
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-soft);
+  font-size: 11.5px;
+  color: var(--text-sec);
+  line-height: 1.5;
+}
+
 .feed-pill {
   height: 26px;
   padding: 0 10px;
@@ -877,6 +932,14 @@ body.static-mode .local-only {
   background: #eeebff;
   color: #5b42f3;
 }
+.feed-badge.cat-industry {
+  background: #e6f7f5;
+  color: #0d7a6e;
+}
+.feed-badge.cat-trade {
+  background: #e8f4ff;
+  color: #0369a1;
+}
 .feed-badge.cat-briefing {
   background: #fff3e6;
   color: #d96b12;
@@ -892,6 +955,14 @@ html[data-theme="dark"] .feed-badge.cat-disclosure {
 html[data-theme="dark"] .feed-badge.cat-report {
   background: rgba(122, 102, 255, 0.22);
   color: #a799ff;
+}
+html[data-theme="dark"] .feed-badge.cat-industry {
+  background: rgba(13, 148, 136, 0.22);
+  color: #5eead4;
+}
+html[data-theme="dark"] .feed-badge.cat-trade {
+  background: rgba(2, 132, 199, 0.22);
+  color: #7dd3fc;
 }
 html[data-theme="dark"] .feed-badge.cat-briefing {
   background: rgba(217, 107, 18, 0.22);

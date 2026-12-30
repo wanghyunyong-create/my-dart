@@ -33,6 +33,7 @@ DASHBOARD_FILE = DATA_DIR / "dashboard_data.json"
 
 import briefing as briefing_mod
 import fetch_dart
+import fetch_industry_trade
 import fetch_krx_dart
 
 _krx_mem_cache: dict[str, Any] | None = None
@@ -182,6 +183,13 @@ def run_background_refresh(force: bool = False) -> None:
             fetch_dart.fetch_all(force_prices_only=True)
             with _state_lock:
                 _last_refresh_error = "DART_API_KEY를 찾지 못했습니다. .env 파일 또는 ~/.zshrc에 키를 설정한 뒤 새로고침해 주세요."
+        if DASHBOARD_FILE.exists():
+            try:
+                dash_cur = json.loads(DASHBOARD_FILE.read_text(encoding="utf-8"))
+                fetch_industry_trade.enrich_dashboard(dash_cur, fetch_trade=True)
+                DASHBOARD_FILE.write_text(json.dumps(dash_cur, ensure_ascii=False, indent=2), encoding="utf-8")
+            except Exception as exc:
+                print(f"[산업리포트/수출입 경고] {exc}", file=sys.stderr, flush=True)
         with _state_lock:
             _last_refresh_at = dt.datetime.now().isoformat(timespec="seconds")
     except Exception as e:
@@ -443,6 +451,10 @@ class MyDartHandler(BaseHTTPRequestHandler):
                 dash["companies_order"] = [c["stock_code"] for c in cfg["companies"]]
                 dash["has_dart_data"] = any(bool(v.get("quarters_12")) for v in dash["companies"].values())
                 dash["updated_at"] = dt.datetime.now().isoformat(timespec="seconds")
+                try:
+                    fetch_industry_trade.enrich_dashboard(dash, fetch_trade=True)
+                except Exception as exc:
+                    print(f"[추가 수집 산업/무역 경고] {sc}: {exc}", file=sys.stderr, flush=True)
                 DASHBOARD_FILE.write_text(json.dumps(dash, ensure_ascii=False, indent=2), encoding="utf-8")
                 if c_payload.get("quarters_12"):
                     fetch_dart.save_csv(DATA_DIR / f"financials_{sc}.csv", c_payload["quarters_12"])
@@ -473,6 +485,10 @@ class MyDartHandler(BaseHTTPRequestHandler):
                 dash["companies_order"] = [c["stock_code"] for c in cfg["companies"]]
                 dash["has_dart_data"] = any(bool(v.get("quarters_12")) for v in dash["companies"].values())
                 dash["updated_at"] = dt.datetime.now().isoformat(timespec="seconds")
+                try:
+                    fetch_industry_trade.enrich_dashboard(dash, fetch_trade=True)
+                except Exception as exc:
+                    print(f"[추가 수집 산업/무역 경고] {sc}: {exc}", file=sys.stderr, flush=True)
                 DASHBOARD_FILE.write_text(json.dumps(dash, ensure_ascii=False, indent=2), encoding="utf-8")
                 all_rows = []
                 for code_k in dash["companies_order"]:

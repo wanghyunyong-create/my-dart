@@ -1340,9 +1340,17 @@ def fetch_all(force_prices_only: bool = False) -> dict[str, Any]:
         "updated_at": dt.datetime.now().isoformat(timespec="seconds"),
         "has_dart_data": any(bool(v.get("quarters_12")) for v in companies_payload.values()),
         "indices": indices,
+        "industry_reports_pool": existing.get("industry_reports_pool") or [],
+        "hs_trade_cache": existing.get("hs_trade_cache") or {},
         "companies_order": [c["stock_code"] for c in cfg["companies"]],
         "companies": companies_payload,
     }
+    # 기존 기업별 산업 리포트·업종 프로필·수출입 데이터 보존
+    for sc, c_obj in companies_payload.items():
+        prev_c = (existing.get("companies") or {}).get(sc) or {}
+        for keep_k in ("sector_profile", "industry_reports", "trade_data"):
+            if not c_obj.get(keep_k) and prev_c.get(keep_k):
+                c_obj[keep_k] = prev_c[keep_k]
     dashboard_path.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
     return out
 

@@ -394,11 +394,22 @@
     if (tip) tip.classList.add("hidden");
   }
 
+  function fmtUsd(val) {
+    if (val === null || val === undefined || Number.isNaN(val)) return "—";
+    const sign = val < 0 ? "-" : "";
+    const abs = Math.abs(val);
+    if (abs >= 1e9) return `${sign}$${(abs / 1e9).toFixed(2)}B`;
+    if (abs >= 1e6) return `${sign}$${(abs / 1e6).toFixed(1)}M`;
+    if (abs >= 1e3) return `${sign}$${(abs / 1e3).toFixed(0)}K`;
+    return `${sign}$${Math.round(abs).toLocaleString("en-US")}`;
+  }
+
   function niceAxisFmt(val, kind = "money") {
     if (val === null || val === undefined || Number.isNaN(val)) return "";
     if (kind === "pct") return `${val.toFixed(val % 1 === 0 ? 0 : 1)}%`;
     if (kind === "mult") return `${val.toFixed(2)}배`;
     if (kind === "won") return `${Math.round(val).toLocaleString("ko-KR")}`;
+    if (kind === "usd") return fmtUsd(val);
     return fmtMoney(val, "auto");
   }
 
@@ -1218,6 +1229,7 @@
     fmtMoney,
     fmtTableMoney,
     fmtSignedMoney,
+    fmtUsd,
     fmtYoY,
     getActiveShareCount,
     buildFinancialSeries,

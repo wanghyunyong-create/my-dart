@@ -69,6 +69,7 @@ jobs:
       - name: Fetch latest DART data and build static site
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          DATA_GO_KR_API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
         run: |
           if [ "${{ github.event.inputs.skip_fetch }}" = "true" ]; then
             python3 -u build_site.py --out site --repo "${{ github.repository }}"

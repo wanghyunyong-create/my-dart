@@ -24,6 +24,7 @@ DASHBOARD_FILE = DATA_DIR / "dashboard_data.json"
 
 import briefing as briefing_mod
 import fetch_dart
+import fetch_industry_trade
 import fetch_krx_dart
 
 
@@ -112,6 +113,9 @@ def build_bundle(repo_slug: str = "") -> dict[str, Any]:
         for k, v in briefings_all.items()
         if any(k.startswith(f"{code}_") for code in active_set)
     }
+    payload["industry_reports_pool"] = payload.get("industry_reports_pool") or []
+    # 번들 크기 절감을 위해 hs_trade_cache 중복 제거 (각 기업 trade_data에 이미 포함됨)
+    payload.pop("hs_trade_cache", None)
     payload["has_api_key"] = bool(payload["has_dart_data"])
     payload["refresh_in_progress"] = False
     payload["last_refresh_error"] = ""
@@ -231,6 +235,16 @@ def main() -> None:
     if args.with_briefings and DASHBOARD_FILE.exists():
         dashboard = json.loads(DASHBOARD_FILE.read_text(encoding="utf-8"))
         prebuild_briefings(dashboard, recent_quarters=args.briefing_quarters)
+
+    if DASHBOARD_FILE.exists():
+        dash_cur = json.loads(DASHBOARD_FILE.read_text(encoding="utf-8"))
+        needs_enrich = args.fetch or not dash_cur.get("industry_reports_pool")
+        if needs_enrich:
+            try:
+                fetch_industry_trade.enrich_dashboard(dash_cur, fetch_trade=bool(args.fetch))
+                DASHBOARD_FILE.write_text(json.dumps(dash_cur, ensure_ascii=False, indent=2), encoding="utf-8")
+            except Exception as exc:
+                print(f"[경고] 산업 리포트/수출입동향 갱신 오류({exc}) — 기존 캐시 유지", file=sys.stderr)
 
     out_dir = (BASE_DIR / args.out).resolve()
     build_site(out_dir=out_dir, repo_slug=args.repo)

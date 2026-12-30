@@ -152,8 +152,14 @@
               <button type="button" class="feed-pill active" data-feed="all">전체</button>
               <button type="button" class="feed-pill" data-feed="disclosure">공시</button>
               <button type="button" class="feed-pill" data-feed="report">리포트</button>
+              <button type="button" class="feed-pill" data-feed="trade">수출입</button>
               <button type="button" class="feed-pill" data-feed="briefing">실적브리핑</button>
               <button type="button" class="feed-pill" data-feed="memo">메모</button>
+            </div>
+            <div class="feed-subfilter-bar hidden" id="feedReportSubFilter">
+              <button type="button" class="sub-chip active" data-rsub="all">전체 리포트</button>
+              <button type="button" class="sub-chip" data-rsub="company">기업리포트</button>
+              <button type="button" class="sub-chip" data-rsub="industry">산업리포트</button>
             </div>
 
             <!-- Inline Detail Reader when clicking a feed item -->
@@ -192,6 +198,7 @@
                 <button type="button" class="a-tab" data-tab="financials">재무정보</button>
                 <button type="button" class="a-tab" data-tab="fundamental">펀더멘탈</button>
                 <button type="button" class="a-tab" data-tab="valuation">밸류에이션</button>
+                <button type="button" class="a-tab" data-tab="trade">수출입동향</button>
                 <button type="button" class="a-tab" data-tab="stock">주주환원·주가</button>
                 <button type="button" class="a-tab" data-tab="compare">VS 기업비교</button>
               </div>
@@ -290,7 +297,9 @@
         <div class="insight-filter-row" id="globalInsightTabs">
           <button type="button" class="feed-pill active" data-gfeed="all">전체 피드</button>
           <button type="button" class="feed-pill" data-gfeed="disclosure">공시·IR</button>
-          <button type="button" class="feed-pill" data-gfeed="report">증권사 리포트</button>
+          <button type="button" class="feed-pill" data-gfeed="report_company">기업리포트</button>
+          <button type="button" class="feed-pill" data-gfeed="report_industry">산업리포트</button>
+          <button type="button" class="feed-pill" data-gfeed="trade">수출입동향</button>
           <button type="button" class="feed-pill" data-gfeed="briefing">실적 브리핑</button>
           <button type="button" class="feed-pill" data-gfeed="memo">내 메모</button>
         </div>
