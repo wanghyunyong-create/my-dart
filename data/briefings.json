@@ -350,5 +350,198 @@
     "next_watch": "2026Q4에도 현재의 매출 규모와 영업이익률(16.3%)이 이어지는지 지켜보세요.",
     "no_verified_news_msg": "",
     "generated_at": "2026-12-27T18:02:29"
+  },
+  "089790_2026Q2": {
+    "stock_code": "089790",
+    "company_name": "제이티",
+    "period": "2026Q2",
+    "rcept_no": "20260819000118",
+    "summary": "매출은 32.8% 늘었고, 영업이익은 흑자 전환했어요. 그리고 순이익은 흑자 전환했어요.",
+    "reasons": [
+      {
+        "direction": "up",
+        "text": "제이티, 삼성전자와 121억 원 공급계약 최근 매출액 대비 31.64%",
+        "media": "파이낸스투데이",
+        "date": "2026-12-22",
+        "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE8wR3Q4V2ZYNnBDcmlPaHlBVHpfeTAzTXBzbjVyVkF2N0pJSVliZUhKYVhXUVRENWJsaHJNZmpMQTM2WnVTckZ2eE5CVHk0VEx6ckZpTVYxeGQyampTUmdlRHhKUXRlanYxSkhMcQ?oc=5",
+        "verified": "true"
+      }
+    ],
+    "qoq_line": "직전 분기(2026Q1) 대비 매출은 40.2% 줄고, 영업이익은 38.0% 늘었어요 (17억 → 23억).",
+    "next_watch": "2026Q3에도 현재의 매출 규모와 영업이익률(16.9%)이 이어지는지 지켜보세요.",
+    "no_verified_news_msg": "",
+    "generated_at": "2026-12-30T18:02:05"
+  },
+  "265560_2026Q2": {
+    "stock_code": "265560",
+    "company_name": "영화테크",
+    "period": "2026Q2",
+    "rcept_no": "20260814003332",
+    "summary": "매출은 1.9% 늘었고, 영업이익은 16.8% 줄었어요. 하지만 순이익은 6.0배로 증가했어요.",
+    "reasons": [
+      {
+        "direction": "up",
+        "text": "영화테크, 강력한 GM 레퍼런스로 실적 성장 발판 주가 상승 반전?",
+        "media": "데일리인베스트",
+        "date": "2026-06-29",
+        "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1lT1dBaVZZNGtHQ3RZVFpuX0N6RXFwNmMzZlhSYWJHUFVrWW01RTNLR0NJOHUtcDdBWTFhNnhidkJyVkROM0puc1NENGdhb1lzMUc5VE9PRUJaMVZkTENudUFaOW9pdjM1Q25V0gFvQVVfeXFMTlFnMDlLY2VMVGJiN0Z1a1VmMEI4TzFwT01vUkRta2NuQmY5OUNVWFJyS3VOWFhXNWw1Unk4RERTRTBkTlZBOTNnYTFKYjRway1EbkwzWVVXMVd1UmtjVk1xUzdkOTItLXJuZnlsOXo4?oc=5",
+        "verified": "true"
+      }
+    ],
+    "qoq_line": "직전 분기(2026Q1) 대비 매출은 15.0% 늘고, 영업이익은 30.0% 늘었어요 (31억 → 40억).",
+    "next_watch": "2026Q3에는 원가·판관비 부담이 완화되며 영업이익률이 회복되는지 지켜볼 차례예요.",
+    "no_verified_news_msg": "",
+    "generated_at": "2026-12-30T18:02:05"
+  },
+  "035900_2026Q2": {
+    "stock_code": "035900",
+    "company_name": "JYP Ent.",
+    "period": "2026Q2",
+    "rcept_no": "20260814003204",
+    "summary": "매출은 15.1% 줄었고, 영업이익은 41.4% 줄었어요. 그리고 순이익은 40.3% 줄었어요.",
+    "reasons": [
+      {
+        "direction": "up",
+        "text": "JYP Ent., 11일 오후 4시 3분기 실적 컨퍼런스콜",
+        "media": "비건뉴스",
+        "date": "2026-11-05",
+        "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE12TUVPcWNIekxDbkkzTUFRekRjbkFNRUNOQ0VXWGFpWjkzWWlLLUg4RUVjM1JhT0tEQWF1SXdlSkRCU3hLSFljelAzbHc1QTU2X3V5MWdveWdSR0VMajZEZFMtV2tIQQ?oc=5",
+        "verified": "true"
+      },
+      {
+        "direction": "down",
+        "text": "JYP Ent., 2026년 2분기 영업이익 309억9800만원 전년동기 대비 41.4% 감소",
+        "media": "디지털투데이",
+        "date": "2026-08-12",
+        "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1hODdtdGdHNTc5ZHphYk1EaTRJcTVmbG51Wk9Ga3RLLWpVNmFfRDRmTzRqc25TVmpnUkthUE5ENzdDb1hveGpiNXhtMW1Dd1drbDRMVks3RlEyeVY3WnNQT3EyUkF2RjRNU3UzcVN2OHVQU3c?oc=5",
+        "verified": "true"
+      },
+      {
+        "direction": "up",
+        "text": "박진영 종교 발언 논란에 이 성적? JYP Ent., 바닥 다졌나 45,000원대 주가 향방과 내년 전망",
+        "media": "뉴스버즈",
+        "date": "2026-11-13",
+        "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5uRzlnLVZ1MFQ5Vm1TN0ZZeTI4bHNxakpTWmFDeDdhN1hDZDQ0dkd2TzA2cURVbF9lMXJFVVdZQ3hXYjZJUWVrcnJsTnpzOHIteldiSkhYS29BVGxfcTRyeVZvTGNxMUNyNjJiUw?oc=5",
+        "verified": "true"
+      }
+    ],
+    "qoq_line": "직전 분기(2026Q1) 대비 매출은 1.5% 줄고, 영업이익은 7.1% 줄었어요 (334억 → 310억).",
+    "next_watch": "2026Q3에는 원가·판관비 부담이 완화되며 영업이익률이 회복되는지 지켜볼 차례예요.",
+    "no_verified_news_msg": "",
+    "generated_at": "2026-12-30T18:02:08"
+  },
+  "260970_2026Q2": {
+    "stock_code": "260970",
+    "company_name": "에스앤디",
+    "period": "2026Q2",
+    "rcept_no": "20260814002120",
+    "summary": "매출은 30.9% 늘었고, 영업이익은 38.5% 늘었어요. 그리고 순이익은 33.4% 늘었어요.",
+    "reasons": [],
+    "qoq_line": "직전 분기(2026Q1) 대비 매출은 9.8% 늘고, 영업이익은 2.1% 늘었어요 (81억 → 83억).",
+    "next_watch": "2026Q3에도 현재의 매출 규모와 영업이익률(16.6%)이 이어지는지 지켜보세요.",
+    "no_verified_news_msg": "실적 발표 이후 날짜·링크가 검증된 기사를 찾지 못했어요.",
+    "generated_at": "2026-12-30T18:02:10"
+  },
+  "138040_2026Q2": {
+    "stock_code": "138040",
+    "company_name": "메리츠금융지주",
+    "period": "2026Q2",
+    "rcept_no": "20260814004036",
+    "summary": "매출은 확인 중, 영업이익은 1.9% 늘었어요. 그리고 순이익은 7.3% 늘었어요.",
+    "reasons": [
+      {
+        "direction": "down",
+        "text": "메리츠금융지주, 3분기 실적 부진에 13%대 약세",
+        "media": "뉴스핌",
+        "date": "2026-11-12",
+        "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE83ZWdHa0ZSZmN3Tl9laE5TVEVYOF9vUXlLSWlfUmJRX1p4cXZoZFhHSWlia2hBLXk4YjJmZ1kxRzd6bV82SFFxVkZTWXlpUHQyZTdtTnhhTnI1T21s?oc=5",
+        "verified": "true"
+      },
+      {
+        "direction": "up",
+        "text": "메리츠금융지주 상반기 순이익 1조5천억 8.3% 늘어, 화재와 증권 고른 성장",
+        "media": "비즈니스포스트",
+        "date": "2026-08-12",
+        "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBwVU5CRVlCUmoybFZrTjFQYXFGRHVqOVpOZXhUdVAtdFJNZDI1bzRpQkY4MDkyUm5JQmtZRThzbjF1cV80cVNqODViSGwzaDYza0VhWkI1S1dDQ1hBWGJGMlNCd0pZVnpxWUI2cU12RWswWkk?oc=5",
+        "verified": "true"
+      },
+      {
+        "direction": "up",
+        "text": "메리츠금융지주, 상반기 순익 1조4716억 전년比 8.3% 증가",
+        "media": "공감신문",
+        "date": "2026-08-12",
+        "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1oYkFRbS03cG5WTzBaUUtfc2pzVjI5dmplWGNLdmVTTnpVbmVWNUhRUVZLYTM3bTBrYS1nU3hjOUlMUEh1MHl4SXNIckRscjFTT0NQcmw0TmQ5YjA5VWJrQmh3eGVyWTBG?oc=5",
+        "verified": "true"
+      },
+      {
+        "direction": "up",
+        "text": "메리츠금융지주, 2분기 기업가치 제고 계획 이행현황 공시 자사주 매입 7월말까지 6072억원",
+        "media": "디지털투데이",
+        "date": "2026-08-12",
+        "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFA3cnRpZnZCeWduQlUyaUNPTDAxeWRYajROSjVvQTREVE5EQS1wdEh0c0Y1RTRIclJTUUFNdzVUWEp2ZmlYOFI2SGIza2t5ZGRDcGluc05qOXVJa20wWUVGVXJiRzItN3lFbGpZUDc4a1dxRTg?oc=5",
+        "verified": "true"
+      }
+    ],
+    "qoq_line": "직전 분기(2026Q1) 대비 일부 항목이 비어 있어요.",
+    "next_watch": "2026Q3에는 원가·판관비 부담이 완화되며 영업이익률이 회복되는지 지켜볼 차례예요.",
+    "no_verified_news_msg": "",
+    "generated_at": "2026-12-30T18:02:12"
+  },
+  "039490_2026Q2": {
+    "stock_code": "039490",
+    "company_name": "키움증권",
+    "period": "2026Q2",
+    "rcept_no": "20261215000484",
+    "summary": "매출은 3.6배로 증가, 영업이익은 93.2% 늘었어요. 그리고 순이익은 119.4% 늘었어요.",
+    "reasons": [
+      {
+        "direction": "up",
+        "text": "키움증권, 실적 눈높이 낮아졌다 목표가 41만→34만원",
+        "media": "비즈워치",
+        "date": "2026-11-02",
+        "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9YNkplbEdUSjF3T2ZFRk9wTlJISnZOXzh0OWVVLS1nQ0NraUJISF9XX2JNcEtDeGs4bTg3RTBUVEtiaFViNXlTcDJtRHhUTlFEeWtjdkVSOElZWjVlWkhCMGRVWXBndUpvZFE?oc=5",
+        "verified": "true"
+      },
+      {
+        "direction": "down",
+        "text": "엄주성號 키움증권, 누적 영업익 1조8163억원 거래대금 감소에 분기 실적 주춤",
+        "media": "한국금융신문",
+        "date": "2026-10-30",
+        "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9Kc3d2aF9wQnpxTmhFREpQSTJmRDhSVFNGUUR4SmV3WUNMUXNPLWdGNVRnZlVJQU1ldG00SEFPU0xRRkRPUGNacVB6VFBTZHd6VFNDZkxTbml3WlVZRU9TRlpvZzZDX24tZ1dWVjhVRC1DVDZ3dE1JTFdTLUo?oc=5",
+        "verified": "true"
+      },
+      {
+        "direction": "up",
+        "text": "키움증권, 2Q26 Review: 분기별 사상 최대 실적, Top picks 유지 목표가 405,000원 - 교보증권",
+        "media": "뉴스핌",
+        "date": "2026-07-31",
+        "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBqamI4MnMyaWNyT2Z1V1JlVElHcThDWTdqY0JqeFUyb2xtSVd4a29HTTB5cFBFYURSZHk5OFVmTW51dXI2UzBGQXhPZjRrRWdrX3lYOWs0eHlVbzh6?oc=5",
+        "verified": "true"
+      },
+      {
+        "direction": "up",
+        "text": "실적은 사상 최대·점유율은 5분기 연속 하락... 전산 장애까지 이중고",
+        "media": "뉴스워커",
+        "date": "2026-11-04",
+        "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9EUTVPd21fQVRRVGhzN1J2YjFvMVVFa1BZdHp5WVVua3AxQ3daZWFFRXpuOE9zTzBTMXRSblcxdHJ3SnNBSjRZeDE3ZUE0VFp5bDdjVFBsekxoeUtzMXRIa0ZDaXhSY2ZqVGVwNlJtd2zSAXRBVV95cUxQaUpDa2NCN3d0dE5vaHkwdnBOTG9wbTZRZHVwTTJMVTAwbjltM2YxMVY0X3FxUmJ4TXFWOHR2V1pxR2E5QlF1Qjc3ZFVYT0hsaGw1N0pUQlljbUl2cTItVHowRzJLZFdIYTR6aWs4MS0yRXF4Qg?oc=5",
+        "verified": "true"
+      }
+    ],
+    "qoq_line": "직전 분기(2026Q1) 대비 매출은 71.1% 늘고, 영업이익은 27.0% 늘었어요 (6,212억 → 7,889억).",
+    "next_watch": "2026Q3에는 원가·판관비 부담이 완화되며 영업이익률이 회복되는지 지켜볼 차례예요.",
+    "no_verified_news_msg": "",
+    "generated_at": "2026-12-30T18:02:13"
+  },
+  "271560_2026Q2": {
+    "stock_code": "271560",
+    "company_name": "오리온",
+    "period": "2026Q2",
+    "rcept_no": "20260818000305",
+    "summary": "매출은 15.0% 늘었고, 영업이익은 9.2% 늘었어요. 그리고 순이익은 20.8% 늘었어요.",
+    "reasons": [],
+    "qoq_line": "직전 분기(2026Q1) 대비 매출은 4.0% 줄고, 영업이익은 19.9% 줄었어요 (1,655억 → 1,326억).",
+    "next_watch": "2026Q3에도 현재의 매출 규모와 영업이익률(14.8%)이 이어지는지 지켜보세요.",
+    "no_verified_news_msg": "실적 발표 이후 날짜·링크가 검증된 기사를 찾지 못했어요.",
+    "generated_at": "2026-12-30T18:02:14"
   }
 }
