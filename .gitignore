@@ -1,0 +1,20 @@
+# 비밀키 및 로컬 환경
+.env
+.env.*
+
+# macOS 로컬 앱 번들 및 시스템 파일
+나만의 DART.app/
+.DS_Store
+__pycache__/
+*.pyc
+
+# 빌드 산출물 및 런타임/대용량 캐시
+site/
+data/server.lock
+data/server.log
+data/raw_dart/
+data/corp_list.json
+data/corp_code_map.json
+data/financials_*.csv
+data/stock_prices_*.json
+data/quarterly_financials.csv

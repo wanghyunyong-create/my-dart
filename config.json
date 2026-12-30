@@ -1,0 +1,48 @@
+{
+  "app_name": "나만의 DART",
+  "brand_label": "MY DART",
+  "companies": [
+    {
+      "name": "제이티",
+      "stock_code": "089790",
+      "corp_code": "00365457",
+      "sector": ""
+    },
+    {
+      "name": "영화테크",
+      "stock_code": "265560",
+      "corp_code": "00659976",
+      "sector": ""
+    },
+    {
+      "name": "JYP Ent.",
+      "stock_code": "035900",
+      "corp_code": "00258689",
+      "sector": ""
+    },
+    {
+      "name": "에스앤디",
+      "stock_code": "260970",
+      "corp_code": "00560849",
+      "sector": ""
+    },
+    {
+      "name": "메리츠금융지주",
+      "stock_code": "138040",
+      "corp_code": "00860332",
+      "sector": ""
+    },
+    {
+      "name": "키움증권",
+      "stock_code": "039490",
+      "corp_code": "00296290",
+      "sector": ""
+    },
+    {
+      "name": "오리온",
+      "stock_code": "271560",
+      "corp_code": "01238169",
+      "sector": ""
+    }
+  ]
+}

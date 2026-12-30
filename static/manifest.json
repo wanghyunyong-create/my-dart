@@ -1,0 +1,17 @@
+{
+  "name": "나만의 DART · MY DART",
+  "short_name": "MY DART",
+  "description": "관심 기업 분기 연결실적 · 주가 · 브리핑 대시보드",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f2f2f0",
+  "theme_color": "#10203a",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#10203a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="MY DART" />
+  <title>나만의 DART · MY DART</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 왼쪽 검은 띠 (210px) -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-title">MY DART</div>
+        <div class="brand-sub">나만의 실적 대시보드</div>
+      </div>
+      <div class="add-company-box">
+        <div class="add-company-row">
+          <input
+            type="text"
+            id="addCompanyInput"
+            class="add-company-input"
+            placeholder="회사명·종목코드 추가"
+            autocomplete="off"
+            aria-label="기업 추가"
+          />
+          <button type="button" id="addCompanyBtn" class="add-company-btn">추가</button>
+        </div>
+        <div id="searchResults" class="search-results hidden"></div>
+        <div id="addCompanyMsg" class="add-company-msg hidden"></div>
+      </div>
+      <nav class="company-list" id="companyList" aria-label="관심 기업 목록"></nav>
+      <div class="sidebar-footer">
+        <button class="refresh-btn" id="refreshBtn" type="button">새 보고서 확인</button>
+        <a
+          class="static-manage-link hidden"
+          id="staticManageLink"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+        >관심 종목 편집 (GitHub)</a>
+        <div class="status-text" id="statusText">준비 중...</div>
+      </div>
+    </aside>
+
+    <!-- 오른쪽 본문 영역 -->
+    <main class="main-area">
+      <!-- 맨 위 기간 고르기 바 -->
+      <header class="topbar">
+        <div class="period-controls">
+          <label class="period-label" for="yearSelect">기간</label>
+          <select id="yearSelect" class="year-select" aria-label="연도 선택"></select>
+          <div class="quarter-group" id="quarterGroup" role="group" aria-label="분기 선택">
+            <button type="button" class="q-btn" data-q="1">Q1</button>
+            <button type="button" class="q-btn" data-q="2">Q2</button>
+            <button type="button" class="q-btn" data-q="3">Q3</button>
+            <button type="button" class="q-btn" data-q="4">Q4</button>
+          </div>
+          <span class="compare-badge">비교 기준: 전년 같은 분기</span>
+        </div>
+        <div class="topbar-meta">
+          <span id="noticeBanner" class="notice-banner hidden"></span>
+          <span id="updatedAt" class="updated-at"></span>
+        </div>
+      </header>
+
+      <!-- 첫째 줄: 회사 이름 카드 + 매출 / 영업이익 / 순이익 카드 -->
+      <section class="row-kpi">
+        <div class="card company-card">
+          <div class="company-card-top">
+            <span class="company-code" id="heroCode">—</span>
+            <span class="company-sector" id="heroSector"></span>
+          </div>
+          <h1 class="company-name" id="heroName">기업 선택</h1>
+          <div class="company-period" id="heroPeriod">연결 재무제표 · 3개월 단독</div>
+        </div>
+
+        <div class="card kpi-card" id="kpiRevenue">
+          <div class="kpi-label">매출</div>
+          <div class="kpi-value" id="revVal">—</div>
+          <div class="kpi-sub">
+            <span id="revPrev">전년 —</span>
+            <span class="kpi-delta" id="revDelta">—</span>
+          </div>
+        </div>
+
+        <div class="card kpi-card" id="kpiOp">
+          <div class="kpi-label">영업이익</div>
+          <div class="kpi-value" id="opVal">—</div>
+          <div class="kpi-sub">
+            <span id="opMargin">이익률 —</span>
+            <span class="kpi-delta" id="opDelta">—</span>
+          </div>
+        </div>
+
+        <div class="card kpi-card" id="kpiNet">
+          <div class="kpi-label">순이익</div>
+          <div class="kpi-value" id="netVal">—</div>
+          <div class="kpi-sub">
+            <span id="netMargin">순이익률 —</span>
+            <span class="kpi-delta" id="netDelta">—</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 둘째 줄: 지표별 분기 트렌드 + 실적 브리핑 -->
+      <section class="row-mid">
+        <div class="card trend-card">
+          <div class="card-header">
+            <h2 class="card-title">지표별 분기 트렌드 <span class="title-hint">(최근 12개 분기)</span></h2>
+            <div class="trend-summary" id="trendSummary"></div>
+          </div>
+          <div class="trend-body">
+            <div class="chart-wrap" id="trendChartWrap">
+              <svg id="trendChart" viewBox="0 0 680 270" preserveAspectRatio="none"></svg>
+              <div class="chart-tooltip hidden" id="trendTooltip"></div>
+            </div>
+            <div class="metric-panel">
+              <div class="metric-panel-title">지표 선택 (최대 3개)</div>
+              <div id="metricCheckList" class="metric-list"></div>
+              <div class="metric-divider"></div>
+              <label class="stock-toggle">
+                <input type="checkbox" id="stockToggle" checked />
+                <span class="swatch swatch-stock"></span>
+                <span>주가 (주봉)</span>
+              </label>
+              <div class="legend-note">
+                <span class="dash-sample"></span> 잠정실적 공시일
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card briefing-card">
+          <div class="card-header">
+            <h2 class="card-title">실적 브리핑</h2>
+            <button type="button" class="mini-btn" id="fetchBriefingBtn">브리핑 찾기</button>
+          </div>
+          <div class="briefing-body" id="briefingBody">
+            <p class="briefing-summary" id="briefingSummary">데이터를 불러오는 중입니다.</p>
+            <ul class="briefing-reasons" id="briefingReasons"></ul>
+            <div class="briefing-foot">
+              <div class="briefing-meta-row">
+                <span class="meta-tag">직전 분기</span>
+                <span id="briefingQoq">—</span>
+              </div>
+              <div class="briefing-meta-row">
+                <span class="meta-tag">다음에 볼 것</span>
+                <span id="briefingNext">—</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 셋째 줄: 손익계산서 + 더 팔았나 비용을 아꼈나(폭포 차트) -->
+      <section class="row-bot">
+        <div class="card is-card">
+          <div class="card-header">
+            <h2 class="card-title">손익계산서 <span class="title-hint">(연결 · 3개월 단독)</span></h2>
+            <span class="reconcile-note" id="reconcileNote"></span>
+          </div>
+          <div class="table-wrap">
+            <table class="is-table" id="isTable">
+              <thead>
+                <tr>
+                  <th class="col-item">항목</th>
+                  <th>당기</th>
+                  <th>비중</th>
+                  <th>전기(전년)</th>
+                  <th>비중</th>
+                  <th>증감</th>
+                  <th>증감률</th>
+                </tr>
+              </thead>
+              <tbody id="isTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card wf-card">
+          <div class="card-header">
+            <h2 class="card-title">더 팔았나 비용을 아꼈나 <span class="title-hint">(영업이익 전년 대비 증감 요인)</span></h2>
+            <button type="button" class="mini-btn" id="openCalcBtn">계산 과정</button>
+          </div>
+          <div class="wf-body">
+            <div class="wf-chart-wrap" id="wfChartWrap">
+              <svg id="wfChart" viewBox="0 0 640 245" preserveAspectRatio="none"></svg>
+            </div>
+            <div class="wf-caption" id="wfCaption"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 계산 과정 오른쪽 슬라이드 패널 -->
+  <div class="drawer-backdrop hidden" id="drawerBackdrop"></div>
+  <aside class="calc-drawer hidden" id="calcDrawer" aria-label="폭포 차트 계산 과정">
+    <div class="drawer-header">
+      <h2>폭포 차트 계산 과정</h2>
+      <button type="button" class="drawer-close" id="closeCalcBtn" aria-label="닫기">×</button>
+    </div>
+    <div class="drawer-content" id="drawerContent"></div>
+  </aside>
+
+  <script src="./app.js"></script>
+</body>
+</html>

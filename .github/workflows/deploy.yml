@@ -1,0 +1,85 @@
+name: Deploy MY DART to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+    paths-ignore:
+      - "README.md"
+  schedule:
+    # 매일 오전 07:30 KST (UTC 22:30)
+    - cron: "30 22 * * *"
+    # 평일 오후 18:30 KST (UTC 09:30, 장 마감·공시 반영)
+    - cron: "30 9 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      skip_fetch:
+        description: "데이터 수집 생략 (기존 캐시로 즉시 재배포)"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      TZ: Asia/Seoul
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch latest DART data and build static site
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+        run: |
+          if [ "${{ github.event.inputs.skip_fetch }}" = "true" ]; then
+            python3 build_site.py --out site --repo "${{ github.repository }}"
+          else
+            python3 build_site.py --fetch --with-briefings --briefing-quarters 2 --out site --repo "${{ github.repository }}"
+          fi
+
+      - name: Commit updated data snapshot
+        continue-on-error: true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/dashboard_data.json data/briefings.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update DART data snapshot ($(date '+%Y-%m-%d %H:%M KST')) [skip ci]"
+            git push
+          fi
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
