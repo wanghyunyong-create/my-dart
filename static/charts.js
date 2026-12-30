@@ -141,7 +141,7 @@
     const raw = (comp?.quarters || []).slice().sort((a, b) => {
       return Number(a.year) * 10 + Number(a.quarter) - (Number(b.year) * 10 + Number(b.quarter));
     });
-    if (!raw.length) return [];
+    if (!raw.length && !(Array.isArray(comp?.annual) && comp.annual.length)) return [];
 
     const shares = getActiveShareCount(comp, exTreasury);
     const prices = comp?.prices || [];
@@ -233,48 +233,76 @@
         points.push(pt);
       });
     } else if (aggMode === "y") {
-      const byYear = {};
-      raw.forEach((r) => {
-        byYear[r.year] = byYear[r.year] || [];
-        byYear[r.year].push(r);
-      });
-      const years = Object.keys(byYear)
-        .map(Number)
-        .sort((a, b) => a - b);
-      const yearMap = {};
-      years.forEach((yr) => {
-        const qs = byYear[yr].sort((a, b) => a.quarter - b.quarter);
-        if (qs.length < 3) return; // 1~2분기만 있는 과거 불완전 연도 제외 (단, 최신 연도가 3분기면 표시)
-        const isFull = qs.length === 4;
-        const lastQ = qs[qs.length - 1];
-        const pt = {
-          period: isFull ? `${yr}` : `${yr}(${qs.length}Q)`,
-          label: isFull ? `${yr}` : `${String(yr).slice(2)}.${String(lastQ.quarter * 3).padStart(2, "0")}누적`,
-          fullLabel: isFull ? `${yr}년 연간` : `${yr}년 ${qs.length}개 분기 누적`,
-          year: yr,
-          quarter: Number(lastQ.quarter),
-          endTs: periodEndTimestamp(yr, Number(lastQ.quarter)),
-          uses_op_expenses: qs.some((x) => x.uses_op_expenses),
-          annualFactor: 4 / qs.length,
-          _isFullYear: isFull,
-        };
-        FLOW_KEYS.forEach((fk) => {
-          const vals = qs.map((x) => x[fk]);
-          pt[fk] = vals.every((v) => v === null || v === undefined)
-            ? null
-            : vals.reduce((a, v) => a + (Number(v) || 0), 0);
+      // If company has explicit OpenDART multi-year annual array (e.g., KRX all-stock directory)
+      if (Array.isArray(comp?.annual) && comp.annual.length && raw.length < 12) {
+        const annSorted = comp.annual.slice().sort((a, b) => Number(a.year) - Number(b.year));
+        const yearMap = {};
+        annSorted.forEach((a) => {
+          const yr = Number(a.year);
+          const pt = {
+            ...a,
+            period: `${yr}`,
+            label: `${yr}`,
+            fullLabel: `${yr}년 연간 (OpenDART)`,
+            year: yr,
+            quarter: 4,
+            endTs: periodEndTimestamp(yr, 4),
+            uses_op_expenses: true,
+            annualFactor: 1,
+            _isFullYear: true,
+            _avg_equity: a.equity || null,
+            _avg_assets: a.assets || null,
+          };
+          points.push(pt);
+          yearMap[yr] = pt;
         });
-        STOCK_KEYS.forEach((sk) => {
-          pt[sk] = lastQ[sk] ?? null;
+        points.forEach((pt) => {
+          pt.prev = yearMap[pt.year - 1] || null;
         });
-        pt._avg_equity = lastQ.equity_ctrl || lastQ.equity || null;
-        pt._avg_assets = lastQ.assets || null;
-        points.push(pt);
-        if (isFull) yearMap[yr] = pt;
-      });
-      points.forEach((pt) => {
-        pt.prev = pt._isFullYear ? yearMap[pt.year - 1] || null : null;
-      });
+      } else {
+        const byYear = {};
+        raw.forEach((r) => {
+          byYear[r.year] = byYear[r.year] || [];
+          byYear[r.year].push(r);
+        });
+        const years = Object.keys(byYear)
+          .map(Number)
+          .sort((a, b) => a - b);
+        const yearMap = {};
+        years.forEach((yr) => {
+          const qs = byYear[yr].sort((a, b) => a.quarter - b.quarter);
+          if (qs.length < 3) return;
+          const isFull = qs.length === 4;
+          const lastQ = qs[qs.length - 1];
+          const pt = {
+            period: isFull ? `${yr}` : `${yr}(${qs.length}Q)`,
+            label: isFull ? `${yr}` : `${String(yr).slice(2)}.${String(lastQ.quarter * 3).padStart(2, "0")}누적`,
+            fullLabel: isFull ? `${yr}년 연간` : `${yr}년 ${qs.length}개 분기 누적`,
+            year: yr,
+            quarter: Number(lastQ.quarter),
+            endTs: periodEndTimestamp(yr, Number(lastQ.quarter)),
+            uses_op_expenses: qs.some((x) => x.uses_op_expenses),
+            annualFactor: 4 / qs.length,
+            _isFullYear: isFull,
+          };
+          FLOW_KEYS.forEach((fk) => {
+            const vals = qs.map((x) => x[fk]);
+            pt[fk] = vals.every((v) => v === null || v === undefined)
+              ? null
+              : vals.reduce((a, v) => a + (Number(v) || 0), 0);
+          });
+          STOCK_KEYS.forEach((sk) => {
+            pt[sk] = lastQ[sk] ?? null;
+          });
+          pt._avg_equity = lastQ.equity_ctrl || lastQ.equity || null;
+          pt._avg_assets = lastQ.assets || null;
+          points.push(pt);
+          if (isFull) yearMap[yr] = pt;
+        });
+        points.forEach((pt) => {
+          pt.prev = pt._isFullYear ? yearMap[pt.year - 1] || null : null;
+        });
+      }
     }
 
     // Derived ratios & per-share metrics

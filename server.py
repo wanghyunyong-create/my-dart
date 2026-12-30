@@ -33,6 +33,25 @@ DASHBOARD_FILE = DATA_DIR / "dashboard_data.json"
 
 import briefing as briefing_mod
 import fetch_dart
+import fetch_krx_dart
+
+_krx_mem_cache: dict[str, Any] | None = None
+_krx_mem_mtime: float = 0.0
+
+
+def _load_krx_cache() -> dict[str, Any] | None:
+    global _krx_mem_cache, _krx_mem_mtime
+    p = fetch_krx_dart.KRX_CACHE_PATH
+    if not p.exists():
+        return None
+    mt = p.stat().st_mtime
+    if _krx_mem_cache is None or mt != _krx_mem_mtime:
+        try:
+            _krx_mem_cache = json.loads(p.read_text(encoding="utf-8"))
+            _krx_mem_mtime = mt
+        except Exception:
+            return None
+    return _krx_mem_cache
 
 HOST = "127.0.0.1"
 _state_lock = threading.Lock()
@@ -278,6 +297,32 @@ class MyDartHandler(BaseHTTPRequestHandler):
 
         if path == "/api/config":
             self._send_json(fetch_dart.load_config())
+            return
+
+        if path == "/api/krx/index":
+            cache = _load_krx_cache()
+            if not cache:
+                self._send_json({"total_count": 0, "cols": fetch_krx_dart.INDEX_COLS, "rows": []})
+                return
+            self._send_json({
+                "updated_at": cache.get("updated_at", ""),
+                "source": cache.get("source", "OpenDART"),
+                "total_count": cache.get("total_count", 0),
+                "kospi_count": cache.get("kospi_count", 0),
+                "kosdaq_count": cache.get("kosdaq_count", 0),
+                "cols": cache.get("cols", fetch_krx_dart.INDEX_COLS),
+                "rows": cache.get("rows", []),
+            })
+            return
+
+        if path == "/api/krx/detail":
+            code = (qs.get("code") or [""])[0].strip()
+            cache = _load_krx_cache()
+            detail = ((cache or {}).get("details") or {}).get(code)
+            if not detail:
+                self._send_json({"error": "종목 정보를 찾지 못했습니다."}, status=404)
+                return
+            self._send_json(detail)
             return
 
         if path == "/api/search":

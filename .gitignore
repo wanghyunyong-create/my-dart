@@ -15,6 +15,7 @@ data/server.log
 data/raw_dart/
 data/corp_list.json
 data/corp_code_map.json
+data/krx_all_dart.json
 data/financials_*.csv
 data/stock_prices_*.json
 data/quarterly_financials.csv

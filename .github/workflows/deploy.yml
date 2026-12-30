@@ -52,8 +52,10 @@ jobs:
             data/raw_dart
             data/corp_code_map.json
             data/corp_list.json
-          key: dart-raw-v1-${{ hashFiles('config.json') }}
+            data/krx_all_dart.json
+          key: dart-raw-v2-${{ hashFiles('config.json') }}
           restore-keys: |
+            dart-raw-v2-
             dart-raw-v1-
 
       - name: Fetch latest DART data and build static site

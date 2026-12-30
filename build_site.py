@@ -24,6 +24,7 @@ DASHBOARD_FILE = DATA_DIR / "dashboard_data.json"
 
 import briefing as briefing_mod
 import fetch_dart
+import fetch_krx_dart
 
 
 ICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
@@ -164,15 +165,21 @@ def build_site(out_dir: Path, repo_slug: str = "") -> None:
         json.dumps(bundle, ensure_ascii=False, separators=(",", ":")),
         encoding="utf-8",
     )
+    krx_ok = fetch_krx_dart.export_krx_static_shards(out_dir / "data")
     print(
-        f"[빌드 완료] {out_dir} (기업 {len(bundle['companies_order'])}개, "
-        f"브리핑 {len(bundle['briefings_cache'])}건)"
+        f"[빌드 완료] {out_dir} (관심기업 {len(bundle['companies_order'])}개, "
+        f"브리핑 {len(bundle['briefings_cache'])}건, 전종목 DART 인덱스: {'OK' if krx_ok else '없음'})"
     )
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="나만의 DART 정적 사이트 빌더")
     parser.add_argument("--fetch", action="store_true", help="OpenDART 및 네이버 주가 최신화")
+    parser.add_argument(
+        "--fetch-krx",
+        action="store_true",
+        help="코스피·코스닥 전 종목 OpenDART 배치 수집",
+    )
     parser.add_argument(
         "--with-briefings",
         action="store_true",
@@ -208,6 +215,18 @@ def main() -> None:
                 )
             else:
                 raise
+
+    if args.fetch_krx or (args.fetch and fetch_dart.load_env_key("DART_API_KEY")):
+        try:
+            fetch_krx_dart.collect_all_krx_dart()
+        except Exception as exc:
+            if fetch_krx_dart.KRX_CACHE_PATH.exists():
+                print(
+                    f"[경고] 전 종목 OpenDART 수집 오류({exc}) — 기존 전 종목 캐시 유지",
+                    file=sys.stderr,
+                )
+            else:
+                print(f"[경고] 전 종목 OpenDART 수집 실패: {exc}", file=sys.stderr)
 
     if args.with_briefings and DASHBOARD_FILE.exists():
         dashboard = json.loads(DASHBOARD_FILE.read_text(encoding="utf-8"))

@@ -30,10 +30,10 @@
     </div>
 
     <div class="header-center">
-      <button type="button" class="global-search-pill" id="openSearchBtn" title="종목 검색 (단축키 /)">
+      <button type="button" class="global-search-pill" id="openSearchBtn" title="코스피·코스닥 전 종목 검색 (단축키 /)">
         <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg>
         <span class="kbd-slash">/</span>
-        <span>를 눌러 종목 검색</span>
+        <span>코스피·코스닥 전 종목 검색</span>
       </button>
       <div class="open-tabs-bar" id="openTabsBar" role="tablist" aria-label="열린 종목 탭"></div>
     </div>
@@ -231,20 +231,36 @@
         </div>
       </section>
 
-      <!-- ROUTE 2: Watchlist / Screener Spreadsheet View -->
+      <!-- ROUTE 2: Watchlist / All-KRX Screener Spreadsheet View -->
       <section class="route-view hidden" id="viewWatchlist">
         <div class="page-header-bar">
           <div>
-            <h1 class="page-title">관심기업 비교 스크리너</h1>
-            <p class="page-sub">컬럼 헤더를 클릭해 시가총액·ROE·이익률·성장률·밸류에이션 순으로 정렬하고 한눈에 비교하세요.</p>
+            <h1 class="page-title">기업 비교 스크리너</h1>
+            <p class="page-sub" id="watchlistSubTitle">관심기업 또는 코스피·코스닥 전 상장사의 OpenDART 공식 실적을 한눈에 정렬·비교하세요.</p>
           </div>
           <div class="page-actions">
-            <div class="seg-group" id="watchBasisGroup">
-              <button type="button" class="seg-btn active" data-wbasis="ttm">4분기누적(TTM) 기준</button>
-              <button type="button" class="seg-btn" data-wbasis="q">최근 분기(YoY) 기준</button>
+            <div class="seg-group" id="watchScopeGroup">
+              <button type="button" class="seg-btn active" data-wscope="watch">내 관심기업</button>
+              <button type="button" class="seg-btn" data-wscope="all">전 종목 DART (<span id="watchAllCount">0</span>)</button>
             </div>
-            <button type="button" class="ghost-btn" id="copyWatchTableBtn">📋 표 복사하기</button>
-            <button type="button" class="primary-sm-btn" id="goCompareFromWatchBtn">📊 차트로 비교</button>
+            <div class="seg-group" id="watchBasisGroup">
+              <button type="button" class="seg-btn active" data-wbasis="ttm">4분기누적(TTM)</button>
+              <button type="button" class="seg-btn" data-wbasis="q">최근 분기</button>
+            </div>
+            <select id="watchMarketFilter" class="mini-select hidden" aria-label="시장 필터">
+              <option value="ALL">전체 시장</option>
+              <option value="KOSPI">KOSPI</option>
+              <option value="KOSDAQ">KOSDAQ</option>
+            </select>
+            <input
+              type="text"
+              id="watchSearchInput"
+              class="mini-search-input hidden"
+              placeholder="종목명·코드·초성 필터…"
+              autocomplete="off"
+            />
+            <button type="button" class="ghost-btn" id="copyWatchTableBtn">📋 표 복사</button>
+            <button type="button" class="primary-sm-btn" id="goCompareFromWatchBtn">📊 차트 비교</button>
           </div>
         </div>
         <div class="sheet-card">
@@ -254,6 +270,7 @@
               <tbody id="watchlistTbody"></tbody>
             </table>
           </div>
+          <div class="sheet-footer hidden" id="watchPaginationBar"></div>
         </div>
       </section>
 
@@ -325,6 +342,30 @@
             <option value="roe">ROE 순</option>
           </select>
         </div>
+        <div class="right-all-controls hidden" id="rightAllControls">
+          <div style="display:flex;gap:4px;">
+            <select id="rightMarketSelect" class="mini-select" style="width:90px;">
+              <option value="ALL">전체</option>
+              <option value="KOSPI">KOSPI</option>
+              <option value="KOSDAQ">KOSDAQ</option>
+            </select>
+            <select id="rightAllSortSelect" class="mini-select" style="flex:1;">
+              <option value="rev">매출액 순</option>
+              <option value="op">영업이익 순</option>
+              <option value="ni">순이익 순</option>
+              <option value="roe">ROE 순</option>
+              <option value="eq">자본총계 순</option>
+            </select>
+          </div>
+          <input
+            type="text"
+            id="rightAllFilterInput"
+            class="mini-search-input"
+            style="width:100%;"
+            placeholder="종목명·코드·초성 (예: ㅅㅅㅈㅈ)"
+            autocomplete="off"
+          />
+        </div>
         <div class="right-drawer-body" id="rightDrawerBody"></div>
       </div>
 
@@ -335,6 +376,10 @@
         <button type="button" class="rail-tab active" data-rpanel="stocks">
           <span class="rail-icon">⭐</span>
           <span class="rail-text">관심<br/>기업</span>
+        </button>
+        <button type="button" class="rail-tab" data-rpanel="all">
+          <span class="rail-icon">🌐</span>
+          <span class="rail-text">전체<br/>기업</span>
         </button>
         <button type="button" class="rail-tab" data-rpanel="holdings">
           <span class="rail-icon">💼</span>
@@ -355,9 +400,9 @@
   <div class="modal-backdrop hidden" id="modalBackdrop"></div>
 
   <!-- 1. Global Search & Add Company Modal (/ key) -->
-  <div class="modal-card hidden" id="searchModal" role="dialog" aria-modal="true" aria-label="종목 검색">
+  <div class="modal-card modal-wide hidden" id="searchModal" role="dialog" aria-modal="true" aria-label="코스피·코스닥 전 종목 검색">
     <div class="modal-head">
-      <h3>종목 빠른 이동 · 추가</h3>
+      <h3>코스피 · 코스닥 전 종목 검색 <span id="searchTotalBadge" class="b-card-unit"></span></h3>
       <button type="button" class="modal-close" data-close-modal>×</button>
     </div>
     <div class="modal-body">
@@ -365,7 +410,7 @@
         type="text"
         id="globalSearchInput"
         class="modal-input"
-        placeholder="기업명 또는 6자리 종목코드 입력…"
+        placeholder="기업명, 6자리 종목코드, 초성 입력 (예: 삼성전자, 005930, ㅅㅅㅈㅈ)…"
         autocomplete="off"
       />
       <div id="globalSearchMsg" class="modal-msg hidden"></div>
