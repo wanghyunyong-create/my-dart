@@ -38,6 +38,8 @@ import fetch_krx_dart
 
 _krx_mem_cache: dict[str, Any] | None = None
 _krx_mem_mtime: float = 0.0
+_on_demand_cache: dict[str, tuple[float, dict[str, Any]]] = {}
+_ON_DEMAND_TTL_SEC = 1800.0
 
 
 def _load_krx_cache() -> dict[str, Any] | None:
@@ -328,6 +330,69 @@ class MyDartHandler(BaseHTTPRequestHandler):
                 self._send_json({"error": "종목 정보를 찾지 못했습니다."}, status=404)
                 return
             self._send_json(detail)
+            return
+
+        if path == "/api/opendart/company":
+            code = (qs.get("code") or [""])[0].strip()
+            req_cc = (qs.get("corp_code") or [""])[0].strip()
+            req_nm = (qs.get("name") or [""])[0].strip()
+            force = (qs.get("force") or [""])[0].lower() in ("1", "true", "yes")
+            if not code:
+                self._send_json({"error": "6자리 종목코드(code)가 필요합니다."}, status=400)
+                return
+
+            if not force:
+                with _state_lock:
+                    cached = _on_demand_cache.get(code)
+                    if cached and (time.time() - cached[0]) < _ON_DEMAND_TTL_SEC:
+                        self._send_json(cached[1])
+                        return
+
+            api_key = fetch_dart.load_env_key("DART_API_KEY")
+            if not api_key:
+                self._send_json(
+                    {"error": "DART_API_KEY 환경변수가 설정되지 않아 실시간 OpenDART 정밀조회를 실행할 수 없습니다."},
+                    status=400,
+                )
+                return
+
+            cc = req_cc
+            nm = req_nm
+            if not cc or not nm:
+                krx_detail = ((_load_krx_cache() or {}).get("details") or {}).get(code) or {}
+                cc = cc or str(krx_detail.get("corp_code") or "")
+                nm = nm or str(krx_detail.get("name") or "")
+            if not cc or not nm:
+                try:
+                    for it in fetch_dart.get_corp_list(api_key):
+                        if it.get("stock_code") == code:
+                            cc = cc or str(it.get("corp_code") or "")
+                            nm = nm or str(it.get("name") or "")
+                            break
+                except Exception:
+                    pass
+            if not cc:
+                try:
+                    cc = str(fetch_dart.get_corp_code_map(api_key).get(code) or "")
+                except Exception:
+                    pass
+            if not cc:
+                self._send_json(
+                    {"error": f"종목코드 {code}의 OpenDART 고유번호를 찾지 못했습니다."},
+                    status=404,
+                )
+                return
+
+            comp_spec = {"name": nm or code, "stock_code": code, "corp_code": cc, "sector": ""}
+            try:
+                payload = fetch_dart.collect_company(api_key, comp_spec, DATA_DIR / "raw_dart")
+                payload["_isOnDemandFull"] = True
+                payload["_isKrxLite"] = False
+                with _state_lock:
+                    _on_demand_cache[code] = (time.time(), payload)
+                self._send_json(payload)
+            except Exception as exc:
+                self._send_json({"error": f"OpenDART 실시간 조회 중 오류: {exc}"}, status=502)
             return
 
         if path == "/api/search":

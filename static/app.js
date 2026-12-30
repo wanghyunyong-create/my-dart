@@ -63,9 +63,12 @@
   let krxIndexMeta = null;
   let krxIndexList = [];
   let krxIndexMap = {};
-  let krxDetailCache = {}; // { stock_code: adaptedCompanyObj }
+  let krxIndexLoaded = false;
+  let krxDetailCache = {}; // { stock_code: adaptedCompanyObj or on-demand full OpenDART obj }
   let krxShardCache = {}; // { "00": rawShardMap }
   let krxLoadingCode = "";
+  let onDemandLoadingCode = "";
+  let onDemandErrorMsg = "";
 
   // Chosung search helper
   const CHOSUNG = ["ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ","ㅅ","ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
@@ -333,7 +336,10 @@
     try {
       const url = isStaticMode ? `./data/krx_index.json?t=${Date.now()}` : "/api/krx/index";
       const resp = await fetch(url);
-      if (!resp.ok) return;
+      if (!resp.ok) {
+        krxIndexLoaded = true;
+        return;
+      }
       const raw = await resp.json();
       krxIndexMeta = raw;
       const rows = raw.rows || [];
@@ -363,8 +369,12 @@
       krxIndexList.forEach((it) => {
         krxIndexMap[it.sc] = it;
       });
+      krxIndexLoaded = true;
       if ($("watchAllCount")) {
         $("watchAllCount").textContent = krxIndexList.length.toLocaleString("ko-KR");
+      }
+      if ($("navAllDartCount")) {
+        $("navAllDartCount").textContent = krxIndexList.length.toLocaleString("ko-KR");
       }
       if ($("searchTotalBadge")) {
         $("searchTotalBadge").textContent = `(코스피 ${raw.kospi_count || 0} · 코스닥 ${raw.kosdaq_count || 0} · 총 ${krxIndexList.length.toLocaleString("ko-KR")}개)`;
@@ -374,15 +384,16 @@
       if (hashCode && !appData?.companies?.[hashCode] && krxIndexMap[hashCode]) {
         selectCompany(hashCode, true);
       } else {
-        renderRightDock();
+        renderShellChrome();
         if (currentRoute === "watchlist" && watchScope === "all") renderWatchlistView();
+        else if (currentRoute === "company" && activeTab === "compare") renderCompanyAnalysisTabs(getCompany());
       }
     } catch {
-      // KRX index optional fallback
+      krxIndexLoaded = true;
     }
   }
 
-  async function ensureKrxDetailLoaded(code) {
+  async function ensureKrxDetailLoaded(code, reRenderAfter = true) {
     if (appData?.companies?.[code] || krxDetailCache[code]) return;
     if (!krxIndexMap[code]) return;
     krxLoadingCode = code;
@@ -406,9 +417,68 @@
       // keep placeholder
     } finally {
       if (krxLoadingCode === code) krxLoadingCode = "";
-      if (selectedCode === code && currentRoute === "company") {
-        renderCompanyWorkspace();
+      if (reRenderAfter) {
+        if (selectedCode === code && currentRoute === "company") {
+          renderCompanyWorkspace();
+        } else if (currentRoute === "company" && activeTab === "compare") {
+          renderCompanyAnalysisTabs(getCompany());
+        } else if (currentRoute === "tools") {
+          renderToolsView();
+        }
       }
+    }
+  }
+
+  async function loadOnDemandFullOpenDart(code, corpCode = "", name = "") {
+    if (isStaticMode || !code) return;
+    onDemandLoadingCode = code;
+    onDemandErrorMsg = "";
+    if (selectedCode === code && currentRoute === "company") {
+      renderCompanyWorkspace();
+    }
+    try {
+      const qs = new URLSearchParams({ code });
+      if (corpCode) qs.set("corp_code", corpCode);
+      if (name) qs.set("name", name);
+      const resp = await fetch(`/api/opendart/company?${qs.toString()}`);
+      const json = await resp.json();
+      if (!resp.ok) {
+        onDemandErrorMsg = json.error || "OpenDART 실시간 정밀조회에 실패했습니다.";
+        return;
+      }
+      json._isOnDemandFull = true;
+      json._isKrxLite = false;
+      krxDetailCache[code] = json;
+      onDemandErrorMsg = "";
+    } catch {
+      onDemandErrorMsg = "로컬 서버와 통신할 수 없습니다.";
+    } finally {
+      if (onDemandLoadingCode === code) onDemandLoadingCode = "";
+      renderAll();
+    }
+  }
+
+  function openNonWatchlistOnDemand(code, corpCode = "", name = "") {
+    if (!code) return;
+    if (!krxIndexMap[code] && !krxDetailCache[code] && !appData?.companies?.[code]) {
+      krxDetailCache[code] = {
+        _isKrxLite: true,
+        _loadingDetail: true,
+        company: { name: name || code, stock_code: code, corp_code: corpCode || "", sector: "OpenDART 실시간" },
+        profile: { corp_name: name || code },
+        market: {},
+        shares: {},
+        disclosures: [],
+        researches: [],
+        quarters: [],
+        annual: [],
+        prices: [],
+        krxSummary: { sc: code, cc: corpCode || "", nm: name || code, mk: "DART" },
+      };
+    }
+    selectCompany(code, true);
+    if (!isStaticMode && !appData?.companies?.[code]) {
+      loadOnDemandFullOpenDart(code, corpCode, name);
     }
   }
 
@@ -431,6 +501,7 @@
     if (!code || !hasAnyCompany(code)) return;
     selectedCode = code;
     selectedTablePeriod = "";
+    onDemandErrorMsg = "";
     $("feedInlineDetail").classList.add("hidden");
 
     if (!openTabs.includes(code)) {
@@ -467,7 +538,16 @@
   }
 
   function switchRoute(route) {
-    currentRoute = route;
+    if (route === "all_dart") {
+      watchScope = "all";
+      watchPage = 1;
+      currentRoute = "watchlist";
+    } else if (route === "watchlist") {
+      watchScope = "watch";
+      currentRoute = "watchlist";
+    } else {
+      currentRoute = route;
+    }
     $("leftSidebar").classList.remove("mobile-open");
     renderAll();
   }
@@ -478,10 +558,15 @@
   function renderShellChrome() {
     const codes = getOrderedCodes();
     $("navWatchCount").textContent = String(codes.length);
+    if ($("navAllDartCount") && krxIndexList.length) {
+      $("navAllDartCount").textContent = krxIndexList.length.toLocaleString("ko-KR");
+    }
 
-    // Primary Nav active state
+    // Primary Nav active state (sync 'watchlist' vs 'all_dart' with watchScope)
+    const activeNavKey =
+      currentRoute === "watchlist" ? (watchScope === "all" ? "all_dart" : "watchlist") : currentRoute;
     document.querySelectorAll("#primaryNav .nav-item").forEach((btn) => {
-      btn.classList.toggle("active", btn.dataset.route === currentRoute);
+      btn.classList.toggle("active", btn.dataset.route === activeNavKey);
     });
 
     // Route Views visibility
@@ -496,11 +581,17 @@
       $(elId).classList.toggle("hidden", rk !== currentRoute);
     });
 
-    // Open Stock Tabs in Top Bar
-    openTabs = openTabs.filter((c) => hasAnyCompany(c));
-    if (!openTabs.length && selectedCode) openTabs = [selectedCode];
+    // Open Stock Tabs in Top Bar (preserve non-watchlist tabs until krxIndexLoaded finishes)
+    if (krxIndexLoaded) {
+      openTabs = openTabs.filter((c) => hasAnyCompany(c));
+    }
+    const visibleTabs = openTabs.filter((c) => hasAnyCompany(c));
+    if (!visibleTabs.length && selectedCode && hasAnyCompany(selectedCode)) {
+      visibleTabs.push(selectedCode);
+      if (!openTabs.includes(selectedCode)) openTabs.push(selectedCode);
+    }
     const tabsBar = $("openTabsBar");
-    tabsBar.innerHTML = openTabs
+    tabsBar.innerHTML = visibleTabs
       .map((code) => {
         const comp = getCompany(code);
         const pct = comp?.market?.change_pct;
@@ -515,7 +606,7 @@
           <div class="stock-tab-pill ${currentRoute === "company" && code === selectedCode ? "active" : ""}" data-tabcode="${esc(code)}">
             <span>${esc(comp.company.name)}</span>
             ${pctStr ? `<span class="stock-tab-chg ${chgCls}">${pctStr}</span>` : ""}
-            ${openTabs.length > 1 ? `<button type="button" class="stock-tab-close" data-closetab="${esc(code)}" title="탭 닫기">×</button>` : ""}
+            ${visibleTabs.length > 1 ? `<button type="button" class="stock-tab-close" data-closetab="${esc(code)}" title="탭 닫기">×</button>` : ""}
           </div>
         `;
       })
@@ -1282,10 +1373,19 @@
       activeTab === "trade" || (activeTab === "stock" && activeSubTab === "price")
     );
     $("horizonGroup").classList.toggle("hidden", activeTab === "trade");
-    $("stockOverlayWrap").classList.toggle("hidden", activeTab === "trade");
+    $("stockOverlayWrap").classList.toggle("hidden", activeTab === "trade" || Boolean(comp._isKrxLite));
     $("displayModeGroup").classList.toggle("hidden", activeTab === "trade");
 
     const canvas = $("analysisCanvas");
+    if (comp._loadingDetail || onDemandLoadingCode === comp.company.stock_code) {
+      const msg =
+        onDemandLoadingCode === comp.company.stock_code
+          ? `${esc(comp.company.name)}의 OpenDART 5개년 공식 재무제표(손익·재무상태·현금흐름)·공시를 실시간 조회 중입니다… (관심기업 미등록, 약 5~10초)`
+          : `${esc(comp.company.name)}의 OpenDART 공식 재무 데이터를 불러오는 중입니다…`;
+      canvas.innerHTML = `<div class="b-card"><div class="empty-box">${msg}</div></div>`;
+      return;
+    }
+
     const series = C.buildFinancialSeries(comp, aggMode, horizonYears, exTreasury);
 
     if (displayMode === "table" && activeTab !== "compare" && activeTab !== "trade") {
@@ -1304,34 +1404,55 @@
 
   function renderFullMetricsTableMode(canvas, comp, series) {
     if (!series.length) {
-      canvas.innerHTML = `<div class="b-card"><div class="empty-box">표시할 재무 데이터가 없습니다.</div></div>`;
+      canvas.innerHTML = `
+        ${comp._isKrxLite || comp._isOnDemandFull ? renderKrxLiteBannerHtml(comp) : ""}
+        <div class="b-card"><div class="empty-box">표시할 재무 데이터가 없습니다.</div></div>
+      `;
+      bindKrxBannerActions(comp);
       return;
     }
     const cols = series.slice().reverse();
-    const metrics = [
+    const hasCogsOrSga = cols.some((c) => c.cogs !== null && c.cogs !== undefined);
+    const allMetrics = [
       { label: "매출액", key: "revenue", fmt: fmtTM },
-      { label: "매출원가", key: "cogs", fmt: fmtTM },
-      { label: "판관비", key: "sga", fmt: fmtTM },
+      ...(hasCogsOrSga
+        ? [
+            { label: "매출원가", key: "cogs", fmt: fmtTM },
+            { label: "판관비", key: "sga", fmt: fmtTM },
+          ]
+        : [{ label: "영업비용", key: "op_expenses", fmt: fmtTM }]),
       { label: "영업이익", key: "operating_profit", fmt: fmtTM },
       { label: "영업이익률", key: "opm", fmt: (v) => fmtPctVal(v, 1) },
+      { label: "법인세차감전이익", key: "ebt", fmt: fmtTM },
       { label: "순이익", key: "net_income", fmt: fmtTM },
-      { label: "지배주주순이익", key: "net_income_ctrl", fmt: fmtTM },
+      ...(comp._isKrxLite ? [] : [{ label: "지배주주순이익", key: "net_income_ctrl", fmt: fmtTM }]),
+      { label: "순이익률", key: "npm", fmt: (v) => fmtPctVal(v, 1) },
       { label: "자산총계", key: "assets", fmt: fmtTM },
+      { label: "유동자산", key: "current_assets", fmt: fmtTM },
+      { label: "현금성자산", key: "cash", fmt: fmtTM },
       { label: "부채총계", key: "liabilities", fmt: fmtTM },
+      { label: "유동부채", key: "current_liabilities", fmt: fmtTM },
       { label: "자본총계", key: "equity", fmt: fmtTM },
+      { label: "이익잉여금", key: "retained_earnings", fmt: fmtTM },
       { label: "부채비율", key: "debt_ratio", fmt: (v) => fmtPctVal(v, 1) },
+      { label: "유동비율", key: "current_ratio", fmt: (v) => fmtPctVal(v, 1) },
       { label: "ROE", key: "roe", fmt: (v) => fmtPctVal(v, 1) },
       { label: "영업활동현금흐름", key: "ocf", fmt: fmtTM },
       { label: "자본지출(CAPEX)", key: "capex", fmt: fmtTM },
       { label: "잉여현금흐름(FCF)", key: "fcf", fmt: fmtTM },
+      { label: "현금배당 지급액", key: "dividends_paid", fmt: fmtTM },
       { label: "EPS (원)", key: "eps", fmt: (v) => (v !== null && v !== undefined ? Math.round(v).toLocaleString("ko-KR") : "—") },
       { label: "BPS (원)", key: "bps", fmt: (v) => (v !== null && v !== undefined ? Math.round(v).toLocaleString("ko-KR") : "—") },
     ];
+    const metrics = allMetrics.filter((m) =>
+      cols.some((c) => c[m.key] !== null && c[m.key] !== undefined && !Number.isNaN(c[m.key]))
+    );
 
     canvas.innerHTML = `
+      ${comp._isKrxLite || comp._isOnDemandFull ? renderKrxLiteBannerHtml(comp) : ""}
       <div class="b-card">
         <div class="b-card-head">
-          <div class="b-card-title">${esc(comp.company.name)} 통합 재무 데이터표 <span class="b-card-unit">(${aggMode === "ttm" ? "4분기누적" : aggMode === "q" ? "분기 단독" : "연간"})</span></div>
+          <div class="b-card-title">${esc(comp.company.name)} 통합 재무 데이터표 <span class="b-card-unit">(${aggMode === "ttm" ? "4분기누적" : aggMode === "q" ? "분기 단독" : "연간"} · OpenDART 공식)</span></div>
         </div>
         <div class="sheet-scroll">
           <table class="screener-table">
@@ -1357,35 +1478,63 @@
         </div>
       </div>
     `;
+    bindKrxBannerActions(comp);
   }
 
   /* ---- TAB 1: 요약 (Butler Multi-Chart Overview Dashboard) ---- */
   function renderKrxLiteBannerHtml(comp) {
-    const discUrl = comp.disclosures?.[0]?.url || `https://dart.fss.or.kr/dsab007/main.do`;
-    const addAction = !isStaticMode
-      ? `<button type="button" class="primary-sm-btn" id="promoteToWatchBtn">+ 관심기업 등록 (5년 풀 분석)</button>`
-      : appData?.config_edit_url
-        ? `<a href="${esc(appData.config_edit_url)}" target="_blank" rel="noopener noreferrer" class="primary-sm-btn" style="text-decoration:none;">⭐ 관심기업 등록 (GitHub)</a>`
+    const discUrl =
+      comp.disclosures?.[0]?.url ||
+      `https://dart.fss.or.kr/dsab007/main.do`;
+    const prof = comp.profile || {};
+    const idx = comp.krxSummary || {};
+    const fsLabel = (idx.fs || comp.quarters?.[comp.quarters.length - 1]?.fs_div) === "CFS" ? "연결" : "별도";
+    const repInfo = prof.latest_report
+      ? `${esc(prof.latest_report)}${prof.rcept_dt ? ` · 제출일 ${esc(prof.rcept_dt)}` : ""}`
+      : idx.lp
+        ? `${esc(idx.lp)} 결산 기준`
+        : "최근 공시 기준";
+
+    const liveFetchBtn =
+      !isStaticMode && comp._isKrxLite
+        ? `<button type="button" class="primary-sm-btn" id="fetchFullOpenDartBtn" title="관심기업에 등록하지 않고 OpenDART 5개년 손익·재무상태·현금흐름·공시를 실시간 조회합니다">⚡ OpenDART 실시간 정밀조회 (미등록)</button>`
         : "";
+    const addAction = !isStaticMode
+      ? `<button type="button" class="ghost-btn" id="promoteToWatchBtn">+ 관심기업 등록</button>`
+      : appData?.config_edit_url
+        ? `<a href="${esc(appData.config_edit_url)}" target="_blank" rel="noopener noreferrer" class="ghost-btn" style="text-decoration:none;">⭐ 관심기업 등록 (GitHub)</a>`
+        : "";
+
+    const subtitle = comp._isOnDemandFull
+      ? `<strong>OpenDART 실시간 정밀조회 (관심기업 미등록)</strong> · 최근 5개년 공식 손익·재무상태·현금흐름표와 공시·시세를 즉시 조회했습니다.`
+      : `<strong>OpenDART 공식 재무 현황 (관심기업 미등록 조회)</strong> · ${repInfo} (${fsLabel} · 최근 3개년 연간 및 최대 7개 분기)`;
+
     return `
       <div class="dart-lite-banner">
         <div>
-          <strong>OpenDART 공식 재무 현황</strong> · 최근 3개년 연간 및 최대 7개 분기 연결/별도 공식 공시 데이터를 표시합니다.
+          ${subtitle}
+          ${onDemandErrorMsg ? `<div style="color:var(--kr-down);margin-top:4px;font-weight:600;">${esc(onDemandErrorMsg)}</div>` : ""}
         </div>
-        <div style="display:flex;gap:6px;align-items:center;">
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
           <a href="${esc(discUrl)}" target="_blank" rel="noopener noreferrer" class="ghost-btn">📄 DART 공시 원문 ↗</a>
+          ${liveFetchBtn}
           ${addAction}
         </div>
       </div>
     `;
   }
 
+  function bindKrxBannerActions(comp) {
+    $("fetchFullOpenDartBtn")?.addEventListener("click", () => {
+      loadOnDemandFullOpenDart(comp.company.stock_code, comp.company.corp_code, comp.company.name);
+    });
+    $("promoteToWatchBtn")?.addEventListener("click", () => {
+      addCompanyOnServer(comp.company.name, comp.company.stock_code);
+    });
+  }
+
   function renderSummaryTab(canvas, comp, series) {
     if (comp._isKrxLite) {
-      if (comp._loadingDetail) {
-        canvas.innerHTML = `<div class="b-card"><div class="empty-box">${esc(comp.company.name)}의 OpenDART 공식 재무 데이터를 불러오는 중입니다…</div></div>`;
-        return;
-      }
       const annSeries = C.buildFinancialSeries(comp, "y", 5, false);
       const qSeries = C.buildFinancialSeries(comp, "q", 5, false);
       const displaySer = series.length ? series : annSeries;
@@ -1395,7 +1544,7 @@
         <div class="chart-grid-2">
           <div class="b-card">
             <div class="b-card-head">
-              <div class="b-card-title">매출 · 영업이익 · 순이익 추이 <span class="b-card-unit">(${aggMode === "ttm" ? "4분기누적" : aggMode === "q" ? "분기" : "연간"})</span></div>
+              <div class="b-card-title">매출 · 영업이익 · 순이익 추이 <span class="b-card-unit">(${aggMode === "ttm" ? "연간·4분기누적" : aggMode === "q" ? "분기" : "연간"})</span></div>
             </div>
             <div class="svg-chart-box" id="liteChartPerf"></div>
           </div>
@@ -1426,9 +1575,33 @@
                   ${renderPeriodSummaryTableHtml(qSeries.slice(-5).reverse(), qSeries[qSeries.length - 1].period, [
                     { label: "매출액", key: "revenue", showYoY: true },
                     { label: "영업이익", key: "operating_profit", showYoY: true },
+                    { label: "법인세차감전이익", key: "ebt", showYoY: true },
                     { label: "순이익", key: "net_income", showYoY: true },
                     { label: "자본총계", key: "equity" },
                     { label: "부채비율", key: "debt_ratio", fmt: (v) => fmtPctVal(v, 1) },
+                    { label: "유동비율", key: "current_ratio", fmt: (v) => fmtPctVal(v, 1) },
+                  ])}
+                </div>
+              </div>`
+            : ""
+        }
+        ${
+          annSeries.length
+            ? `<div class="b-card">
+                <div class="b-card-head"><div class="b-card-title">연간 재무상태표 · 손익 요약 (OpenDART 사업보고서)</div></div>
+                <div class="sheet-scroll">
+                  ${renderPeriodSummaryTableHtml(annSeries.slice().reverse(), annSeries[annSeries.length - 1].period, [
+                    { label: "매출액", key: "revenue", showYoY: true },
+                    { label: "영업이익", key: "operating_profit", showYoY: true },
+                    { label: "순이익", key: "net_income", showYoY: true },
+                    { label: "자산총계", key: "assets", showYoY: true },
+                    { label: "유동자산", key: "current_assets", showYoY: true },
+                    { label: "부채총계", key: "liabilities", showYoY: true },
+                    { label: "유동부채", key: "current_liabilities", showYoY: true },
+                    { label: "자본총계", key: "equity", showYoY: true },
+                    { label: "이익잉여금", key: "retained_earnings", showYoY: true },
+                    { label: "부채비율", key: "debt_ratio", fmt: (v) => fmtPctVal(v, 1) },
+                    { label: "유동비율", key: "current_ratio", fmt: (v) => fmtPctVal(v, 1) },
                   ])}
                 </div>
               </div>`
@@ -1436,9 +1609,7 @@
         }
       `;
 
-      $("promoteToWatchBtn")?.addEventListener("click", () => {
-        addCompanyOnServer(comp.company.name, comp.company.stock_code);
-      });
+      bindKrxBannerActions(comp);
 
       C.renderComboChart($("liteChartPerf"), {
         data: displaySer,
@@ -1482,6 +1653,7 @@
 
     const usesOpex = series.some((s) => s.uses_op_expenses || s.cogs === null);
     canvas.innerHTML = `
+      ${comp._isOnDemandFull ? renderKrxLiteBannerHtml(comp) : ""}
       <div class="section-heading-row">
         <span class="section-heading">재무 · 손익 요약</span>
       </div>
@@ -1548,6 +1720,7 @@
           : ""
       }
     `;
+    bindKrxBannerActions(comp);
 
     // 1. Butler Signature Stacked Performance Chart
     const stackDefs = usesOpex
@@ -2029,8 +2202,13 @@
   }
 
   function renderFinancialsTab(canvas, comp, series) {
+    const showBanner = Boolean(comp._isKrxLite || comp._isOnDemandFull);
     if (!series.length) {
-      canvas.innerHTML = `<div class="b-card"><div class="empty-box">수집된 재무제표 데이터가 없습니다.</div></div>`;
+      canvas.innerHTML = `
+        ${showBanner ? renderKrxLiteBannerHtml(comp) : ""}
+        <div class="b-card"><div class="empty-box">수집된 재무제표 데이터가 없습니다.</div></div>
+      `;
+      bindKrxBannerActions(comp);
       return;
     }
 
@@ -2040,48 +2218,78 @@
     }
     const curPt = series.find((s) => s.period === selectedTablePeriod) || recent5[0];
     const prevPt = curPt.prev || null;
+    const latestWithPrev = series.slice().reverse().find((s) => s.prev) || null;
 
     if (activeSubTab === "waterfall") {
+      const wfPt = prevPt ? curPt : latestWithPrev || curPt;
+      const wfPrev = wfPt.prev || null;
       canvas.innerHTML = `
+        ${showBanner ? renderKrxLiteBannerHtml(comp) : ""}
         <div class="b-card">
           <div class="b-card-head">
-            <div class="b-card-title">더 팔았나 비용을 아꼈나 — 영업이익 전년 대비 증감 요인 (${esc(curPt.fullLabel)})</div>
-            <div style="display:flex;gap:6px;align-items:center;">
+            <div class="b-card-title">더 팔았나 비용을 아꼈나 — 영업이익 전년 대비 증감 요인 (${esc(wfPt.fullLabel)})</div>
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
               <select id="wfPeriodSelect" class="mini-select">
                 ${series
                   .slice()
                   .reverse()
-                  .map((s) => `<option value="${esc(s.period)}" ${s.period === curPt.period ? "selected" : ""}>${esc(s.label)} (${esc(s.period)})</option>`)
+                  .map((s) => `<option value="${esc(s.period)}" ${s.period === wfPt.period ? "selected" : ""}>${esc(s.label)} (${esc(s.period)})${s.prev ? "" : " · 전년없음"}</option>`)
                   .join("")}
               </select>
+              ${
+                !wfPrev && comp._isKrxLite && aggMode === "ttm"
+                  ? `<button type="button" class="primary-sm-btn" id="switchToQForWfBtn">분기 YoY로 보기</button>`
+                  : ""
+              }
               <button type="button" class="ghost-btn" id="openWfCalcDrawerBtn">계산 과정 보기</button>
             </div>
           </div>
           <div class="svg-chart-box tall" id="wfMainBox"></div>
         </div>
       `;
-      lastWaterfallCalc = C.renderYoYFactorWaterfall($("wfMainBox"), curPt, prevPt);
+      bindKrxBannerActions(comp);
+      lastWaterfallCalc = C.renderYoYFactorWaterfall($("wfMainBox"), wfPt, wfPrev);
       $("wfPeriodSelect")?.addEventListener("change", (e) => {
         selectedTablePeriod = e.target.value;
         renderFinancialsTab(canvas, comp, series);
+      });
+      $("switchToQForWfBtn")?.addEventListener("click", () => {
+        aggMode = "q";
+        selectedTablePeriod = "";
+        renderCompanyAnalysisTabs(comp);
       });
       $("openWfCalcDrawerBtn")?.addEventListener("click", openWaterfallCalcDrawer);
       return;
     }
 
     if (activeSubTab === "bs") {
-      const tableHtml = renderPeriodSummaryTableHtml(recent5, curPt.period, [
-        { label: "자산총계", key: "assets", showYoY: true },
-        { label: "부채총계", key: "liabilities", showYoY: true },
-        { label: "자본총계", key: "equity", showYoY: true },
-        { label: "지배주주자본", key: "equity_ctrl", showYoY: true },
-        { label: "현금성자산", key: "cash", showYoY: true },
-        { label: "부채비율", key: "debt_ratio", fmt: (v) => fmtPctVal(v, 1) },
-      ]);
+      const hasCash = series.some((s) => s.cash !== null && s.cash !== undefined);
+      const bsRows = hasCash
+        ? [
+            { label: "자산총계", key: "assets", showYoY: true },
+            { label: "부채총계", key: "liabilities", showYoY: true },
+            { label: "자본총계", key: "equity", showYoY: true },
+            { label: "지배주주자본", key: "equity_ctrl", showYoY: true },
+            { label: "현금성자산", key: "cash", showYoY: true },
+            { label: "부채비율", key: "debt_ratio", fmt: (v) => fmtPctVal(v, 1) },
+            { label: "유동비율", key: "current_ratio", fmt: (v) => fmtPctVal(v, 1) },
+          ]
+        : [
+            { label: "자산총계", key: "assets", showYoY: true },
+            { label: "유동자산", key: "current_assets", showYoY: true },
+            { label: "부채총계", key: "liabilities", showYoY: true },
+            { label: "유동부채", key: "current_liabilities", showYoY: true },
+            { label: "자본총계", key: "equity", showYoY: true },
+            { label: "이익잉여금", key: "retained_earnings", showYoY: true },
+            { label: "부채비율", key: "debt_ratio", fmt: (v) => fmtPctVal(v, 1) },
+            { label: "유동비율", key: "current_ratio", fmt: (v) => fmtPctVal(v, 1) },
+          ];
+      const tableHtml = renderPeriodSummaryTableHtml(recent5, curPt.period, bsRows);
       canvas.innerHTML = `
+        ${showBanner ? renderKrxLiteBannerHtml(comp) : ""}
         <div class="b-card">
           <div class="b-card-head">
-            <div class="b-card-title">재무상태표 요약 <span class="b-card-unit">(기말 잔액 · 컬럼 클릭 시 기간 전환)</span></div>
+            <div class="b-card-title">재무상태표 요약 <span class="b-card-unit">(기말 잔액 · OpenDART 공식 · 컬럼 클릭 시 기간 전환)</span></div>
           </div>
           <div class="sheet-scroll">${tableHtml}</div>
         </div>
@@ -2091,11 +2299,12 @@
             <div class="svg-chart-box" id="bsTrendChart"></div>
           </div>
           <div class="b-card">
-            <div class="b-card-head"><div class="b-card-title">현금성자산 & 부채비율(%)</div></div>
+            <div class="b-card-head"><div class="b-card-title">${hasCash ? "현금성자산 & 부채비율(%)" : "유동자산 · 유동부채 & 유동비율(%)"}</div></div>
             <div class="svg-chart-box" id="bsCashChart"></div>
           </div>
         </div>
       `;
+      bindKrxBannerActions(comp);
       C.renderComboChart($("bsTrendChart"), {
         data: series,
         stackedBars: [
@@ -2104,14 +2313,50 @@
         ],
         lines: [{ key: "assets", label: "자산총계", color: "#5b42f3", axis: "left" }],
       });
-      C.renderComboChart($("bsCashChart"), {
-        data: series,
-        bars: [{ key: "cash", label: "현금성자산", color: "#34d399", axis: "left" }],
-        lines: [{ key: "debt_ratio", label: "부채비율(우)", color: "#e12d39", axis: "right", kind: "pct" }],
-        leftKind: "money",
-        rightKind: "pct",
-      });
+      if (hasCash) {
+        C.renderComboChart($("bsCashChart"), {
+          data: series,
+          bars: [{ key: "cash", label: "현금성자산", color: "#34d399", axis: "left" }],
+          lines: [{ key: "debt_ratio", label: "부채비율(우)", color: "#e12d39", axis: "right", kind: "pct" }],
+          leftKind: "money",
+          rightKind: "pct",
+        });
+      } else {
+        C.renderComboChart($("bsCashChart"), {
+          data: series,
+          bars: [
+            { key: "current_assets", label: "유동자산", color: "#34d399", axis: "left" },
+            { key: "current_liabilities", label: "유동부채", color: "#fbbf24", axis: "left" },
+          ],
+          lines: [{ key: "current_ratio", label: "유동비율(우)", color: "#5b42f3", axis: "right", kind: "pct" }],
+          leftKind: "money",
+          rightKind: "pct",
+        });
+      }
     } else if (activeSubTab === "cf") {
+      const hasCf = series.some((s) => s.ocf !== null && s.ocf !== undefined);
+      if (!hasCf && comp._isKrxLite) {
+        const discUrl = comp.disclosures?.[0]?.url || `https://dart.fss.or.kr/dsab007/main.do`;
+        canvas.innerHTML = `
+          ${renderKrxLiteBannerHtml(comp)}
+          <div class="b-card" style="text-align:center;padding:36px 20px;">
+            <h3 style="font-size:15px;font-weight:800;">전 종목 초고속 스냅샷은 손익계산서·재무상태표(OpenDART 다중회사 주요계정) 기준입니다</h3>
+            <p style="color:var(--text-muted);margin-top:8px;max-width:560px;margin-left:auto;margin-right:auto;line-height:1.6;">
+              현금흐름표(영업CF · CAPEX · FCF)는 OpenDART 공시 원문에서 바로 확인하거나,${!isStaticMode ? " 상단의 <strong>⚡ OpenDART 실시간 정밀조회 (미등록)</strong> 버튼으로 관심기업 등록 없이 즉시 불러올 수 있습니다." : " 관심기업 등록 시 5개년 전체 현금흐름표가 자동 수집됩니다."}
+            </p>
+            <div style="margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+              <a href="${esc(discUrl)}" target="_blank" rel="noopener noreferrer" class="ghost-btn" style="text-decoration:none;">📄 DART 공시 원문에서 현금흐름표 보기 ↗</a>
+              ${!isStaticMode ? `<button type="button" class="primary-sm-btn" id="cfLiveFetchBtn">⚡ 현금흐름표 포함 실시간 조회 (미등록)</button>` : ""}
+            </div>
+          </div>
+        `;
+        bindKrxBannerActions(comp);
+        $("cfLiveFetchBtn")?.addEventListener("click", () => {
+          loadOnDemandFullOpenDart(comp.company.stock_code, comp.company.corp_code, comp.company.name);
+        });
+        return;
+      }
+
       const tableHtml = renderPeriodSummaryTableHtml(recent5, curPt.period, [
         { label: "영업활동현금흐름", key: "ocf", showYoY: true },
         { label: "자본지출 (CAPEX)", key: "capex", showYoY: true },
@@ -2120,6 +2365,7 @@
         { label: "재무활동현금흐름", key: "fcf_fin" },
       ]);
       canvas.innerHTML = `
+        ${showBanner ? renderKrxLiteBannerHtml(comp) : ""}
         <div class="b-card">
           <div class="b-card-head"><div class="b-card-title">현금흐름표 요약</div></div>
           <div class="sheet-scroll">${tableHtml}</div>
@@ -2135,6 +2381,7 @@
           </div>
         </div>
       `;
+      bindKrxBannerActions(comp);
       C.renderComboChart($("cfMainChart"), {
         data: series,
         bars: [{ key: "fcf", label: "FCF", color: "#60a5fa", axis: "left", colorBySign: true }],
@@ -2153,12 +2400,18 @@
       });
     } else {
       // Default Sub-tab: 손익계산서 (Butler Top Table + Right Mini Structure Waterfall + Bottom Charts)
-      const tableHtml = renderPeriodSummaryTableHtml(recent5, curPt.period, [
+      const hasEbt = recent5.some((p) => p.ebt !== null && p.ebt !== undefined);
+      const isRows = [
         { label: "매출액", key: "revenue", showYoY: true },
         { label: "영업이익", key: "operating_profit", showYoY: true },
+        ...(hasEbt ? [{ label: "법인세차감전이익", key: "ebt", showYoY: true }] : []),
         { label: "순이익", key: "net_income", showYoY: true },
-      ]);
+      ];
+      const tableHtml = renderPeriodSummaryTableHtml(recent5, curPt.period, isRows);
+      const wfTargetPt = prevPt ? curPt : latestWithPrev || curPt;
+      const wfTargetPrev = wfTargetPt.prev || null;
       canvas.innerHTML = `
+        ${showBanner ? renderKrxLiteBannerHtml(comp) : ""}
         <div class="fin-top-split">
           <div class="b-card">
             <div class="b-card-head">
@@ -2181,13 +2434,14 @@
           </div>
           <div class="b-card">
             <div class="b-card-head">
-              <div class="b-card-title">전년 대비 영업이익 증감 요인 (${esc(curPt.label)})</div>
+              <div class="b-card-title">전년 대비 영업이익 증감 요인 (${esc(wfTargetPt.label)})</div>
               <button type="button" class="ghost-btn" id="openIsCalcBtn" style="height:24px;font-size:11px;">계산 과정</button>
             </div>
             <div class="svg-chart-box" id="isYoYWfChart"></div>
           </div>
         </div>
       `;
+      bindKrxBannerActions(comp);
       C.renderIncomeStructureMiniWaterfall($("isMiniWfBox"), curPt);
       C.renderComboChart($("isRevOpChart"), {
         data: series,
@@ -2195,13 +2449,14 @@
           { key: "revenue", label: "매출액", color: "#93c5fd", axis: "left" },
           { key: "operating_profit", label: "영업이익", color: "#5b42f3", axis: "left", colorBySign: true },
         ],
-        lines: showStockOverlay
-          ? [{ key: "closePrice", label: "주가(우)", color: "var(--chart-price)", axis: "right" }]
-          : [],
+        lines:
+          showStockOverlay && !comp._isKrxLite
+            ? [{ key: "closePrice", label: "주가(우)", color: "var(--chart-price)", axis: "right" }]
+            : [],
         leftKind: "money",
         rightKind: "won",
       });
-      lastWaterfallCalc = C.renderYoYFactorWaterfall($("isYoYWfChart"), curPt, prevPt);
+      lastWaterfallCalc = C.renderYoYFactorWaterfall($("isYoYWfChart"), wfTargetPt, wfTargetPrev);
       $("openIsCalcBtn")?.addEventListener("click", openWaterfallCalcDrawer);
     }
 
@@ -2215,24 +2470,49 @@
 
   /* ---- TAB 3: 펀더멘탈 (Profitability & DuPont ROE / Growth / Stability) ---- */
   function renderFundamentalTab(canvas, comp, series) {
+    const showBanner = Boolean(comp._isKrxLite || comp._isOnDemandFull);
     if (!series.length) {
-      canvas.innerHTML = `<div class="b-card"><div class="empty-box">데이터가 없습니다.</div></div>`;
+      canvas.innerHTML = `
+        ${showBanner ? renderKrxLiteBannerHtml(comp) : ""}
+        <div class="b-card"><div class="empty-box">데이터가 없습니다.</div></div>
+      `;
+      bindKrxBannerActions(comp);
       return;
     }
     const recent5 = series.slice(-5).reverse();
 
     if (activeSubTab === "growth") {
-      const tableHtml = renderPeriodSummaryTableHtml(recent5, recent5[0].period, [
+      // If TTM has almost no YoY points (e.g. KRX 7-quarter snapshot), fall back or show quarterly YoY seamlessly
+      let growthSeries = series;
+      let growthNote = "";
+      const yoyCount = series.filter((s) => s.rev_yoy !== null && s.rev_yoy !== undefined).length;
+      if (aggMode === "ttm" && comp._isKrxLite) {
+        const qSer = C.buildFinancialSeries(comp, "q", 5, false);
+        const qYoyCount = qSer.filter((s) => s.rev_yoy !== null && s.rev_yoy !== undefined).length;
+        if (qYoyCount > yoyCount) {
+          growthSeries = qSer.filter((s) => s.prev);
+          growthNote = "최근 분기 전년동기대비(YoY) 자동 표시";
+        }
+      }
+      const gRecent5 = growthSeries.slice(-5).reverse();
+      const tableHtml = renderPeriodSummaryTableHtml(gRecent5, gRecent5[0]?.period || "", [
         { label: "매출 성장률 (YoY)", key: "rev_yoy", fmt: (v) => fmtPctVal(v, 1, true) },
         { label: "영업이익 성장률 (YoY)", key: "op_yoy", fmt: (v) => fmtPctVal(v, 1, true) },
         { label: "순이익 성장률 (YoY)", key: "ni_yoy", fmt: (v) => fmtPctVal(v, 1, true) },
       ]);
       canvas.innerHTML = `
-        <div class="b-card"><div class="b-card-head"><div class="b-card-title">성장성 지표 요약 (전년 동기 대비)</div></div><div class="sheet-scroll">${tableHtml}</div></div>
+        ${showBanner ? renderKrxLiteBannerHtml(comp) : ""}
+        <div class="b-card">
+          <div class="b-card-head">
+            <div class="b-card-title">성장성 지표 요약 (전년 동기 대비)${growthNote ? ` <span class="b-card-unit">(${esc(growthNote)})</span>` : ""}</div>
+          </div>
+          <div class="sheet-scroll">${tableHtml}</div>
+        </div>
         <div class="b-card"><div class="b-card-head"><div class="b-card-title">매출 · 영업이익 성장률 추이 (%)</div></div><div class="svg-chart-box tall" id="fundGrowthChart"></div></div>
       `;
+      bindKrxBannerActions(comp);
       C.renderComboChart($("fundGrowthChart"), {
-        data: series,
+        data: growthSeries,
         bars: [{ key: "rev_yoy", label: "매출 성장률(%)", color: "#6898f3", axis: "left", kind: "pct", colorBySign: true }],
         lines: [{ key: "op_yoy", label: "영업이익 성장률(%)", color: "#e12d39", axis: "left", kind: "pct" }],
         leftKind: "pct",
@@ -2241,15 +2521,27 @@
     }
 
     if (activeSubTab === "stability") {
-      const tableHtml = renderPeriodSummaryTableHtml(recent5, recent5[0].period, [
-        { label: "부채비율", key: "debt_ratio", fmt: (v) => fmtPctVal(v, 1) },
-        { label: "유동비율", key: "current_ratio", fmt: (v) => fmtPctVal(v, 1) },
-        { label: "현금성자산", key: "cash", fmt: fmtTM },
-      ]);
+      const hasCash = series.some((s) => s.cash !== null && s.cash !== undefined);
+      const stabRows = hasCash
+        ? [
+            { label: "부채비율", key: "debt_ratio", fmt: (v) => fmtPctVal(v, 1) },
+            { label: "유동비율", key: "current_ratio", fmt: (v) => fmtPctVal(v, 1) },
+            { label: "현금성자산", key: "cash", fmt: fmtTM },
+          ]
+        : [
+            { label: "부채비율", key: "debt_ratio", fmt: (v) => fmtPctVal(v, 1) },
+            { label: "유동비율", key: "current_ratio", fmt: (v) => fmtPctVal(v, 1) },
+            { label: "유동자산", key: "current_assets", fmt: fmtTM },
+            { label: "유동부채", key: "current_liabilities", fmt: fmtTM },
+            { label: "이익잉여금", key: "retained_earnings", fmt: fmtTM },
+          ];
+      const tableHtml = renderPeriodSummaryTableHtml(recent5, recent5[0].period, stabRows);
       canvas.innerHTML = `
+        ${showBanner ? renderKrxLiteBannerHtml(comp) : ""}
         <div class="b-card"><div class="b-card-head"><div class="b-card-title">재무 안정성 요약</div></div><div class="sheet-scroll">${tableHtml}</div></div>
         <div class="b-card"><div class="b-card-head"><div class="b-card-title">부채비율 & 유동비율 추이 (%)</div></div><div class="svg-chart-box tall" id="fundStabChart"></div></div>
       `;
+      bindKrxBannerActions(comp);
       C.renderComboChart($("fundStabChart"), {
         data: series,
         bars: [{ key: "debt_ratio", label: "부채비율(%)", color: "#fbbf24", axis: "left", kind: "pct" }],
@@ -2260,6 +2552,7 @@
     }
 
     // Default: Profitability & ROE DuPont
+    const hasGpm = series.some((s) => s.gpm !== null && s.gpm !== undefined);
     const tableHtml = renderPeriodSummaryTableHtml(recent5, recent5[0].period, [
       { label: "ROE", key: "roe", fmt: (v) => fmtPctVal(v, 1) },
       { label: "영업이익률", key: "opm", fmt: (v) => fmtPctVal(v, 1) },
@@ -2268,6 +2561,7 @@
       { label: "재무레버리지(배)", key: "dupont_lev", fmt: (v) => (v ? `${v.toFixed(2)}배` : "—") },
     ]);
     canvas.innerHTML = `
+      ${showBanner ? renderKrxLiteBannerHtml(comp) : ""}
       <div class="b-card">
         <div class="b-card-head"><div class="b-card-title">수익성 및 듀퐁 분해 요약</div></div>
         <div class="sheet-scroll">${tableHtml}</div>
@@ -2277,10 +2571,11 @@
         <div class="svg-chart-box tall" id="fundDupontChart"></div>
       </div>
       <div class="b-card">
-        <div class="b-card-head"><div class="b-card-title">이익률 추이 (매출총이익률 · 영업이익률 · 순이익률)</div></div>
+        <div class="b-card-head"><div class="b-card-title">이익률 추이 (${hasGpm ? "매출총이익률 · " : ""}영업이익률 · 순이익률)</div></div>
         <div class="svg-chart-box" id="fundMarginChart"></div>
       </div>
     `;
+    bindKrxBannerActions(comp);
     C.renderComboChart($("fundDupontChart"), {
       data: series,
       bars: [{ key: "roe", label: "ROE(%)", color: "#7c9cf8", axis: "left", kind: "pct", colorBySign: true }],
@@ -2292,13 +2587,14 @@
       leftKind: "pct",
       rightKind: "mult",
     });
+    const marginLines = [
+      ...(hasGpm ? [{ key: "gpm", label: "매출총이익률", color: "#eab308", axis: "left", kind: "pct" }] : []),
+      { key: "opm", label: "영업이익률", color: "#e12d39", axis: "left", kind: "pct" },
+      { key: "npm", label: "순이익률", color: "#10b981", axis: "left", kind: "pct" },
+    ];
     C.renderComboChart($("fundMarginChart"), {
       data: series,
-      lines: [
-        { key: "gpm", label: "매출총이익률", color: "#eab308", axis: "left", kind: "pct" },
-        { key: "opm", label: "영업이익률", color: "#e12d39", axis: "left", kind: "pct" },
-        { key: "npm", label: "순이익률", color: "#10b981", axis: "left", kind: "pct" },
-      ],
+      lines: marginLines,
       leftKind: "pct",
     });
   }
@@ -2309,13 +2605,18 @@
       canvas.innerHTML = `
         ${renderKrxLiteBannerHtml(comp)}
         <div class="b-card" style="text-align:center;padding:36px 20px;">
-          <h3 style="font-size:15px;font-weight:800;">5개년 주가 · PBR / PER / PSR 밴드는 관심기업 전용 분석입니다</h3>
-          <p style="color:var(--text-muted);margin-top:6px;">현재는 OpenDART 공식 재무제표 현황 모드입니다.<br/>이 기업을 관심기업 목록에 등록하면 5개년 주봉·발행주식·자사주 기반 밸류에이션 밴드와 현금흐름·공시 30건이 자동으로 생성됩니다.</p>
+          <h3 style="font-size:15px;font-weight:800;">5개년 주가 · PBR / PER / PSR 밴드 분석</h3>
+          <p style="color:var(--text-muted);margin-top:6px;line-height:1.6;">
+            현재는 OpenDART 공식 재무제표 현황 모드(손익·재무상태·수익성·성장성·안정성)입니다.<br/>
+            ${
+              !isStaticMode
+                ? "관심기업에 등록하지 않아도 상단의 <strong>⚡ OpenDART 실시간 정밀조회 (미등록)</strong>를 누르면 5개년 주봉·발행주식·자사주 기반 밸류에이션 밴드와 현금흐름·공시 30건을 바로 확인할 수 있습니다."
+                : "이 기업을 관심기업 목록에 등록하면 5개년 주봉·발행주식·자사주 기반 밸류에이션 밴드와 현금흐름·공시 30건이 자동으로 생성됩니다."
+            }
+          </p>
         </div>
       `;
-      $("promoteToWatchBtn")?.addEventListener("click", () => {
-        addCompanyOnServer(comp.company.name, comp.company.stock_code);
-      });
+      bindKrxBannerActions(comp);
       return;
     }
     if (activeSubTab === "pershare") {
@@ -2391,13 +2692,18 @@
       canvas.innerHTML = `
         ${renderKrxLiteBannerHtml(comp)}
         <div class="b-card" style="text-align:center;padding:36px 20px;">
-          <h3 style="font-size:15px;font-weight:800;">주간 주가·이동평균 및 배당·자사주 상세는 관심기업 등록 시 제공됩니다</h3>
-          <p style="color:var(--text-muted);margin-top:6px;">전 종목 검색 모드에서는 OpenDART 공식 손익계산서·재무상태표·수익성·성장성·안정성 분석을 초고속으로 제공합니다.</p>
+          <h3 style="font-size:15px;font-weight:800;">주간 주가 · 이동평균 및 배당 · 자사주 상세</h3>
+          <p style="color:var(--text-muted);margin-top:6px;line-height:1.6;">
+            전 종목 OpenDART 공식 모드에서는 손익계산서·재무상태표·수익성·성장성·안정성 분석을 초고속으로 제공합니다.<br/>
+            ${
+              !isStaticMode
+                ? "관심기업 등록 없이 상단의 <strong>⚡ OpenDART 실시간 정밀조회 (미등록)</strong>를 누르면 주간 주가·배당·자사주 정보까지 즉시 불러옵니다."
+                : "관심기업 등록 시 5개년 주간 주가·이동평균·배당·자사주 상세 분석이 함께 제공됩니다."
+            }
+          </p>
         </div>
       `;
-      $("promoteToWatchBtn")?.addEventListener("click", () => {
-        addCompanyOnServer(comp.company.name, comp.company.stock_code);
-      });
+      bindKrxBannerActions(comp);
       return;
     }
     const m = comp.market || {};
@@ -2405,39 +2711,154 @@
     const prices = comp.prices || [];
 
     if (activeSubTab === "dividend") {
-      const annualSeries = C.buildFinancialSeries(comp, "y", 5, false);
+      const annualSeries = C.buildFinancialSeries(comp, "y", 6, false);
+      const cfDivByYear = {};
+      annualSeries.forEach((pt) => {
+        if (pt._isFullYear || pt.quarter >= 3) {
+          cfDivByYear[pt.year] = pt.dividends_paid;
+        }
+      });
+      const divHist = (comp.dividends || [])
+        .slice()
+        .sort((a, b) => Number(a.year) - Number(b.year))
+        .map((d) => ({
+          ...d,
+          label: `${d.year}`,
+          fullLabel: `${d.year}년 사업연도 (OpenDART 배당에 관한 사항)`,
+          cf_paid: cfDivByYear[d.year] ?? null,
+        }));
+      const latestDiv = divHist.length ? divHist[divHist.length - 1] : null;
+      const latestAnnCf = annualSeries.length ? annualSeries[annualSeries.length - 1] : null;
+      const kpiDps = m.dps ?? latestDiv?.dps ?? null;
+      const kpiYield = m.div_yield ?? latestDiv?.div_yield ?? null;
+      const kpiTotalDiv = latestDiv?.cash_dividend_total ?? latestAnnCf?.dividends_paid ?? null;
+      const kpiPayout = latestDiv?.payout_ratio ?? null;
+
       canvas.innerHTML = `
+        ${comp._isOnDemandFull ? renderKrxLiteBannerHtml(comp) : ""}
         <div class="pf-kpi-row">
           <div class="pf-kpi-card">
             <div class="pf-kpi-label">최근 주당배당금 (DPS)</div>
-            <div class="pf-kpi-val">${m.dps ? `${m.dps.toLocaleString("ko-KR")}원` : "—"}</div>
-            <div class="pf-kpi-sub">시가 배당수익률 ${m.div_yield ? `${m.div_yield}%` : "—"}</div>
+            <div class="pf-kpi-val">${kpiDps ? `${Number(kpiDps).toLocaleString("ko-KR")}원` : "—"}</div>
+            <div class="pf-kpi-sub">배당수익률 ${kpiYield !== null && kpiYield !== undefined ? `${Number(kpiYield).toFixed(2)}%` : "—"}</div>
+          </div>
+          <div class="pf-kpi-card">
+            <div class="pf-kpi-label">연간 현금배당 총액${latestDiv ? ` (${latestDiv.year})` : ""}</div>
+            <div class="pf-kpi-val">${kpiTotalDiv !== null && kpiTotalDiv !== undefined ? fmtM(kpiTotalDiv) : "—"}</div>
+            <div class="pf-kpi-sub">현금배당성향 ${kpiPayout !== null && kpiPayout !== undefined ? `${Number(kpiPayout).toFixed(1)}%` : "—"}</div>
           </div>
           <div class="pf-kpi-card">
             <div class="pf-kpi-label">발행주식 총수 (보통주)</div>
             <div class="pf-kpi-val">${sh.issued_shares ? `${sh.issued_shares.toLocaleString("ko-KR")}주` : "—"}</div>
-            <div class="pf-kpi-sub">기준 ${esc(sh.period || "최근 보고서")}</div>
+            <div class="pf-kpi-sub">유통주식 ${sh.floating_shares ? `${sh.floating_shares.toLocaleString("ko-KR")}주` : "—"}</div>
           </div>
           <div class="pf-kpi-card">
             <div class="pf-kpi-label">자기주식수 (자사주)</div>
             <div class="pf-kpi-val">${sh.treasury_shares !== undefined ? `${sh.treasury_shares.toLocaleString("ko-KR")}주` : "—"}</div>
-            <div class="pf-kpi-sub">자사주 비율 ${sh.treasury_ratio !== undefined ? `${sh.treasury_ratio}%` : "—"}</div>
-          </div>
-          <div class="pf-kpi-card">
-            <div class="pf-kpi-label">유통주식수 / 외인소진율</div>
-            <div class="pf-kpi-val">${sh.floating_shares ? `${sh.floating_shares.toLocaleString("ko-KR")}주` : "—"}</div>
-            <div class="pf-kpi-sub">외국인 지분율 ${m.foreign_rate !== null && m.foreign_rate !== undefined ? `${m.foreign_rate}%` : "—"}</div>
+            <div class="pf-kpi-sub">자사주 ${sh.treasury_ratio !== undefined ? `${sh.treasury_ratio}%` : "—"}${m.foreign_rate !== null && m.foreign_rate !== undefined ? ` · 외인 ${m.foreign_rate}%` : ""}</div>
           </div>
         </div>
+        ${
+          divHist.length
+            ? `<div class="chart-grid-2">
+                <div class="b-card">
+                  <div class="b-card-head"><div class="b-card-title">연간 주당배당금 (DPS) & 배당수익률(%) <span class="b-card-unit">OpenDART 공식</span></div></div>
+                  <div class="svg-chart-box" id="divDpsChart"></div>
+                </div>
+                <div class="b-card">
+                  <div class="b-card-head"><div class="b-card-title">연간 현금배당 총액 & 배당성향(%) <span class="b-card-unit">사업연도 결산 기준</span></div></div>
+                  <div class="svg-chart-box" id="divTotalChart"></div>
+                </div>
+              </div>
+              <div class="b-card">
+                <div class="b-card-head"><div class="b-card-title">연간 배당 이력 상세 <span class="b-card-unit">(OpenDART 사업보고서 「배당에 관한 사항」 공식)</span></div></div>
+                <div class="sheet-scroll">
+                  <table class="period-summary-table">
+                    <thead>
+                      <tr>
+                        <th>구분</th>
+                        ${divHist
+                          .slice()
+                          .reverse()
+                          .map((d, i) => `<th class="${i === 0 ? "selected-col" : ""}">${esc(d.year)}년</th>`)
+                          .join("")}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>주당 현금배당금 (보통주)</td>
+                        ${divHist
+                          .slice()
+                          .reverse()
+                          .map((d, i) => `<td class="${i === 0 ? "selected-col" : ""}"><strong>${d.dps !== null && d.dps !== undefined ? `${Number(d.dps).toLocaleString("ko-KR")}원` : "—"}</strong></td>`)
+                          .join("")}
+                      </tr>
+                      <tr>
+                        <td>연간 현금배당 총액</td>
+                        ${divHist
+                          .slice()
+                          .reverse()
+                          .map((d, i) => `<td class="${i === 0 ? "selected-col" : ""}"><strong>${fmtTM(d.cash_dividend_total)}</strong></td>`)
+                          .join("")}
+                      </tr>
+                      <tr>
+                        <td>현금배당성향 (%)</td>
+                        ${divHist
+                          .slice()
+                          .reverse()
+                          .map((d, i) => `<td class="${i === 0 ? "selected-col" : ""}"><strong>${fmtPctVal(d.payout_ratio, 1)}</strong></td>`)
+                          .join("")}
+                      </tr>
+                      <tr>
+                        <td>현금배당수익률 (%)</td>
+                        ${divHist
+                          .slice()
+                          .reverse()
+                          .map((d, i) => `<td class="${i === 0 ? "selected-col" : ""}"><strong>${fmtPctVal(d.div_yield, 2)}</strong></td>`)
+                          .join("")}
+                      </tr>
+                      <tr>
+                        <td>현금흐름표 실제 배당지급액</td>
+                        ${divHist
+                          .slice()
+                          .reverse()
+                          .map((d, i) => `<td class="${i === 0 ? "selected-col" : ""}"><strong>${fmtTM(d.cf_paid)}</strong></td>`)
+                          .join("")}
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>`
+            : ""
+        }
         <div class="b-card">
-          <div class="b-card-head"><div class="b-card-title">현금배당 지급 총액 추이 (연간 현금흐름표 기준)</div></div>
+          <div class="b-card-head"><div class="b-card-title">현금흐름표 현금배당 지급액 vs 잉여현금흐름(FCF) <span class="b-card-unit">(연간 실제 현금유출 기준)</span></div></div>
           <div class="svg-chart-box" id="divPaidChart"></div>
         </div>
       `;
+      bindKrxBannerActions(comp);
+
+      if (divHist.length) {
+        C.renderComboChart($("divDpsChart"), {
+          data: divHist,
+          bars: [{ key: "dps", label: "주당배당금(원)", color: "#5b42f3", axis: "left", kind: "won" }],
+          lines: [{ key: "div_yield", label: "배당수익률(%, 우)", color: "#e12d39", axis: "right", kind: "pct" }],
+          leftKind: "won",
+          rightKind: "pct",
+        });
+        C.renderComboChart($("divTotalChart"), {
+          data: divHist,
+          bars: [{ key: "cash_dividend_total", label: "연간 현금배당 총액", color: "#6898f3", axis: "left" }],
+          lines: [{ key: "payout_ratio", label: "현금배당성향(%, 우)", color: "#10b981", axis: "right", kind: "pct" }],
+          leftKind: "money",
+          rightKind: "pct",
+        });
+      }
       C.renderComboChart($("divPaidChart"), {
         data: annualSeries,
-        bars: [{ key: "dividends_paid", label: "현금배당금 지급액", color: "#5b42f3", axis: "left" }],
+        bars: [{ key: "dividends_paid", label: "현금배당금 지급액(CF)", color: "#5b42f3", axis: "left" }],
         lines: [{ key: "fcf", label: "잉여현금흐름(FCF)", color: "#10b981", axis: "left" }],
+        leftKind: "money",
       });
       return;
     }
@@ -2556,20 +2977,81 @@
     });
   }
 
+  function wireInlineKrxPicker(inputEl, dropEl, excludeCodes, onPick) {
+    if (!inputEl || !dropEl) return;
+    const renderDrop = (rawQ) => {
+      const q = rawQ.trim().toLowerCase();
+      if (!q) {
+        dropEl.classList.add("hidden");
+        dropEl.innerHTML = "";
+        return;
+      }
+      const exSet = new Set(excludeCodes || []);
+      const hits = krxIndexList
+        .filter((it) => !exSet.has(it.sc) && matchesQuery(it.nm, it.sc, it.ch, q))
+        .sort((a, b) => (b.rev || 0) - (a.rev || 0))
+        .slice(0, 12);
+      if (!hits.length) {
+        dropEl.innerHTML = `<div style="padding:8px;font-size:11.5px;color:var(--text-muted);">일치하는 상장기업이 없습니다.</div>`;
+        dropEl.classList.remove("hidden");
+        return;
+      }
+      dropEl.innerHTML = hits
+        .map(
+          (it) => `
+          <button type="button" class="inline-krx-item" data-pickkrx="${esc(it.sc)}">
+            <span><strong>${esc(it.nm)}</strong> <span style="color:var(--text-muted);font-size:11px;">${esc(it.sc)} · ${esc(it.mk)}</span></span>
+            <span style="font-size:11px;color:var(--accent);font-weight:700;">+ 추가</span>
+          </button>
+        `
+        )
+        .join("");
+      dropEl.classList.remove("hidden");
+      dropEl.querySelectorAll("[data-pickkrx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const picked = btn.dataset.pickkrx;
+          inputEl.value = "";
+          dropEl.classList.add("hidden");
+          onPick(picked);
+        });
+      });
+    };
+    inputEl.addEventListener("input", (e) => renderDrop(e.target.value));
+    inputEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        dropEl.querySelector("[data-pickkrx]")?.click();
+      } else if (e.key === "Escape") {
+        dropEl.classList.add("hidden");
+      }
+    });
+    inputEl.addEventListener("blur", () => {
+      setTimeout(() => dropEl.classList.add("hidden"), 180);
+    });
+  }
+
   function renderCompareTab(canvas, comp) {
-    const allCodes = getOrderedCodes();
+    const watchCodes = getOrderedCodes();
     if (!compareCodes.length) {
-      compareCodes = [comp.company.stock_code, ...allCodes.filter((c) => c !== comp.company.stock_code).slice(0, 2)];
+      compareCodes = [comp.company.stock_code, ...watchCodes.filter((c) => c !== comp.company.stock_code).slice(0, 2)];
     }
     if (!compareCodes.includes(comp.company.stock_code)) {
       compareCodes = [comp.company.stock_code, ...compareCodes.slice(0, 4)];
     }
+    // Ensure any non-watchlist companies in compareCodes have their KRX detail shard loaded
+    compareCodes.forEach((cd) => {
+      if (!appData?.companies?.[cd] && !krxDetailCache[cd] && krxIndexMap[cd]) {
+        ensureKrxDetailLoaded(cd, true);
+      }
+    });
+    const pillCodes = Array.from(new Set([...compareCodes, ...watchCodes])).filter((c) => hasAnyCompany(c));
     const meta = COMPARE_METRICS.find((m) => m.key === compareMetric) || COMPARE_METRICS[0];
 
     canvas.innerHTML = `
+      ${comp._isKrxLite || comp._isOnDemandFull ? renderKrxLiteBannerHtml(comp) : ""}
       <div class="b-card">
         <div class="b-card-head">
-          <div class="b-card-title">비교 지표 선택</div>
+          <div class="b-card-title">비교 지표 및 기업 선택 <span class="b-card-unit">(관심기업 외 전 종목 검색 추가 가능)</span></div>
         </div>
         <div class="chip-check-list" id="cmpMetricPills">
           ${COMPARE_METRICS.map(
@@ -2578,14 +3060,22 @@
           ).join("")}
         </div>
         <div style="margin-top:10px;" class="chip-check-list" id="cmpStockPills">
-          ${allCodes
+          ${pillCodes
             .map((code) => {
-              const nm = getCompany(code).company.name;
+              const nm = getCompany(code)?.company?.name || code;
               const on = compareCodes.includes(code);
               return `<button type="button" class="pill-toggle ${on ? "active" : ""}" data-cmpcode="${esc(code)}">${on ? "✓ " : "+ "}${esc(nm)}</button>`;
             })
             .join("")}
         </div>
+        ${
+          krxIndexList.length
+            ? `<div class="inline-krx-picker">
+                <input type="text" id="cmpAddKrxInput" class="mini-search-input" style="width:100%;" placeholder="+ 코스피·코스닥 전 종목 비교 추가 (예: 삼성전자, SK하이닉스)" autocomplete="off" />
+                <div id="cmpAddKrxDrop" class="inline-krx-dropdown hidden"></div>
+              </div>`
+            : ""
+        }
       </div>
 
       <div class="b-card">
@@ -2596,6 +3086,7 @@
         <div class="svg-chart-box tall" id="cmpChartBox"></div>
       </div>
     `;
+    bindKrxBannerActions(comp);
 
     const dataset = buildMultiCompanyDataset(compareCodes, compareMetric, aggMode, horizonYears);
     const lineDefs = compareCodes.map((code, i) => ({
@@ -2630,9 +3121,17 @@
           if (compareCodes.length > 1) compareCodes = compareCodes.filter((x) => x !== cd);
         } else {
           compareCodes.push(cd);
+          if (!appData?.companies?.[cd] && !krxDetailCache[cd]) ensureKrxDetailLoaded(cd, true);
         }
         renderCompareTab(canvas, comp);
       });
+    });
+    wireInlineKrxPicker($("cmpAddKrxInput"), $("cmpAddKrxDrop"), compareCodes, (picked) => {
+      if (!compareCodes.includes(picked)) compareCodes.push(picked);
+      if (!appData?.companies?.[picked] && !krxDetailCache[picked]) {
+        ensureKrxDetailLoaded(picked, true);
+      }
+      renderCompareTab(canvas, comp);
     });
   }
 
@@ -3133,9 +3632,22 @@
     document.querySelectorAll("#toolsAggGroup .seg-btn").forEach((b) => {
       b.classList.toggle("active", b.dataset.tagg === toolsAgg);
     });
-    const allCodes = getOrderedCodes();
-    if (!toolsCompany || !appData?.companies?.[toolsCompany]) toolsCompany = selectedCode || allCodes[0];
-    if (!toolsCompareCodes.length) toolsCompareCodes = allCodes.slice(0, 3);
+    const watchCodes = getOrderedCodes();
+    if (!toolsCompany || !hasAnyCompany(toolsCompany)) {
+      toolsCompany = (selectedCode && hasAnyCompany(selectedCode) ? selectedCode : watchCodes[0]) || "";
+    }
+    if (!toolsCompareCodes.length) toolsCompareCodes = watchCodes.slice(0, 3);
+    if (toolsCompany && !appData?.companies?.[toolsCompany] && !krxDetailCache[toolsCompany] && krxIndexMap[toolsCompany]) {
+      ensureKrxDetailLoaded(toolsCompany, true);
+    }
+    toolsCompareCodes.forEach((cd) => {
+      if (!appData?.companies?.[cd] && !krxDetailCache[cd] && krxIndexMap[cd]) {
+        ensureKrxDetailLoaded(cd, true);
+      }
+    });
+
+    const singlePool = Array.from(new Set([toolsCompany, ...openTabs, ...watchCodes])).filter((c) => hasAnyCompany(c));
+    const comparePool = Array.from(new Set([...toolsCompareCodes, ...openTabs, ...watchCodes])).filter((c) => hasAnyCompany(c));
 
     const metricPool = [
       { key: "revenue", label: "매출액", axis: "left", kind: "money", type: "bar", color: "#93c5fd" },
@@ -3167,9 +3679,17 @@
           toolsMode === "multi_metric"
             ? `
             <div class="b-card-title" style="margin-bottom:8px;">대상 기업</div>
-            <select id="toolsCompSelect" class="modal-input" style="margin-bottom:14px;">
-              ${allCodes.map((c) => `<option value="${esc(c)}" ${c === toolsCompany ? "selected" : ""}>${esc(getCompany(c).company.name)} (${esc(c)})</option>`).join("")}
+            <select id="toolsCompSelect" class="modal-input" style="margin-bottom:8px;">
+              ${singlePool.map((c) => `<option value="${esc(c)}" ${c === toolsCompany ? "selected" : ""}>${esc(getCompany(c)?.company?.name || c)} (${esc(c)})</option>`).join("")}
             </select>
+            ${
+              krxIndexList.length
+                ? `<div class="inline-krx-picker" style="margin-top:0;margin-bottom:14px;max-width:none;">
+                    <input type="text" id="toolsSingleKrxInput" class="mini-search-input" style="width:100%;" placeholder="전 종목 검색하여 차트 열기 (예: 삼성전자, 005930)" autocomplete="off" />
+                    <div id="toolsSingleKrxDrop" class="inline-krx-dropdown hidden"></div>
+                  </div>`
+                : ""
+            }
             <div class="b-card-title" style="margin-bottom:8px;">표시 지표 선택 (최대 5개)</div>
             <div class="chip-check-list">
               ${metricPool
@@ -3189,13 +3709,21 @@
             </div>
             <div class="b-card-title" style="margin-bottom:8px;">비교 기업 선택</div>
             <div class="chip-check-list">
-              ${allCodes
+              ${comparePool
                 .map((c) => {
                   const on = toolsCompareCodes.includes(c);
-                  return `<button type="button" class="pill-toggle ${on ? "active" : ""}" data-tccode="${esc(c)}">${on ? "✓ " : "+ "}${esc(getCompany(c).company.name)}</button>`;
+                  return `<button type="button" class="pill-toggle ${on ? "active" : ""}" data-tccode="${esc(c)}">${on ? "✓ " : "+ "}${esc(getCompany(c)?.company?.name || c)}</button>`;
                 })
                 .join("")}
             </div>
+            ${
+              krxIndexList.length
+                ? `<div class="inline-krx-picker" style="max-width:none;">
+                    <input type="text" id="toolsMultiKrxInput" class="mini-search-input" style="width:100%;" placeholder="+ 전 종목 비교 추가 (예: 삼성전자, SK하이닉스)" autocomplete="off" />
+                    <div id="toolsMultiKrxDrop" class="inline-krx-dropdown hidden"></div>
+                  </div>`
+                : ""
+            }
           `
         }
       </div>
@@ -3251,6 +3779,16 @@
       toolsCompany = e.target.value;
       renderToolsView();
     });
+    wireInlineKrxPicker($("toolsSingleKrxInput"), $("toolsSingleKrxDrop"), [], (picked) => {
+      toolsCompany = picked;
+      if (!appData?.companies?.[picked] && !krxDetailCache[picked]) ensureKrxDetailLoaded(picked, true);
+      renderToolsView();
+    });
+    wireInlineKrxPicker($("toolsMultiKrxInput"), $("toolsMultiKrxDrop"), toolsCompareCodes, (picked) => {
+      if (!toolsCompareCodes.includes(picked)) toolsCompareCodes.push(picked);
+      if (!appData?.companies?.[picked] && !krxDetailCache[picked]) ensureKrxDetailLoaded(picked, true);
+      renderToolsView();
+    });
     wb.querySelectorAll("[data-tmetric]").forEach((b) => {
       b.addEventListener("click", () => {
         const k = b.dataset.tmetric;
@@ -3275,6 +3813,7 @@
           if (toolsCompareCodes.length > 1) toolsCompareCodes = toolsCompareCodes.filter((x) => x !== cd);
         } else {
           toolsCompareCodes.push(cd);
+          if (!appData?.companies?.[cd] && !krxDetailCache[cd]) ensureKrxDetailLoaded(cd, true);
         }
         renderToolsView();
       });
@@ -3376,6 +3915,41 @@
         selectCompany(b.dataset.jumpcode, true);
       });
     });
+
+    // In local server mode, also query OpenDART CORPCODE.xml for companies not yet in the KRX snapshot
+    if (!isStaticMode && ql.length >= 2 && watchMatches.length + krxMatches.length < 5) {
+      const seen = new Set([...watchMatches.map((c) => c.company.stock_code), ...krxMatches.map((it) => it.sc)]);
+      try {
+        const resp = await fetch(`/api/search?q=${encodeURIComponent(query.trim())}`);
+        if (!resp.ok || $("globalSearchInput")?.value.trim().toLowerCase() !== ql) return;
+        const json = await resp.json();
+        const extras = (json.items || []).filter((it) => it.stock_code && !seen.has(it.stock_code));
+        if (!extras.length) return;
+        const extraHtml = extras
+          .map(
+            (it) => `
+            <button type="button" class="search-row-btn" data-ondemand-code="${esc(it.stock_code)}" data-ondemand-cc="${esc(it.corp_code || "")}" data-ondemand-nm="${esc(it.name || "")}">
+              <div>
+                <strong>${esc(it.name)}</strong>
+                <span style="font-size:11.5px;color:var(--text-muted);margin-left:6px;">${esc(it.stock_code)} · OpenDART 실시간</span>
+              </div>
+              <span class="feed-badge cat-disclosure">⚡ 실시간 DART 조회 →</span>
+            </button>
+          `
+          )
+          .join("");
+        if (!html) box.innerHTML = extraHtml;
+        else box.insertAdjacentHTML("beforeend", extraHtml);
+        box.querySelectorAll("[data-ondemand-code]").forEach((b) => {
+          b.addEventListener("click", () => {
+            closeAllModals();
+            openNonWatchlistOnDemand(b.dataset.ondemandCode, b.dataset.ondemandCc, b.dataset.ondemandNm);
+          });
+        });
+      } catch {
+        // ignore fallback search errors
+      }
+    }
   }
 
   async function addCompanyOnServer(name, stock_code) {
@@ -3737,6 +4311,7 @@
       b.addEventListener("click", () => {
         watchScope = b.dataset.wscope;
         watchPage = 1;
+        renderShellChrome();
         renderWatchlistView();
       });
     });

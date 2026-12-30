@@ -79,6 +79,11 @@
           <span class="nav-label">관심기업</span>
           <span class="nav-count" id="navWatchCount">0</span>
         </button>
+        <button type="button" class="nav-item" data-route="all_dart">
+          <span class="nav-icon">🌐</span>
+          <span class="nav-label">전 종목 DART</span>
+          <span class="nav-count" id="navAllDartCount">0</span>
+        </button>
         <button type="button" class="nav-item" data-route="insight">
           <span class="nav-icon">💡</span>
           <span class="nav-label">인사이트</span>
@@ -422,6 +427,7 @@
         placeholder="기업명, 6자리 종목코드, 초성 입력 (예: 삼성전자, 005930, ㅅㅅㅈㅈ)…"
         autocomplete="off"
       />
+      <div class="search-modal-hint">관심기업에 등록하지 않아도 코스피·코스닥 전 상장사의 OpenDART 공식 재무현황을 바로 조회할 수 있습니다.</div>
       <div id="globalSearchMsg" class="modal-msg hidden"></div>
       <div id="globalSearchResults" class="modal-search-list"></div>
     </div>

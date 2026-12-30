@@ -695,6 +695,120 @@ def fetch_share_counts(
     return {}
 
 
+def fetch_dividends_history(
+    api_key: str,
+    corp_code: str,
+    candidates: list[tuple[int, int]],
+    cache_dir: Path,
+) -> list[dict[str, Any]]:
+    """OpenDART alotMatter.json(배당에 관한 사항)에서 최근 6개 사업연도의 공식 연간 배당 이력을 수집합니다."""
+    if not api_key or not candidates:
+        return []
+    annual_years = sorted({y for y, q in candidates if q == 4})
+    if not annual_years:
+        max_y = max(y for y, _ in candidates)
+        annual_years = [max_y - 1]
+    latest_ann = annual_years[-1]
+    query_years = [latest_ann]
+    if latest_ann - 3 >= annual_years[0] - 2:
+        query_years.append(latest_ann - 3)
+
+    by_year: dict[int, dict[str, Any]] = {}
+
+    def _slot_val(row: dict[str, Any], slot: str, is_float: bool = False) -> float | int | None:
+        raw = str(row.get(slot) or "").strip()
+        if not raw or raw in ("-", "—", "N/A"):
+            return None
+        return parse_float_num(raw) if is_float else parse_amount(raw)
+
+    # 오래된 사업보고서 -> 최신 사업보고서 순으로 병합해 최신 정정 수치가 우선되도록 함
+    for bsns_y in sorted(set(query_years)):
+        cache_file = cache_dir / f"{corp_code}_{bsns_y}_11011_alot.json"
+        data = None
+        if cache_file.exists():
+            try:
+                data = json.loads(cache_file.read_text(encoding="utf-8"))
+            except Exception:
+                data = None
+        if not data:
+            try:
+                res = dart_get_json(
+                    "alotMatter.json",
+                    api_key,
+                    {"corp_code": corp_code, "bsns_year": str(bsns_y), "reprt_code": "11011"},
+                )
+                if res.get("status") == "000" and res.get("list"):
+                    data = res
+                    cache_dir.mkdir(parents=True, exist_ok=True)
+                    cache_file.write_text(json.dumps(res, ensure_ascii=False), encoding="utf-8")
+            except Exception:
+                continue
+        if not data or not data.get("list"):
+            continue
+
+        slots = (("lwfr", bsns_y - 2), ("frmtrm", bsns_y - 1), ("thstrm", bsns_y))
+        for r in data["list"]:
+            se = (r.get("se") or "").strip()
+            se_n = se.replace(" ", "")
+            sk = (r.get("stock_knd") or "").strip()
+
+            if "현금배당금총액" in se_n:
+                mult = 1_000_000 if "백만원" in se_n else 1_000 if "천원" in se_n else 100_000_000 if "억원" in se_n else 1
+                for slot, yr in slots:
+                    v = _slot_val(r, slot, is_float=False)
+                    if v is not None:
+                        rec = by_year.setdefault(yr, {"year": yr, "period": str(yr)})
+                        rec["cash_dividend_total"] = int(v) * mult
+            elif "주당현금배당금" in se_n:
+                is_common = "보통주" in sk or (sk in ("", "-") and "우선주" not in sk)
+                is_pref = "우선주" in sk
+                for slot, yr in slots:
+                    v = _slot_val(r, slot, is_float=False)
+                    if v is None:
+                        continue
+                    rec = by_year.setdefault(yr, {"year": yr, "period": str(yr)})
+                    if is_common:
+                        if "보통주" in sk or rec.get("dps") is None:
+                            rec["dps"] = int(v)
+                    elif is_pref:
+                        rec["dps_pref"] = int(v)
+            elif "현금배당수익률" in se_n:
+                is_common = "보통주" in sk or (sk in ("", "-") and "우선주" not in sk)
+                if not is_common:
+                    continue
+                for slot, yr in slots:
+                    v = _slot_val(r, slot, is_float=True)
+                    if v is not None:
+                        rec = by_year.setdefault(yr, {"year": yr, "period": str(yr)})
+                        if "보통주" in sk or rec.get("div_yield") is None:
+                            rec["div_yield"] = round(float(v), 2)
+            elif "현금배당성향" in se_n:
+                is_cfs = "연결" in se_n
+                for slot, yr in slots:
+                    v = _slot_val(r, slot, is_float=True)
+                    if v is not None:
+                        rec = by_year.setdefault(yr, {"year": yr, "period": str(yr)})
+                        if is_cfs or rec.get("payout_ratio") is None:
+                            rec["payout_ratio"] = round(float(v), 2)
+
+    out: list[dict[str, Any]] = []
+    for yr in sorted(by_year.keys()):
+        rec = by_year[yr]
+        if any(rec.get(k) is not None for k in ("cash_dividend_total", "dps", "div_yield", "payout_ratio")):
+            out.append(
+                {
+                    "year": yr,
+                    "period": str(yr),
+                    "cash_dividend_total": rec.get("cash_dividend_total"),
+                    "dps": rec.get("dps"),
+                    "dps_pref": rec.get("dps_pref"),
+                    "div_yield": rec.get("div_yield"),
+                    "payout_ratio": rec.get("payout_ratio"),
+                }
+            )
+    return out[-6:]
+
+
 def classify_disclosure(title: str) -> str:
     t = title.replace(" ", "")
     if any(k in t for k in ("사업보고서", "반기보고서", "분기보고서", "잠정실적", "매출액또는손익구조")):
@@ -1032,6 +1146,22 @@ def collect_company(
 
     available_periods = sorted(cur_data.keys())
     shares_info = fetch_share_counts(api_key, corp_code, available_periods, cache_dir) if available_periods else {}
+    dividends_history = (
+        fetch_dividends_history(api_key, corp_code, available_periods, cache_dir) if available_periods else []
+    )
+
+    # 네이버 시세에서 배당이 누락된 경우 최신 사업연도 OpenDART 공식 배당 정보로 보완
+    latest_ann_y = max((y for y, q in available_periods if q == 4), default=0)
+    if dividends_history:
+        latest_div = dividends_history[-1]
+        if latest_div.get("year", 0) >= latest_ann_y:
+            if market.get("dps") is None and latest_div.get("dps") is not None and latest_div["dps"] > 0:
+                market["dps"] = latest_div["dps"]
+            if market.get("div_yield") is None:
+                if market.get("dps") and market.get("close") and market["close"] > 0:
+                    market["div_yield"] = round(market["dps"] / market["close"] * 100.0, 2)
+                elif latest_div.get("div_yield") is not None:
+                    market["div_yield"] = latest_div["div_yield"]
 
     # 시가총액/현재가 기반 주식수 폴백 보완
     if not shares_info.get("issued_shares") and market.get("market_cap") and market.get("close"):
@@ -1055,6 +1185,7 @@ def collect_company(
             "profile": profile,
             "market": market,
             "shares": shares_info,
+            "dividends": dividends_history,
             "disclosures": disclosures,
             "researches": researches,
             "quarters": [],
@@ -1085,9 +1216,14 @@ def collect_company(
             cur_v = abs(cur_v)
         if q == 1:
             return cur_v
-        prev_v = (cf_cum_data.get((y, q - 1)) or {}).get(cf_key)
+        prev_cf = cf_cum_data.get((y, q - 1))
+        prev_v = (prev_cf or {}).get(cf_key)
         if prev_v is None:
-            return None
+            # 직전 분기 현금흐름표가 존재하지만 해당 유출 항목(예: 1분기 배당금 지급 없음)이 미기재된 경우 0으로 처리
+            if is_outflow_abs and prev_cf and any(v is not None for v in prev_cf.values()):
+                prev_v = 0
+            else:
+                return None
         if is_outflow_abs:
             prev_v = abs(prev_v)
             # 일부 기업이 분기 CF에 이미 3개월 단독값을 기재해 누적 감소처럼 보이는 경우 방어
@@ -1189,6 +1325,7 @@ def collect_company(
         "profile": profile,
         "market": market,
         "shares": shares_info,
+        "dividends": dividends_history,
         "disclosures": disclosures,
         "researches": researches,
         "quarters": quarters_out[-24:],

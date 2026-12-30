@@ -27,6 +27,7 @@
     "current_liabilities",
     "equity",
     "equity_ctrl",
+    "retained_earnings",
   ];
 
   function fmtMoney(val, unitMode = "auto") {
@@ -207,12 +208,46 @@
           ttmMap[pt.period] = pt;
         }
       });
+      // For KRX all-stock companies (< 12 quarters) that include 3-year OpenDART annuals,
+      // prepend prior annual full-year baselines so TTM charts show multi-year trends and Q4 YoY works.
+      if (Array.isArray(comp?.annual) && comp.annual.length && raw.length < 12) {
+        const annSorted = comp.annual.slice().sort((a, b) => Number(a.year) - Number(b.year));
+        const firstTtmSort = points.length ? points[0].year * 10 + points[0].quarter : Infinity;
+        const prepended = [];
+        annSorted.forEach((a) => {
+          const yr = Number(a.year);
+          const q4Key = `${yr}Q4`;
+          if (ttmMap[q4Key] || yr * 10 + 4 >= firstTtmSort) return;
+          const pt = {
+            ...a,
+            period: q4Key,
+            label: `${yr}`,
+            fullLabel: `${yr}년 연간 (OpenDART)`,
+            year: yr,
+            quarter: 4,
+            endTs: periodEndTimestamp(yr, 4),
+            uses_op_expenses: true,
+            annualFactor: 1,
+            _isFullYear: true,
+            _avg_equity: a.equity_ctrl || a.equity || null,
+            _avg_assets: a.assets || null,
+          };
+          prepended.push(pt);
+          ttmMap[q4Key] = pt;
+        });
+        if (prepended.length) {
+          points = [...prepended, ...points];
+        }
+      }
       points.forEach((pt) => {
         pt.prev = ttmMap[`${pt.year - 1}Q${pt.quarter}`] || null;
       });
-      // Fallback if company has fewer than 4 consecutive quarters
+      // Fallback if company has fewer than 4 consecutive quarters and no annuals
       if (!points.length) {
-        return buildFinancialSeries(comp, "q", horizonYears, exTreasury);
+        if (raw.length) return buildFinancialSeries(comp, "q", horizonYears, exTreasury);
+        if (Array.isArray(comp?.annual) && comp.annual.length) {
+          return buildFinancialSeries(comp, "y", horizonYears, exTreasury);
+        }
       }
     } else if (aggMode === "q") {
       raw.forEach((r, idx) => {
@@ -232,6 +267,9 @@
         };
         points.push(pt);
       });
+      if (!points.length && Array.isArray(comp?.annual) && comp.annual.length) {
+        return buildFinancialSeries(comp, "y", horizonYears, exTreasury);
+      }
     } else if (aggMode === "y") {
       // If company has explicit OpenDART multi-year annual array (e.g., KRX all-stock directory)
       if (Array.isArray(comp?.annual) && comp.annual.length && raw.length < 12) {
