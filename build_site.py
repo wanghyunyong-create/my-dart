@@ -216,11 +216,11 @@ def main() -> None:
             else:
                 raise
 
-    if args.fetch_krx or (args.fetch and fetch_dart.load_env_key("DART_API_KEY")):
+    if args.fetch_krx or (args.fetch and not fetch_krx_dart.has_krx_cache() and fetch_dart.load_env_key("DART_API_KEY")):
         try:
             fetch_krx_dart.collect_all_krx_dart()
         except Exception as exc:
-            if fetch_krx_dart.KRX_CACHE_PATH.exists():
+            if fetch_krx_dart.has_krx_cache():
                 print(
                     f"[경고] 전 종목 OpenDART 수집 오류({exc}) — 기존 전 종목 캐시 유지",
                     file=sys.stderr,

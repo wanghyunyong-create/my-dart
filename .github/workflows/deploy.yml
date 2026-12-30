@@ -20,6 +20,14 @@ on:
         options:
           - "false"
           - "true"
+      refresh_krx:
+        description: "코스피·코스닥 전 종목 OpenDART 재수집 강제 실행"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
 
 permissions:
   contents: write
@@ -64,6 +72,8 @@ jobs:
         run: |
           if [ "${{ github.event.inputs.skip_fetch }}" = "true" ]; then
             python3 -u build_site.py --out site --repo "${{ github.repository }}"
+          elif [ "${{ github.event.inputs.refresh_krx }}" = "true" ]; then
+            python3 -u build_site.py --fetch --fetch-krx --with-briefings --briefing-quarters 2 --out site --repo "${{ github.repository }}"
           else
             python3 -u build_site.py --fetch --with-briefings --briefing-quarters 2 --out site --repo "${{ github.repository }}"
           fi
@@ -73,7 +83,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/dashboard_data.json data/briefings.json
+          git add data/dashboard_data.json data/briefings.json data/krx_all_dart.json.gz 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -m "chore: update DART data snapshot ($(date '+%Y-%m-%d %H:%M KST')) [skip ci]"
             git push

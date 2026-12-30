@@ -41,16 +41,13 @@ _krx_mem_mtime: float = 0.0
 
 def _load_krx_cache() -> dict[str, Any] | None:
     global _krx_mem_cache, _krx_mem_mtime
-    p = fetch_krx_dart.KRX_CACHE_PATH
+    p = fetch_krx_dart.KRX_CACHE_PATH if fetch_krx_dart.KRX_CACHE_PATH.exists() else fetch_krx_dart.KRX_GZ_PATH
     if not p.exists():
         return None
     mt = p.stat().st_mtime
     if _krx_mem_cache is None or mt != _krx_mem_mtime:
-        try:
-            _krx_mem_cache = json.loads(p.read_text(encoding="utf-8"))
-            _krx_mem_mtime = mt
-        except Exception:
-            return None
+        _krx_mem_cache = fetch_krx_dart.load_krx_cache()
+        _krx_mem_mtime = mt
     return _krx_mem_cache
 
 HOST = "127.0.0.1"

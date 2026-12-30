@@ -10,6 +10,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import gzip
 import json
 import sys
 import time
@@ -22,6 +23,26 @@ import fetch_dart
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
 KRX_CACHE_PATH = DATA_DIR / "krx_all_dart.json"
+KRX_GZ_PATH = DATA_DIR / "krx_all_dart.json.gz"
+
+
+def has_krx_cache() -> bool:
+    return KRX_CACHE_PATH.exists() or KRX_GZ_PATH.exists()
+
+
+def load_krx_cache() -> dict[str, Any] | None:
+    if KRX_CACHE_PATH.exists():
+        try:
+            return json.loads(KRX_CACHE_PATH.read_text(encoding="utf-8"))
+        except Exception:
+            pass
+    if KRX_GZ_PATH.exists():
+        try:
+            with gzip.open(KRX_GZ_PATH, "rt", encoding="utf-8") as f:
+                return json.load(f)
+        except Exception:
+            pass
+    return None
 
 INDEX_COLS = [
     "sc",   # 0: stock_code
@@ -524,7 +545,10 @@ def collect_all_krx_dart(today: dt.date | None = None) -> dict[str, Any]:
     }
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
-    KRX_CACHE_PATH.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    raw_text = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+    KRX_CACHE_PATH.write_text(raw_text, encoding="utf-8")
+    with gzip.open(KRX_GZ_PATH, "wt", encoding="utf-8", compresslevel=9) as gf:
+        gf.write(raw_text)
     print(
         f"[KRX-DART] 완료! 총 {payload['total_count']}개 기업 "
         f"(KOSPI {payload['kospi_count']}, KOSDAQ {payload['kosdaq_count']}), "
@@ -535,11 +559,11 @@ def collect_all_krx_dart(today: dt.date | None = None) -> dict[str, Any]:
 
 
 def export_krx_static_shards(out_data_dir: Path, payload: dict[str, Any] | None = None) -> bool:
-    """data/krx_all_dart.json을 krx_index.json + krx_details/00..99.json 샤드로 출력합니다."""
+    """data/krx_all_dart.json(.gz)을 krx_index.json + krx_details/00..99.json 샤드로 출력합니다."""
     if payload is None:
-        if not KRX_CACHE_PATH.exists():
+        payload = load_krx_cache()
+        if payload is None:
             return False
-        payload = json.loads(KRX_CACHE_PATH.read_text(encoding="utf-8"))
 
     out_data_dir.mkdir(parents=True, exist_ok=True)
     shards_dir = out_data_dir / "krx_details"
