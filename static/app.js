@@ -2151,15 +2151,28 @@
                               ${fmtYoySpan(r.latest_yoy)}${r.latest_cnt !== null && r.latest_cnt !== undefined ? ` · ${r.latest_cnt}건` : ""}
                             </div>
                           </td>
-                          <td style="font-weight:700;" class="${ra.qoq_corr_r !== null && ra.qoq_corr_r >= 0.45 ? "val-up" : ""}">
-                            ${ra.qoq_corr_r !== null && ra.qoq_corr_r !== undefined ? Number(ra.qoq_corr_r).toFixed(3) : "—"}
+                          <td>
+                            <div style="font-weight:700;" class="${ra.qoq_corr_r !== null && ra.qoq_corr_r >= 0.45 ? "val-up" : ""}">
+                              ${ra.qoq_corr_r !== null && ra.qoq_corr_r !== undefined ? Number(ra.qoq_corr_r).toFixed(3) : "—"}
+                            </div>
+                            ${
+                              ra.qoq_r2 !== null && ra.qoq_r2 !== undefined
+                                ? `<div style="font-size:10px;color:${ra.qoq_corr_r > 0 && ra.qoq_r2 >= 0.2 ? "var(--accent)" : "var(--text-muted)"};font-weight:700;">R² ${Number(ra.qoq_r2).toFixed(2)}</div>`
+                                : ""
+                            }
                           </td>
                           <td>${ra.qoq_total ? `<strong>${ra.qoq_match_count}/${ra.qoq_total}</strong> (${Number(ra.qoq_match_pct).toFixed(0)}%)` : "—"}</td>
                           <td>
                             <div style="font-weight:700;" class="${ra.pearson_r !== null && ra.pearson_r >= 0.7 ? "val-up" : ""}">
                               ${ra.pearson_r !== null && ra.pearson_r !== undefined ? Number(ra.pearson_r).toFixed(2) : "—"}
                             </div>
-                            ${rReg ? `<div style="font-size:10px;color:var(--accent);font-weight:700;">R² ${Number(rReg.r2).toFixed(2)}</div>` : ""}
+                            ${
+                              ra.r2 !== null && ra.r2 !== undefined
+                                ? `<div style="font-size:10px;color:${ra.pearson_r > 0 && ra.r2 >= 0.2 ? "var(--accent)" : "var(--text-muted)"};font-weight:700;">R² ${Number(ra.r2).toFixed(2)}</div>`
+                                : rReg
+                                  ? `<div style="font-size:10px;color:var(--accent);font-weight:700;">R² ${Number(rReg.r2).toFixed(2)}</div>`
+                                  : ""
+                            }
                           </td>
                           <td>
                             ${
@@ -3755,14 +3768,27 @@
                 : `<span style="font-size:11.5px;color:var(--text-muted);">${esc(ep.export_type_label || "—")}</span>`
             }
           </td>
-          <td style="font-weight:700;" class="${ta.qoq_corr_r >= 0.45 ? "val-up" : ""}">
-            ${ta.qoq_corr_r !== null && ta.qoq_corr_r !== undefined ? Number(ta.qoq_corr_r).toFixed(3) : "—"}
+          <td>
+            <div style="font-weight:700;" class="${ta.qoq_corr_r >= 0.45 ? "val-up" : ""}">
+              ${ta.qoq_corr_r !== null && ta.qoq_corr_r !== undefined ? Number(ta.qoq_corr_r).toFixed(3) : "—"}
+            </div>
+            ${
+              ta.qoq_r2 !== null && ta.qoq_r2 !== undefined
+                ? `<div style="font-size:10px;color:${ta.qoq_corr_r > 0 && ta.qoq_r2 >= 0.2 ? "var(--accent)" : "var(--text-muted)"};font-weight:700;">R² ${Number(ta.qoq_r2).toFixed(2)}</div>`
+                : ""
+            }
           </td>
           <td>
             <div style="font-weight:700;" class="${ta.pearson_r >= 0.5 ? "val-up" : ""}">
               ${ta.pearson_r !== null && ta.pearson_r !== undefined ? Number(ta.pearson_r).toFixed(3) : "—"}
             </div>
-            ${reg ? `<div style="font-size:10px;color:var(--accent);font-weight:700;">R² ${Number(reg.r2).toFixed(2)}</div>` : ""}
+            ${
+              ta.r2 !== null && ta.r2 !== undefined
+                ? `<div style="font-size:10px;color:${ta.pearson_r > 0 && ta.r2 >= 0.2 ? "var(--accent)" : "var(--text-muted)"};font-weight:700;">R² ${Number(ta.r2).toFixed(2)}</div>`
+                : reg
+                  ? `<div style="font-size:10px;color:var(--accent);font-weight:700;">R² ${Number(reg.r2).toFixed(2)}</div>`
+                  : ""
+            }
           </td>
           <td>${ta.qoq_total ? `<strong>${ta.qoq_match_count}/${ta.qoq_total}</strong> (${Number(ta.qoq_match_pct).toFixed(0)}%)` : "—"}</td>
           <td>${isOk ? renderAlignGradeBadge(ta.grade, null) : "—"}</td>
