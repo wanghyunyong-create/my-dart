@@ -1803,16 +1803,30 @@
     // 6. PBR Band
     C.renderValuationBandChart($("sumChartPbrBand"), comp, "pbr", horizonYears, exTreasury);
 
-    // 7. Compact Trade Summary Card (prioritizes factory-region sigungu data when available)
+    // 7. Compact Trade Summary Card (uses best-aligned scope or factory-region when available)
     if ((comp.trade_data || []).length && $("sumChartTrade")) {
-      const td0 = comp.trade_data[0];
-      const reg0 = (td0.regional || [])[0] || null;
+      const ta = comp.trade_audit || {};
+      const sp = comp.sector_profile || {};
+      const td0 =
+        (ta.best_hs_code && comp.trade_data.find((t) => t.hs_code === ta.best_hs_code)) ||
+        comp.trade_data[0];
+      const preferNat = sp.default_scope === "national" || ta.best_scope === "national";
+      const reg0 = preferNat
+        ? null
+        : (ta.best_region_label && (td0.regional || []).find((r) => r.label === ta.best_region_label)) ||
+          (td0.regional || [])[0] ||
+          null;
       const cardData = reg0 ? (reg0.monthly || []).slice(-12) : (td0.monthly || []).slice(-12);
+      const cardAlign = reg0 ? reg0.alignment || {} : td0.alignment || {};
+      const alignTag =
+        cardAlign.pearson_r !== null && cardAlign.pearson_r !== undefined
+          ? ` · 매출 상관 r=${Number(cardAlign.pearson_r).toFixed(2)}${cardAlign.yoy_total ? ` (YoY ${cardAlign.yoy_match_count}/${cardAlign.yoy_total})` : ""}`
+          : "";
       const cardHeadTitle = $("sumChartTrade").closest(".b-card")?.querySelector(".b-card-title");
       if (cardHeadTitle) {
         cardHeadTitle.innerHTML = reg0
-          ? `🏭 ${esc(reg0.label)} · HS ${esc(td0.hs_code)} ${esc(td0.label)} <span class="b-card-unit">(전국 비중 ${reg0.share_kr_12m_pct ?? "—"}%)</span>`
-          : `HS ${esc(td0.hs_code)} · ${esc(td0.label)} <span class="b-card-unit">(전국 월간 USD · 수출 YoY%)</span>`;
+          ? `🏭 ${esc(reg0.label)} · HS ${esc(td0.hs_code)} ${esc(td0.label)} <span class="b-card-unit">(전국 비중 ${reg0.share_kr_12m_pct ?? "—"}%${alignTag})</span>`
+          : `🇰🇷 전국 · HS ${esc(td0.hs_code)} ${esc(td0.label)} <span class="b-card-unit">(월간 USD${alignTag})</span>`;
       }
       C.renderComboChart($("sumChartTrade"), {
         data: cardData,
@@ -1834,10 +1848,37 @@
     }
   }
 
-  /* ---- TAB 4.5: 수출입동향 (Factory-Region Sigungu + National Korea Customs Service) ---- */
+  function fmtExportShareText(ep) {
+    if (!ep || !ep.export_type) return "—";
+    if (ep.export_type === "non_trade") return "비대상";
+    if (ep.export_type === "indirect_high") return "간접수출 고비중 (직접 0%)";
+    if (ep.export_type === "overseas_mix") {
+      return `해외 ~${ep.export_share_pct}% (직수출 ${ep.direct_export_share_pct ?? "—"}%)`;
+    }
+    if (ep.export_share_pct !== null && ep.export_share_pct !== undefined) {
+      return `${Number(ep.export_share_pct).toFixed(1)}%${ep.prev_export_share_pct ? ` (전년 ${Number(ep.prev_export_share_pct).toFixed(1)}%)` : ""}`;
+    }
+    return "—";
+  }
+
+  function renderAlignGradeBadge(grade, rVal) {
+    if (!grade) return `<span class="align-badge align-badge-ref">—</span>`;
+    const cls =
+      grade === "높음"
+        ? "align-badge-high"
+        : grade === "보통"
+          ? "align-badge-mid"
+          : "align-badge-ref";
+    const rTxt = rVal !== null && rVal !== undefined ? ` · r=${Number(rVal).toFixed(2)}` : "";
+    return `<span class="align-badge ${cls}">정합성 ${esc(grade)}${rTxt}</span>`;
+  }
+
+  /* ---- TAB 4.5: 수출입동향 (Factory-Region Sigungu + National Korea Customs Service + Revenue Alignment) ---- */
   function renderTradeTab(canvas, comp) {
     const tradeList = comp.trade_data || [];
     const sp = comp.sector_profile || {};
+    const ep = sp.export_profile || {};
+    const ta = comp.trade_audit || {};
     const note = sp.trade_note || "";
     const factoryNote = sp.factory_note || "";
 
@@ -1861,7 +1902,16 @@
     }
 
     if (!selectedHsCode || !tradeList.some((t) => t.hs_code === selectedHsCode)) {
-      selectedHsCode = tradeList[0].hs_code;
+      selectedHsCode =
+        (ta.best_hs_code && tradeList.some((t) => t.hs_code === ta.best_hs_code) && ta.best_hs_code) ||
+        tradeList[0].hs_code;
+      const initTd = tradeList.find((t) => t.hs_code === selectedHsCode) || tradeList[0];
+      if (sp.default_scope === "national" || !(initTd.regional || []).length) {
+        tradeScope = "national";
+      } else if (ta.best_hs_code === selectedHsCode && ta.best_scope) {
+        tradeScope = ta.best_scope;
+      }
+      selectedRegionLabel = ta.best_hs_code === selectedHsCode && ta.best_scope === "regional" ? ta.best_region_label || "" : "";
     }
     const td = tradeList.find((t) => t.hs_code === selectedHsCode) || tradeList[0];
     const regList = td.regional || [];
@@ -1884,11 +1934,31 @@
     const countries = td.top_countries || [];
     const rec12Exp = isRegMode ? activeReg.rec12_exp : td.rec12_exp;
     const rec12ExpYoY = isRegMode ? activeReg.rec12_exp_yoy : td.rec12_exp_yoy;
+    const align = (isRegMode ? activeReg.alignment : td.alignment) || {};
+    const alignRows = align.quarterly_rows || [];
+    const leadSig = align.leading_signal || null;
+
+    const isViewingBest =
+      ta.best_hs_code === td.hs_code &&
+      ta.best_scope === (isRegMode ? "regional" : "national") &&
+      (!isRegMode || !ta.best_region_label || ta.best_region_label === activeReg?.label);
+    const canJumpBest =
+      Boolean(ta.best_hs_code) &&
+      !isViewingBest &&
+      ta.pearson_r !== null &&
+      ta.pearson_r !== undefined &&
+      (align.pearson_r === null || align.pearson_r === undefined || ta.pearson_r > align.pearson_r + 0.05);
 
     const fmtYoySpan = (v) => {
       if (v === null || v === undefined || Number.isNaN(v)) return `<span class="val-flat">—</span>`;
       const arrow = v > 0 ? "▲" : v < 0 ? "▼" : "";
       return `<span class="${chgClass(v)}">${arrow} ${Math.abs(v).toFixed(1)}%</span>`;
+    };
+
+    const fmtMatchBadge = (ok) => {
+      if (ok === true) return `<span class="align-badge align-badge-high">✓ 일치</span>`;
+      if (ok === false) return `<span class="align-badge align-badge-ref">✗ 불일치</span>`;
+      return `<span class="val-flat">—</span>`;
     };
 
     const scopeSubtitle = isRegMode
@@ -1947,6 +2017,22 @@
         }
       </div>
 
+      ${
+        ep.export_type
+          ? `<div class="export-profile-banner">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <strong>📦 DART 공식 수출 구조:</strong>
+                  <span class="kpi-strip-badge" style="color:var(--accent);border-color:var(--accent);">${esc(ep.export_type_label || "")}</span>
+                  <span>수출 비중 <strong>${esc(fmtExportShareText(ep))}</strong></span>
+                </div>
+                ${renderAlignGradeBadge(align.grade, align.pearson_r)}
+              </div>
+              <div style="font-size:11.5px;color:var(--text-sec);">${esc(ep.basis || "")}${ep.note ? ` — ${esc(ep.note)}` : ""}</div>
+            </div>`
+          : ""
+      }
+
       <div class="pf-kpi-row">
         <div class="pf-kpi-card">
           <div class="pf-kpi-label">${esc(latest.label || "")} ${isRegMode ? esc(activeReg.label) : "전국"} 수출액</div>
@@ -1986,6 +2072,103 @@
       </div>
 
       ${
+        alignRows.length
+          ? `<div class="b-card">
+              <div class="b-card-head">
+                <div>
+                  <div class="b-card-title">📊 수출입동향 ↔ 분기 매출 실적 정합성 점검 <span class="b-card-unit">(관세청 분기 합계 USD vs OpenDART 분기 매출 KRW)</span></div>
+                  <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">
+                    최근 ${align.quarters_count || 0}개 완결 분기 기준 동행·1개월 선행 상관계수 및 방향성 일치율
+                  </div>
+                </div>
+                <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                  ${renderAlignGradeBadge(align.grade, align.pearson_r)}
+                  ${
+                    canJumpBest
+                      ? `<button type="button" class="primary-sm-btn" id="jumpBestAlignBtn" style="height:26px;font-size:11.5px;">🎯 최적 정합 기준 (${esc(ta.best_region_label)} HS ${esc(ta.best_hs_code)} · r=${Number(ta.pearson_r).toFixed(2)})</button>`
+                      : ""
+                  }
+                </div>
+              </div>
+
+              <div class="pf-kpi-row" style="margin-bottom:12px;">
+                <div class="pf-kpi-card">
+                  <div class="pf-kpi-label">분기 매출 상관계수 (동행 r)</div>
+                  <div class="pf-kpi-val ${align.pearson_r !== null && align.pearson_r >= 0.5 ? "val-up" : ""}">
+                    ${align.pearson_r !== null && align.pearson_r !== undefined ? Number(align.pearson_r).toFixed(3) : "—"}
+                  </div>
+                  <div class="pf-kpi-sub">
+                    1개월 선행 상관 r = <strong>${align.pearson_r_lead1 !== null && align.pearson_r_lead1 !== undefined ? Number(align.pearson_r_lead1).toFixed(3) : "—"}</strong>
+                  </div>
+                </div>
+                <div class="pf-kpi-card">
+                  <div class="pf-kpi-label">전년동기(YoY) 방향 일치율</div>
+                  <div class="pf-kpi-val ${align.yoy_match_pct >= 66 ? "val-up" : ""}">
+                    ${align.yoy_total ? `${align.yoy_match_count}/${align.yoy_total} (${Number(align.yoy_match_pct).toFixed(0)}%)` : "—"}
+                  </div>
+                  <div class="pf-kpi-sub">
+                    전분기대비(QoQ) 일치 ${align.qoq_total ? `${align.qoq_match_count}/${align.qoq_total} (${Number(align.qoq_match_pct).toFixed(0)}%)` : "—"}
+                  </div>
+                </div>
+                <div class="pf-kpi-card">
+                  <div class="pf-kpi-label">DART 공식 수출 비중</div>
+                  <div class="pf-kpi-val" style="font-size:15px;">${esc(fmtExportShareText(ep))}</div>
+                  <div class="pf-kpi-sub">${esc(ep.export_type_label || "일반 제조")}</div>
+                </div>
+                <div class="pf-kpi-card">
+                  <div class="pf-kpi-label">미공시 분기 선행 시그널</div>
+                  <div class="pf-kpi-val">
+                    ${leadSig ? fmtYoySpan(leadSig.exp_yoy) : "—"}
+                  </div>
+                  <div class="pf-kpi-sub">
+                    ${leadSig ? `${esc(leadSig.period)} · ${esc(leadSig.months_label)} 누적 ${C.fmtUsd(leadSig.exp_dlr)}` : "최신 분기 공시 완료"}
+                  </div>
+                </div>
+              </div>
+
+              <div class="svg-chart-box" id="tradeAlignChart" style="margin-bottom:12px;"></div>
+
+              <div class="sheet-scroll">
+                <table class="screener-table">
+                  <thead>
+                    <tr>
+                      <th class="col-left">분기</th>
+                      <th>관세청 분기 수출(USD)</th>
+                      <th>수출 YoY</th>
+                      <th>실제 분기 매출(DART)</th>
+                      <th>매출 YoY</th>
+                      <th>YoY 방향</th>
+                      <th>QoQ 방향</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${alignRows
+                      .slice()
+                      .reverse()
+                      .map(
+                        (r) => `
+                      <tr ${r.is_partial ? `style="background:var(--bg-active-pill);"` : ""}>
+                        <td class="col-left" style="font-weight:700;">
+                          ${esc(r.period)}${r.is_partial ? ` <span class="feed-badge cat-trade">${esc(r.months_label || "잠정")}</span>` : ""}
+                        </td>
+                        <td style="font-weight:700;">${C.fmtUsd(r.exp_dlr)}</td>
+                        <td>${fmtYoySpan(r.exp_yoy)}</td>
+                        <td style="font-weight:700;">${r.is_partial ? `<span style="color:var(--accent);font-size:11.5px;">실적 미공시 (선행)</span>` : fmtTM(r.revenue)}</td>
+                        <td>${r.is_partial ? "—" : fmtYoySpan(r.rev_yoy)}</td>
+                        <td>${r.is_partial ? `<span class="align-badge align-badge-mid">선행지표</span>` : fmtMatchBadge(r.yoy_match)}</td>
+                        <td>${r.is_partial ? "—" : fmtMatchBadge(r.qoq_match)}</td>
+                      </tr>
+                    `
+                      )
+                      .join("")}
+                  </tbody>
+                </table>
+              </div>
+            </div>`
+          : ""
+      }
+
+      ${
         isRegMode && indivFactories.length >= 2
           ? `<div class="b-card">
               <div class="b-card-head">
@@ -2000,14 +2183,15 @@
                       <th>12개월 누적 수출</th>
                       <th class="col-left">전국 비중</th>
                       <th>12M YoY</th>
+                      <th>매출 상관(r)</th>
                       <th>최근월(${esc(latest.label || "")}) 수출</th>
-                      <th>최근월 건수</th>
                     </tr>
                   </thead>
                   <tbody>
                     ${indivFactories
                       .map((r) => {
                         const rLat = (r.monthly || [])[r.monthly.length - 1] || {};
+                        const ra = r.alignment || {};
                         return `
                         <tr data-reglabel="${esc(r.label)}" style="cursor:pointer;">
                           <td class="col-left" style="font-weight:700;">📍 ${esc(r.label)}</td>
@@ -2018,8 +2202,8 @@
                             <strong>${r.share_kr_12m_pct ?? 0}%</strong>
                           </td>
                           <td>${fmtYoySpan(r.rec12_exp_yoy)}</td>
+                          <td>${ra.pearson_r !== null && ra.pearson_r !== undefined ? Number(ra.pearson_r).toFixed(2) : "—"}</td>
                           <td>${C.fmtUsd(rLat.exp_dlr)}</td>
-                          <td>${rLat.exp_cnt ?? 0}건</td>
                         </tr>`;
                       })
                       .join("")}
@@ -2130,6 +2314,23 @@
       lines: [{ key: "exp_yoy", label: "수출 YoY(%, 우)", color: "#e12d39", axis: "right", kind: "pct" }],
       leftKind: "usd",
       rightKind: "pct",
+    });
+
+    if (alignRows.length && $("tradeAlignChart")) {
+      C.renderComboChart($("tradeAlignChart"), {
+        data: alignRows,
+        bars: [{ key: "exp_dlr", label: "관세청 분기 수출(USD, 좌)", color: "#93c5fd", axis: "left", kind: "usd" }],
+        lines: [{ key: "revenue", label: "실제 분기 매출(원, 우)", color: "#e12d39", axis: "right", kind: "money", width: 2.4 }],
+        leftKind: "usd",
+        rightKind: "money",
+      });
+    }
+
+    $("jumpBestAlignBtn")?.addEventListener("click", () => {
+      selectedHsCode = ta.best_hs_code;
+      tradeScope = ta.best_scope || "national";
+      selectedRegionLabel = ta.best_scope === "regional" ? ta.best_region_label || "" : "";
+      renderTradeTab(canvas, comp);
     });
 
     canvas.querySelectorAll("[data-tscope]").forEach((b) => {
@@ -3182,6 +3383,7 @@
     $("watchMarketFilter").classList.toggle("hidden", !isAllScope);
     $("watchSearchInput").classList.toggle("hidden", !isAllScope);
     $("watchPaginationBar").classList.toggle("hidden", !isAllScope);
+    $("watchTradeAuditSection")?.classList.toggle("hidden", isAllScope);
 
     if (isAllScope) {
       renderAllKrxScreener();
@@ -3271,6 +3473,115 @@
 
     $("watchlistTbody").querySelectorAll("[data-wrow]").forEach((tr) => {
       tr.addEventListener("click", () => selectCompany(tr.dataset.wrow, true));
+    });
+
+    renderWatchTradeAuditSheet();
+  }
+
+  function renderWatchTradeAuditSheet() {
+    const box = $("watchTradeAuditSection");
+    if (!box) return;
+    const codes = getOrderedCodes();
+    const fmtYoyCell = (v) => {
+      if (v === null || v === undefined || Number.isNaN(v)) return `<span class="val-flat">—</span>`;
+      const arrow = v > 0 ? "▲" : v < 0 ? "▼" : "";
+      return `<span class="${chgClass(v)}" style="font-weight:700;">${arrow} ${Math.abs(v).toFixed(1)}%</span>`;
+    };
+
+    const auditRows = codes.map((code) => {
+      const comp = getCompany(code);
+      const sp = comp?.sector_profile || {};
+      const ta = comp?.trade_audit || {};
+      const ep = ta.export_profile || sp.export_profile || {};
+      const ls = ta.leading_signal || null;
+      const isOk = ta.status === "ok";
+      const statusBadge =
+        ta.status === "ok"
+          ? `<span class="align-badge align-badge-high">✓ 정상 (${ta.months_count || 24}M)</span>`
+          : ta.status === "non_trade"
+            ? `<span class="align-badge align-badge-ref">비대상</span>`
+            : `<span class="align-badge align-badge-ref">점검필요</span>`;
+
+      return `
+        <tr data-auditcode="${esc(code)}" data-audiths="${esc(ta.best_hs_code || "")}" data-auditscope="${esc(ta.best_scope || "national")}" data-auditreg="${esc(ta.best_region_label || "")}" style="cursor:pointer;">
+          <td class="col-left" style="font-weight:700;">
+            ${esc(comp.company.name)} <span style="font-size:11px;color:var(--text-muted);font-weight:500;">${esc(code)}</span>
+          </td>
+          <td class="col-left">${esc(sp.industry_label || comp.company.sector || "—")}</td>
+          <td class="col-left">
+            <span style="font-weight:700;">${esc(fmtExportShareText(ep))}</span>
+            ${ep.is_high_export ? ` <span class="feed-badge cat-trade">고수출</span>` : ""}
+          </td>
+          <td>${statusBadge}</td>
+          <td class="col-left">
+            ${
+              isOk
+                ? `<strong>HS ${esc(ta.best_hs_code)}</strong> <span style="font-size:11px;color:var(--text-muted);">(${esc(ta.best_region_label)})</span>`
+                : `<span style="font-size:11.5px;color:var(--text-muted);">${esc(ep.export_type_label || "—")}</span>`
+            }
+          </td>
+          <td style="font-weight:700;" class="${ta.pearson_r >= 0.5 ? "val-up" : ""}">
+            ${ta.pearson_r !== null && ta.pearson_r !== undefined ? Number(ta.pearson_r).toFixed(3) : "—"}
+          </td>
+          <td style="font-weight:700;" class="${ta.pearson_r_lead1 >= 0.5 ? "val-up" : ""}">
+            ${ta.pearson_r_lead1 !== null && ta.pearson_r_lead1 !== undefined ? Number(ta.pearson_r_lead1).toFixed(3) : "—"}
+          </td>
+          <td>${ta.yoy_total ? `<strong>${ta.yoy_match_count}/${ta.yoy_total}</strong> (${Number(ta.yoy_match_pct).toFixed(0)}%)` : "—"}</td>
+          <td>${isOk ? renderAlignGradeBadge(ta.grade, null) : "—"}</td>
+          <td>${fmtYoyCell(ta.rec12_exp_yoy)}</td>
+          <td>
+            ${
+              ls
+                ? `${fmtYoyCell(ls.exp_yoy)} <span style="font-size:10.5px;color:var(--text-muted);">(${esc(ls.months_label)})</span>`
+                : "—"
+            }
+          </td>
+        </tr>
+      `;
+    });
+
+    box.innerHTML = `
+      <div class="b-card-head" style="padding:12px 14px;border-bottom:1px solid var(--border-soft);margin-bottom:0;">
+        <div>
+          <div class="b-card-title">🌐 관심기업 수출입동향 반영 점검 & 매출 정합성 시트</div>
+          <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">
+            DART 공식 수출 비중, 관세청 HS·공장 지역 수집 상태, 분기 매출 상관계수(동행·1M 선행) 및 미공시 분기 선행 시그널을 한눈에 점검합니다. (행 클릭 시 수출입동향 탭 이동)
+          </div>
+        </div>
+      </div>
+      <div class="sheet-scroll">
+        <table class="screener-table">
+          <thead>
+            <tr>
+              <th class="col-left">기업명</th>
+              <th class="col-left">업종</th>
+              <th class="col-left">DART 수출 비중</th>
+              <th>수집 상태</th>
+              <th class="col-left">최적 정합 HS · 기준</th>
+              <th>동행 상관(r)</th>
+              <th>1M 선행(r)</th>
+              <th>YoY 방향 일치</th>
+              <th>정합성</th>
+              <th>12M 수출 YoY</th>
+              <th>미공시 분기 선행</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${auditRows.join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+
+    box.querySelectorAll("[data-auditcode]").forEach((tr) => {
+      tr.addEventListener("click", () => {
+        const cd = tr.dataset.auditcode;
+        activeTab = "trade";
+        selectedHsCode = tr.dataset.audiths || "";
+        tradeScope = tr.dataset.auditscope || "national";
+        selectedRegionLabel = tr.dataset.auditscope === "regional" ? tr.dataset.auditreg || "" : "";
+        selectCompany(cd, true);
+      });
     });
   }
 

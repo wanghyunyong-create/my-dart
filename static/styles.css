@@ -1672,6 +1672,48 @@ html[data-theme="dark"] .feed-badge.cat-memo {
   background: var(--bg-hover);
 }
 
+.export-profile-banner {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-soft);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  padding: 10px 13px;
+  font-size: 12px;
+  line-height: 1.55;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.align-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.align-badge-high {
+  background: rgba(225, 45, 57, 0.12);
+  color: var(--kr-up);
+  border: 1px solid rgba(225, 45, 57, 0.28);
+}
+
+.align-badge-mid {
+  background: rgba(91, 66, 243, 0.12);
+  color: var(--accent);
+  border: 1px solid rgba(91, 66, 243, 0.28);
+}
+
+.align-badge-ref {
+  background: var(--bg-hover);
+  color: var(--text-muted);
+  border: 1px solid var(--border-soft);
+}
+
 .right-drawer-body {
   flex: 1;
   overflow-y: auto;

@@ -15,6 +15,7 @@ from __future__ import annotations
 import datetime as dt
 import io
 import json
+import math
 import re
 import sys
 import time
@@ -80,6 +81,15 @@ COMPANY_SECTOR_OVERRIDES: dict[str, dict[str, Any]] = {
         "factories": [
             {"sido_cd": "44", "sgg_match": "천안시", "label": "충남 천안시", "role": "본사 (외주생산 참고)"},
         ],
+        "export_profile": {
+            "export_share_pct": 22.7,
+            "prev_export_share_pct": 26.9,
+            "export_type": "domestic_main",
+            "export_type_label": "내수 중심 · 부분 직접수출",
+            "is_high_export": False,
+            "basis": "2026.09 분기보고서 연결 기준 (해외 111억 / 총매출 486억, 2025년 26.9%)",
+            "note": "삼성전자·SK하이닉스 등 국내 비중(77%)이 높고 외주생산·장비 검수 시차(설치→검수→매출인식)가 있어 레벨 상관은 낮으며, 방향성 참고용으로 활용합니다.",
+        },
         "factory_note": "사업보고서상 자체 생산설비 미보유(외주생산) 기업으로, 본사 소재지인 충남 천안시(외주생산 참고)와 전국 통계를 함께 제공합니다.",
         "trade_note": "관세청 공식 API 연동 (전국 품목×국가 + 시군구×품목). 수출 지역은 제조장소 우편번호 기준 집계입니다.",
     },
@@ -94,6 +104,15 @@ COMPANY_SECTOR_OVERRIDES: dict[str, dict[str, Any]] = {
         "factories": [
             {"sido_cd": "44", "sgg_match": "아산시", "label": "충남 아산시", "role": "아산 본사공장"},
         ],
+        "export_profile": {
+            "export_share_pct": 61.9,
+            "prev_export_share_pct": 79.3,
+            "export_type": "direct_high",
+            "export_type_label": "고수출 직접제조",
+            "is_high_export": True,
+            "basis": "2026.09 분기보고서 연결 기준 (수출 539억 / 총매출 871억, 2025년 79.3%)",
+            "note": "수출 비중 60~80%의 핵심 수출 기업입니다. 아산 본사공장 직접수출과 해외법인(중국·멕시코) 동반 수요가 전국 HS 8537.10 수출 흐름과 강하게 동행합니다.",
+        },
         "factory_note": "DART 사업보고서 '생산설비의 현황' 기준 국내 제조공장은 충남 아산시(둔포면 아산밸리로 132)입니다. 용인 기흥은 기술연구소이므로 제외했습니다. (해외: 중국 심양, 멕시코 몬테레이)",
         "trade_note": "관세청 시군구별 품목별 수출입실적 공식 API(수출: 제조장소 우편번호 기준)와 전국 HS 통계를 함께 제공합니다.",
     },
@@ -105,6 +124,15 @@ COMPANY_SECTOR_OVERRIDES: dict[str, dict[str, Any]] = {
             {"code": "852349", "label": "기록된 광학매체 (CD·음반 등)", "focus_countries": ["JP", "US", "CN"]},
         ],
         "factories": [],
+        "export_profile": {
+            "export_share_pct": 57.7,
+            "prev_export_share_pct": 57.2,
+            "export_type": "service_mix",
+            "export_type_label": "고수출 (서비스·음반 복합)",
+            "is_high_export": True,
+            "basis": "2026.09 분기보고서 연결 기준 (수출 3,674억 / 총매출 6,366억, 2025년 57.2%)",
+            "note": "해외 매출 비중은 57.7%로 높으나 콘서트·음원 스트리밍·MD 등 비통관/서비스 비중이 커, 실물 CD(HS 8523.49) 통계는 음반 출하 업황 보조지표로 해석해야 합니다.",
+        },
         "factory_note": "음반 제조는 외주·유통 구조이며, 스트리밍·콘서트·IP 로열티 등 서비스 수출 비중이 높아 전국 HS 8523.49 통계를 중심으로 표시합니다.",
         "trade_note": "실물 음반(CD 등) 기준 전국 HS 8523.49 통계입니다. 음원 스트리밍·콘서트·IP 로열티 등 서비스 수출은 상품통계에 포함되지 않습니다.",
     },
@@ -113,13 +141,24 @@ COMPANY_SECTOR_OVERRIDES: dict[str, dict[str, Any]] = {
         "categories": ["음식료"],
         "keywords": ["음식료", "식품", "라면", "소스", "조미료", "스프", "불닭", "K-푸드", "삼양", "소재"],
         "hs_codes": [
+            {"code": "190230", "label": "라면·인스턴트 면류 (간접수출 핵심지표)", "focus_countries": ["US", "CN", "JP", "NL"], "national_only": True},
             {"code": "210390", "label": "소스·혼합조미료·시즈닝", "focus_countries": ["US", "CN", "JP"]},
         ],
         "factories": [
             {"sido_cd": "43", "sgg_match": "청주시", "label": "충북 청주시", "role": "오송 본사·공장"},
         ],
-        "factory_note": "충북 청주시 흥덕구 오송읍 소재 본사·공장 기준 관세청 시군구 통계를 제공합니다.",
-        "trade_note": "라면 스프·액상/분말 조미소재 업황 파악을 위한 관세청 시군구×품목 및 전국 HS 2103.90 월간 수출입입니다.",
+        "export_profile": {
+            "export_share_pct": 0.0,
+            "indirect_high": True,
+            "export_type": "indirect_high",
+            "export_type_label": "간접수출 고비중 (국내직판 100%)",
+            "is_high_export": True,
+            "basis": "2026.09 분기보고서 기준 국내 직판 100% — 핵심 고객사(불닭볶음면 등 K-라면) 수출 연동",
+            "note": "직접 수출(청주시 HS 2103.90, 연 $31만)은 미미하나, 국내 고객사에 납품한 스프·소스가 완제품 라면으로 수출되어 전국 라면 수출(HS 1902.30)과 매출 정합성이 매우 높습니다.",
+        },
+        "default_scope": "national",
+        "factory_note": "에스앤디는 오송 본사·공장(충북 청주시)에서 국내 직판 100%로 고객사에 납품하므로 청주시 직접수출은 극소수이며, 고객사 완제품 기준 전국 라면(HS 1902.30)·소스(HS 2103.90) 수출이 실질 선행지표입니다.",
+        "trade_note": "라면 스프·액상/분말 조미소재 간접수출 업황 파악을 위해 전국 HS 1902.30(라면·면류)과 HS 2103.90(소스·시즈닝, 전국+청주시)을 함께 제공합니다.",
     },
     "271560": {
         "industry_label": "음식료·제과",
@@ -133,6 +172,15 @@ COMPANY_SECTOR_OVERRIDES: dict[str, dict[str, Any]] = {
             {"sido_cd": "43", "sgg_match": "청주시", "label": "충북 청주시", "role": "청주4·5공장"},
             {"sido_cd": "41", "sgg_match": "안산시", "label": "경기 안산시", "role": "안산공장"},
         ],
+        "export_profile": {
+            "export_share_pct": 65.0,
+            "direct_export_share_pct": 7.3,
+            "export_type": "overseas_mix",
+            "export_type_label": "해외 현지생산 중심 + 국내공장 수출",
+            "is_high_export": True,
+            "basis": "연결 해외법인(중국·베트남·러시아) 비중 ~65% / 국내 별도 직접수출 7.3%(712억)",
+            "note": "국내 3개 공장(청주·익산·안산) 직접수출 비중은 전국 제과의 9.3%를 차지하며, K-스낵 글로벌 수요를 반영한 전국 HS 1905.90과 연결 매출 방향성이 높게 동행합니다.",
+        },
         "factory_note": "본사(서울 강남구)가 아닌 DART 분기보고서 '공장 현황' 기준 실제 국내 제조공장 3개 지역(익산2·3공장, 청주4·5공장, 안산공장)으로 분류했습니다. (해외 법인 현지생산분은 국내 수출통계 미포함)",
         "trade_note": "관세청 시군구별 품목별 수출입실적 공식 API로 국내 3개 공장 소재지 합계 및 개별 지역 수출입을 제공합니다.",
     },
@@ -142,6 +190,14 @@ COMPANY_SECTOR_OVERRIDES: dict[str, dict[str, Any]] = {
         "keywords": ["금융", "보험", "손해보험", "증권", "지주", "밸류업", "자사주", "주주환원", "메리츠"],
         "hs_codes": [],
         "factories": [],
+        "export_profile": {
+            "export_share_pct": None,
+            "export_type": "non_trade",
+            "export_type_label": "상품 무역 비대상 (금융·보험)",
+            "is_high_export": False,
+            "basis": "금융·보험·지주업은 관세청 HS 상품 통관 대상 아님",
+            "note": "물리적 상품 수출입 통계 비대상 업종으로, 산업 리포트와 재무·주주환원 지표 중심으로 점검합니다.",
+        },
         "trade_note": "금융·보험·지주업은 물리적 상품 무역(HS 코드) 비대상 업종입니다. 관련 산업 리포트를 중심으로 제공합니다.",
     },
     "039490": {
@@ -150,6 +206,14 @@ COMPANY_SECTOR_OVERRIDES: dict[str, dict[str, Any]] = {
         "keywords": ["증권", "브로커리지", "거래대금", "IB", "리테일", "밸류업", "금융", "키움", "증시"],
         "hs_codes": [],
         "factories": [],
+        "export_profile": {
+            "export_share_pct": None,
+            "export_type": "non_trade",
+            "export_type_label": "상품 무역 비대상 (증권·금융)",
+            "is_high_export": False,
+            "basis": "증권·금융업은 관세청 HS 상품 통관 대상 아님",
+            "note": "물리적 상품 수출입 통계 비대상 업종으로, 브로커리지 거래대금·산업 리포트 중심으로 점검합니다.",
+        },
         "trade_note": "증권·금융업은 물리적 상품 무역(HS 코드) 비대상 업종입니다. 관련 산업 리포트를 중심으로 제공합니다.",
     },
 }
@@ -349,6 +413,8 @@ def resolve_sector_profile(
         "factories": factories,
         "factory_note": factory_note,
         "trade_note": company_cfg.get("trade_note") or base.get("trade_note", ""),
+        "export_profile": company_cfg.get("export_profile") or base.get("export_profile") or {},
+        "default_scope": company_cfg.get("default_scope") or base.get("default_scope") or "",
     }
 
 
@@ -751,6 +817,214 @@ def fetch_hs_trade_series(
     }
 
 
+def _pearson_corr(xs: list[float], ys: list[float]) -> float | None:
+    n = len(xs)
+    if n < 3:
+        return None
+    mx = sum(xs) / n
+    my = sum(ys) / n
+    num = sum((x - mx) * (y - my) for x, y in zip(xs, ys))
+    dx = math.sqrt(sum((x - mx) ** 2 for x in xs))
+    dy = math.sqrt(sum((y - my) ** 2 for y in ys))
+    if dx == 0 or dy == 0:
+        return None
+    return round(num / (dx * dy), 3)
+
+
+def _prev_ym(ym: str) -> str:
+    y, m = int(ym[:4]), int(ym[4:6])
+    if m == 1:
+        return f"{y - 1}12"
+    return f"{y}{m - 1:02d}"
+
+
+def compute_trade_revenue_alignment(
+    monthly_list: list[dict[str, Any]],
+    quarters: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """
+    관세청 월간 수출입 시리즈를 분기 단위로 합산해 OpenDART 분기 매출액과의 정합성을 산출합니다.
+    - 동행 상관계수(r), 1개월 선행 상관계수(r_lead1)
+    - YoY / QoQ 방향 일치율
+    - 미공시 최신 분기(예: 10~11월 누적) 전년 동기간 대비 선행 시그널
+    """
+    if not monthly_list:
+        return {}
+
+    m_by_ym: dict[str, dict[str, Any]] = {}
+    q_months: dict[str, list[dict[str, Any]]] = {}
+    for m in monthly_list:
+        ym = str(m.get("ym") or "")
+        if len(ym) != 6:
+            continue
+        m_by_ym[ym] = m
+        y, mo = int(ym[:4]), int(ym[4:6])
+        qp = f"{y}Q{(mo - 1) // 3 + 1}"
+        q_months.setdefault(qp, []).append(m)
+
+    q_rev: dict[str, int] = {}
+    for q in quarters or []:
+        p = str(q.get("period") or "")
+        rv = q.get("revenue")
+        if p and rv is not None:
+            q_rev[p] = int(rv)
+
+    full_q_exp: dict[str, int] = {}
+    for qp, mlist in q_months.items():
+        if len(mlist) == 3:
+            full_q_exp[qp] = sum(int(x.get("exp_dlr") or 0) for x in mlist)
+
+    matched_qs = sorted(p for p in full_q_exp if p in q_rev)
+
+    xs = [float(full_q_exp[p]) for p in matched_qs]
+    ys = [float(q_rev[p]) for p in matched_qs]
+    pearson_r = _pearson_corr(xs, ys)
+
+    # 1개월 선행 상관: 각 분기(m1, m2, m3)의 1개월 전(m0, m1, m2) 합계 vs 당분기 매출
+    lead_xs: list[float] = []
+    lead_ys: list[float] = []
+    for p in matched_qs:
+        y, qn = int(p[:4]), int(p[5])
+        first_m = (qn - 1) * 3 + 1
+        yms = [
+            _prev_ym(f"{y}{first_m:02d}"),
+            f"{y}{first_m:02d}",
+            f"{y}{first_m + 1:02d}",
+        ]
+        if all(ym in m_by_ym for ym in yms):
+            lead_xs.append(float(sum(int(m_by_ym[ym].get("exp_dlr") or 0) for ym in yms)))
+            lead_ys.append(float(q_rev[p]))
+    pearson_r_lead1 = _pearson_corr(lead_xs, lead_ys)
+
+    rows: list[dict[str, Any]] = []
+    yoy_match = 0
+    yoy_total = 0
+    qoq_match = 0
+    qoq_total = 0
+
+    for idx, p in enumerate(matched_qs):
+        y, qn = int(p[:4]), int(p[5])
+        prev_yoy_p = f"{y - 1}Q{qn}"
+        prev_qoq_p = matched_qs[idx - 1] if idx > 0 else ""
+
+        exp_v = full_q_exp[p]
+        rev_v = q_rev[p]
+        exp_yoy = _yoy(exp_v, full_q_exp[prev_yoy_p]) if prev_yoy_p in full_q_exp else None
+        rev_yoy = _yoy(rev_v, q_rev[prev_yoy_p]) if prev_yoy_p in q_rev else None
+        exp_qoq = _yoy(exp_v, full_q_exp[prev_qoq_p]) if prev_qoq_p else None
+        rev_qoq = _yoy(rev_v, q_rev[prev_qoq_p]) if prev_qoq_p else None
+
+        yoy_ok: bool | None = None
+        if exp_yoy is not None and rev_yoy is not None and exp_yoy != 0 and rev_yoy != 0:
+            yoy_total += 1
+            yoy_ok = (exp_yoy > 0) == (rev_yoy > 0)
+            if yoy_ok:
+                yoy_match += 1
+
+        qoq_ok: bool | None = None
+        if exp_qoq is not None and rev_qoq is not None and exp_qoq != 0 and rev_qoq != 0:
+            qoq_total += 1
+            qoq_ok = (exp_qoq > 0) == (rev_qoq > 0)
+            if qoq_ok:
+                qoq_match += 1
+
+        rows.append(
+            {
+                "period": p,
+                "label": f"{str(y)[2:]}.Q{qn}",
+                "fullLabel": f"{y}년 {qn}분기",
+                "months_count": 3,
+                "is_partial": False,
+                "exp_dlr": exp_v,
+                "exp_yoy": exp_yoy,
+                "exp_qoq": exp_qoq,
+                "revenue": rev_v,
+                "rev_yoy": rev_yoy,
+                "rev_qoq": rev_qoq,
+                "yoy_match": yoy_ok,
+                "qoq_match": qoq_ok,
+            }
+        )
+
+    # 미공시 최신 분기 (예: 2026Q4 10~11월 2개월 잠정) 선행 시그널 계산
+    leading_signal: dict[str, Any] | None = None
+    last_reported_p = matched_qs[-1] if matched_qs else (max(q_rev.keys()) if q_rev else "")
+    future_qs = sorted(p for p in q_months if p > last_reported_p)
+    if future_qs:
+        fp = future_qs[-1]
+        fmlist = sorted(q_months[fp], key=lambda x: x["ym"])
+        f_exp = sum(int(x.get("exp_dlr") or 0) for x in fmlist)
+        prev_yms = [f"{int(x['ym'][:4]) - 1}{x['ym'][4:6]}" for x in fmlist]
+        prev_exp = (
+            sum(int(m_by_ym[pym].get("exp_dlr") or 0) for pym in prev_yms)
+            if all(pym in m_by_ym for pym in prev_yms)
+            else None
+        )
+        f_yoy = _yoy(f_exp, prev_exp) if prev_exp is not None else None
+        first_m_lbl = fmlist[0]["label"]
+        last_m_lbl = fmlist[-1]["label"]
+        m_range_lbl = first_m_lbl if len(fmlist) == 1 else f"{first_m_lbl}~{last_m_lbl[-2:]}"
+        fy, fqn = int(fp[:4]), int(fp[5])
+        leading_signal = {
+            "period": fp,
+            "label": f"{str(fy)[2:]}.Q{fqn}*",
+            "months_count": len(fmlist),
+            "months_label": f"{m_range_lbl} ({len(fmlist)}개월)",
+            "exp_dlr": f_exp,
+            "prev_exp_dlr": prev_exp,
+            "exp_yoy": f_yoy,
+        }
+        rows.append(
+            {
+                "period": fp,
+                "label": f"{str(fy)[2:]}.Q{fqn}*",
+                "fullLabel": f"{fy}년 {fqn}분기 잠정 ({m_range_lbl} 누적)",
+                "months_count": len(fmlist),
+                "months_label": f"{m_range_lbl} ({len(fmlist)}개월)",
+                "is_partial": True,
+                "exp_dlr": f_exp,
+                "exp_yoy": f_yoy,
+                "exp_qoq": None,
+                "revenue": None,
+                "rev_yoy": None,
+                "rev_qoq": None,
+                "yoy_match": None,
+                "qoq_match": None,
+            }
+        )
+
+    yoy_match_pct = round(yoy_match / yoy_total * 100.0, 1) if yoy_total > 0 else None
+    qoq_match_pct = round(qoq_match / qoq_total * 100.0, 1) if qoq_total > 0 else None
+
+    eff_r = max(
+        [v for v in (pearson_r, pearson_r_lead1) if v is not None],
+        default=None,
+    )
+    if (pearson_r is not None and pearson_r >= 0.65) or (
+        pearson_r is not None and pearson_r >= 0.50 and (yoy_match_pct or 0) >= 66.0
+    ):
+        grade = "높음"
+    elif (eff_r is not None and eff_r >= 0.35) or (yoy_total >= 2 and (yoy_match_pct or 0) >= 66.0):
+        grade = "보통"
+    else:
+        grade = "참고"
+
+    return {
+        "quarters_count": len(matched_qs),
+        "pearson_r": pearson_r,
+        "pearson_r_lead1": pearson_r_lead1,
+        "yoy_match_count": yoy_match,
+        "yoy_total": yoy_total,
+        "yoy_match_pct": yoy_match_pct,
+        "qoq_match_count": qoq_match,
+        "qoq_total": qoq_total,
+        "qoq_match_pct": qoq_match_pct,
+        "grade": grade,
+        "leading_signal": leading_signal,
+        "quarterly_rows": rows,
+    }
+
+
 def enrich_dashboard(dashboard: dict[str, Any], fetch_trade: bool = True) -> dict[str, Any]:
     """
     dashboard_data.json에 산업 리포트 풀, 기업별 업종/공장 프로필, 전국 + 공장 시군구별 수출입동향을 주입합니다.
@@ -810,10 +1084,11 @@ def enrich_dashboard(dashboard: dict[str, Any], fetch_trade: bool = True) -> dic
                     if fc not in prev_spec["focus_countries"]:
                         prev_spec["focus_countries"].append(fc)
 
-            for fac in sp.get("factories") or []:
-                sido_cd = str(fac.get("sido_cd") or "").strip()
-                if sido_cd:
-                    unique_sido_hs.add((sido_cd, hc))
+            if not hs_spec.get("national_only"):
+                for fac in sp.get("factories") or []:
+                    sido_cd = str(fac.get("sido_cd") or "").strip()
+                    if sido_cd:
+                        unique_sido_hs.add((sido_cd, hc))
 
     # 3. 관세청 전국 + 시군구별 수출입동향 수집
     trade_cache: dict[str, Any] = dict(dashboard.get("hs_trade_cache") or {})
@@ -879,16 +1154,19 @@ def enrich_dashboard(dashboard: dict[str, Any], fetch_trade: bool = True) -> dic
 
     dashboard["hs_trade_cache"] = trade_cache
 
-    # 4. 기업별 trade_data 조립 (전국 + 공장 시군구 개별 + 국내공장 합계)
+    # 4. 기업별 trade_data 조립 (전국 + 공장 시군구 개별 + 국내공장 합계 + 분기 매출 정합성 계산)
     for code in order:
         c_obj = companies.get(code)
         if not c_obj:
             continue
         sp = c_obj.get("sector_profile") or {}
         factories = sp.get("factories") or []
+        quarters = c_obj.get("quarters") or []
         prev_trade_by_hs = {t["hs_code"]: t for t in (c_obj.get("trade_data") or []) if t.get("hs_code")}
 
         t_items = []
+        best_candidate: tuple[float, dict[str, Any]] | None = None
+
         for hs_spec in sp.get("hs_codes") or []:
             hc = str(hs_spec.get("code") or "").strip()
             if not hc or hc not in trade_cache:
@@ -898,60 +1176,150 @@ def enrich_dashboard(dashboard: dict[str, Any], fetch_trade: bool = True) -> dic
                 entry["label"] = hs_spec["label"]
 
             nat_map = {m["ym"]: m for m in (entry.get("monthly") or [])}
+            nat_align = compute_trade_revenue_alignment(entry.get("monthly") or [], quarters)
+            entry["alignment"] = nat_align
+
+            nat_score = (nat_align.get("pearson_r") if nat_align.get("pearson_r") is not None else -2.0) + (
+                0.15 if (nat_align.get("yoy_match_pct") or 0) >= 66.0 else 0.0
+            )
+            cand_nat = {
+                "hs_code": hc,
+                "hs_label": entry["label"],
+                "scope": "national",
+                "region_label": "전국",
+                "months_count": len(entry.get("monthly") or []),
+                "rec12_exp": entry.get("rec12_exp"),
+                "rec12_exp_yoy": entry.get("rec12_exp_yoy"),
+                "alignment": nat_align,
+            }
+            if best_candidate is None or nat_score > best_candidate[0]:
+                best_candidate = (nat_score, cand_nat)
+
             regional_list: list[dict[str, Any]] = []
             combined_ym: dict[str, dict[str, Any]] = {}
 
-            for fac in factories:
-                sido_cd = str(fac.get("sido_cd") or "").strip()
-                sgg_match = str(fac.get("sgg_match") or "").strip()
-                by_sgg = sido_hs_data.get((sido_cd, hc))
-                if not by_sgg or not sgg_match:
-                    continue
-                # 일치하는 시군구 찾기 (예: "천안시" -> "충청남도 천안시", "아산시" -> "충청남도 아산시")
-                matched_key = next((k for k in by_sgg if sgg_match in k), None)
-                if not matched_key:
-                    continue
-                ym_map = by_sgg[matched_key]
-                reg = build_regional_series(
-                    ym_map,
-                    nat_map,
-                    label=fac.get("label") or matched_key,
-                    role=fac.get("role") or "",
-                    sgg_full_nm=matched_key,
-                )
-                if reg:
-                    regional_list.append(reg)
-                    for ym, v in ym_map.items():
-                        cs = combined_ym.setdefault(
-                            ym, {"ym": ym, "label": v["label"], "exp_dlr": 0, "imp_dlr": 0, "bal_dlr": 0, "exp_cnt": 0, "imp_cnt": 0}
+            if not hs_spec.get("national_only"):
+                for fac in factories:
+                    sido_cd = str(fac.get("sido_cd") or "").strip()
+                    sgg_match = str(fac.get("sgg_match") or "").strip()
+                    by_sgg = sido_hs_data.get((sido_cd, hc))
+                    if not by_sgg or not sgg_match:
+                        continue
+                    # 일치하는 시군구 찾기 (예: "천안시" -> "충청남도 천안시", "아산시" -> "충청남도 아산시")
+                    matched_key = next((k for k in by_sgg if sgg_match in k), None)
+                    if not matched_key:
+                        continue
+                    ym_map = by_sgg[matched_key]
+                    reg = build_regional_series(
+                        ym_map,
+                        nat_map,
+                        label=fac.get("label") or matched_key,
+                        role=fac.get("role") or "",
+                        sgg_full_nm=matched_key,
+                    )
+                    if reg:
+                        reg["alignment"] = compute_trade_revenue_alignment(reg.get("monthly") or [], quarters)
+                        regional_list.append(reg)
+                        for ym, v in ym_map.items():
+                            cs = combined_ym.setdefault(
+                                ym, {"ym": ym, "label": v["label"], "exp_dlr": 0, "imp_dlr": 0, "bal_dlr": 0, "exp_cnt": 0, "imp_cnt": 0}
+                            )
+                            cs["exp_dlr"] += v["exp_dlr"]
+                            cs["imp_dlr"] += v["imp_dlr"]
+                            cs["bal_dlr"] += v["bal_dlr"]
+                            cs["exp_cnt"] += v["exp_cnt"]
+                            cs["imp_cnt"] += v["imp_cnt"]
+
+                if len(regional_list) > 1 and combined_ym:
+                    combo = build_regional_series(
+                        combined_ym,
+                        nat_map,
+                        label=f"국내 공장 합계 ({len(regional_list)}개 지역)",
+                        role=" + ".join(r["label"] for r in regional_list),
+                        sgg_full_nm=" / ".join(r["sgg_nm"] for r in regional_list),
+                    )
+                    if combo:
+                        combo["is_combined"] = True
+                        combo["alignment"] = compute_trade_revenue_alignment(combo.get("monthly") or [], quarters)
+                        regional_list.insert(0, combo)
+
+                if regional_list:
+                    entry["regional"] = regional_list
+                elif prev_trade_by_hs.get(hc, {}).get("regional"):
+                    # 시군구 호출이 일시 실패/생략된 경우 기존 지역 캐시 보존 + 정합성 재계산
+                    preserved = prev_trade_by_hs[hc]["regional"]
+                    for reg in preserved:
+                        reg["alignment"] = compute_trade_revenue_alignment(reg.get("monthly") or [], quarters)
+                    entry["regional"] = preserved
+
+                for reg in entry.get("regional") or []:
+                    ra = reg.get("alignment") or {}
+                    # 전국 비중이 0.5% 이상인 유의미한 지역만 최적 후보로 고려
+                    if (reg.get("share_kr_12m_pct") or 0) >= 0.5:
+                        reg_score = (ra.get("pearson_r") if ra.get("pearson_r") is not None else -2.0) + (
+                            0.15 if (ra.get("yoy_match_pct") or 0) >= 66.0 else 0.0
                         )
-                        cs["exp_dlr"] += v["exp_dlr"]
-                        cs["imp_dlr"] += v["imp_dlr"]
-                        cs["bal_dlr"] += v["bal_dlr"]
-                        cs["exp_cnt"] += v["exp_cnt"]
-                        cs["imp_cnt"] += v["imp_cnt"]
-
-            if len(regional_list) > 1 and combined_ym:
-                combo = build_regional_series(
-                    combined_ym,
-                    nat_map,
-                    label=f"국내 공장 합계 ({len(regional_list)}개 지역)",
-                    role=" + ".join(r["label"] for r in regional_list),
-                    sgg_full_nm=" / ".join(r["sgg_nm"] for r in regional_list),
-                )
-                if combo:
-                    combo["is_combined"] = True
-                    regional_list.insert(0, combo)
-
-            if regional_list:
-                entry["regional"] = regional_list
-            elif prev_trade_by_hs.get(hc, {}).get("regional"):
-                # 시군구 호출이 일시 실패/생략된 경우 기존 지역 캐시 보존
-                entry["regional"] = prev_trade_by_hs[hc]["regional"]
+                        if best_candidate is None or reg_score > best_candidate[0]:
+                            best_candidate = (
+                                reg_score,
+                                {
+                                    "hs_code": hc,
+                                    "hs_label": entry["label"],
+                                    "scope": "regional",
+                                    "region_label": reg.get("label") or "",
+                                    "months_count": len(reg.get("monthly") or []),
+                                    "rec12_exp": reg.get("rec12_exp"),
+                                    "rec12_exp_yoy": reg.get("rec12_exp_yoy"),
+                                    "alignment": ra,
+                                },
+                            )
 
             t_items.append(entry)
 
         c_obj["trade_data"] = t_items
+
+        # 기업별 수출입동향 점검 요약 (trade_audit)
+        ep = sp.get("export_profile") or {}
+        if not (sp.get("hs_codes") or []):
+            c_obj["trade_audit"] = {
+                "status": "non_trade",
+                "status_label": "비대상 (금융·서비스)",
+                "hs_count": 0,
+                "export_profile": ep,
+            }
+        elif not t_items:
+            c_obj["trade_audit"] = {
+                "status": "missing",
+                "status_label": "미수집",
+                "hs_count": 0,
+                "export_profile": ep,
+            }
+        else:
+            best = best_candidate[1] if best_candidate else {}
+            ba = best.get("alignment") or {}
+            c_obj["trade_audit"] = {
+                "status": "ok",
+                "status_label": "정상 반영",
+                "hs_count": len(t_items),
+                "has_regional": any(bool(t.get("regional")) for t in t_items),
+                "best_hs_code": best.get("hs_code", ""),
+                "best_hs_label": best.get("hs_label", ""),
+                "best_scope": best.get("scope", "national"),
+                "best_region_label": best.get("region_label", "전국"),
+                "months_count": best.get("months_count", 0),
+                "rec12_exp": best.get("rec12_exp"),
+                "rec12_exp_yoy": best.get("rec12_exp_yoy"),
+                "pearson_r": ba.get("pearson_r"),
+                "pearson_r_lead1": ba.get("pearson_r_lead1"),
+                "yoy_match_count": ba.get("yoy_match_count"),
+                "yoy_total": ba.get("yoy_total"),
+                "yoy_match_pct": ba.get("yoy_match_pct"),
+                "qoq_match_count": ba.get("qoq_match_count"),
+                "qoq_total": ba.get("qoq_total"),
+                "grade": ba.get("grade", "참고"),
+                "leading_signal": ba.get("leading_signal"),
+                "export_profile": ep,
+            }
 
     return dashboard
 
