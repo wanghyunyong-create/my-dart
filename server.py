@@ -40,6 +40,8 @@ _krx_mem_cache: dict[str, Any] | None = None
 _krx_mem_mtime: float = 0.0
 _on_demand_cache: dict[str, tuple[float, dict[str, Any]]] = {}
 _ON_DEMAND_TTL_SEC = 1800.0
+_live_price_cache: dict[str, tuple[float, dict[str, Any]]] = {}
+_LIVE_PRICE_TTL_SEC = 60.0
 
 
 def _load_krx_cache() -> dict[str, Any] | None:
@@ -313,6 +315,7 @@ class MyDartHandler(BaseHTTPRequestHandler):
                 return
             self._send_json({
                 "updated_at": cache.get("updated_at", ""),
+                "prices_updated_at": cache.get("prices_updated_at", ""),
                 "source": cache.get("source", "OpenDART"),
                 "total_count": cache.get("total_count", 0),
                 "kospi_count": cache.get("kospi_count", 0),
@@ -320,6 +323,28 @@ class MyDartHandler(BaseHTTPRequestHandler):
                 "cols": cache.get("cols", fetch_krx_dart.INDEX_COLS),
                 "rows": cache.get("rows", []),
             })
+            return
+
+        if path == "/api/price":
+            code = (qs.get("code") or [""])[0].strip()
+            if len(code) != 6 or not code.isdigit():
+                self._send_json({"error": "6자리 종목코드(code)가 필요합니다."}, status=400)
+                return
+            with _state_lock:
+                cached = _live_price_cache.get(code)
+                if cached and (time.time() - cached[0]) < _LIVE_PRICE_TTL_SEC:
+                    self._send_json(cached[1])
+                    return
+            try:
+                mkt_info, _ = fetch_dart.fetch_naver_stock_market(code)
+                if not mkt_info or not mkt_info.get("close"):
+                    self._send_json({"error": "주가 정보를 가져오지 못했습니다."}, status=404)
+                    return
+                with _state_lock:
+                    _live_price_cache[code] = (time.time(), mkt_info)
+                self._send_json(mkt_info)
+            except Exception as exc:
+                self._send_json({"error": f"실시간 시세 조회 오류: {exc}"}, status=502)
             return
 
         if path == "/api/krx/detail":

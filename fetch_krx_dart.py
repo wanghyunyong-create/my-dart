@@ -64,6 +64,10 @@ INDEX_COLS = [
     "rn",   # 16: latest regular report rcept_no
     "rd",   # 17: latest regular report date (YYYY-MM-DD)
     "fs",   # 18: "CFS" | "OFS"
+    "pr",   # 19: latest close price (KRW)
+    "cg",   # 20: change vs previous close (KRW)
+    "cp",   # 21: change percentage (%)
+    "mc",   # 22: market cap (KRW)
 ]
 
 
@@ -527,15 +531,30 @@ def collect_all_krx_dart(today: dt.date | None = None) -> dict[str, Any]:
                 meta["rcept_no"],
                 meta["rcept_dt"],
                 fs_div or "OFS",
+                None,
+                None,
+                None,
+                None,
             ]
         )
 
-    # 기본 정렬: 매출액 내림차순 (없으면 자본총계 내림차순)
-    index_rows.sort(key=lambda r: (r[4] is not None, r[4] or 0, r[7] or 0), reverse=True)
+    # 전 종목 현재가·전일대비·등락률·시가총액 결합 (네이버 증권 공개 API)
+    prices_updated_at = ""
+    try:
+        price_map = fetch_krx_market_prices()
+        if price_map:
+            _apply_prices_to_rows(index_rows, price_map)
+            prices_updated_at = dt.datetime.now().isoformat(timespec="seconds")
+    except Exception as exc:
+        print(f"[KRX-시세 경고] 전 종목 시세 수집 생략: {exc}", file=sys.stderr, flush=True)
+
+    # 기본 정렬: 시가총액 내림차순 (없으면 매출액, 자본총계 내림차순)
+    index_rows.sort(key=lambda r: (r[22] is not None, r[22] or 0, r[4] or 0, r[7] or 0), reverse=True)
 
     payload = {
         "updated_at": dt.datetime.now().isoformat(timespec="seconds"),
-        "source": "OpenDART 공식 전자공시 (list.json + fnlttMultiAcnt.json)",
+        "prices_updated_at": prices_updated_at,
+        "source": "OpenDART 공식 전자공시 (list.json + fnlttMultiAcnt.json) + 네이버 시세",
         "total_count": len(index_rows),
         "kospi_count": sum(1 for r in index_rows if r[3] == "KOSPI"),
         "kosdaq_count": sum(1 for r in index_rows if r[3] == "KOSDAQ"),
@@ -544,17 +563,147 @@ def collect_all_krx_dart(today: dt.date | None = None) -> dict[str, Any]:
         "details": details_map,
     }
 
+    _save_krx_cache(payload)
+    print(
+        f"[KRX-DART] 완료! 총 {payload['total_count']}개 기업 "
+        f"(KOSPI {payload['kospi_count']}, KOSDAQ {payload['kosdaq_count']}), "
+        f"재무보유 {sum(1 for r in index_rows if r[4] is not None or r[7] is not None)}개, "
+        f"시세보유 {sum(1 for r in index_rows if len(r) > 19 and r[19] is not None)}개 — {time.time()-t0:.1f}s",
+        flush=True,
+    )
+    return payload
+
+
+def _parse_num_int(val: Any) -> int | None:
+    if val is None:
+        return None
+    s = str(val).replace(",", "").strip()
+    if not s or s in ("-", "N/A"):
+        return None
+    try:
+        return int(float(s))
+    except Exception:
+        return None
+
+
+def _parse_num_float(val: Any) -> float | None:
+    if val is None:
+        return None
+    s = str(val).replace(",", "").replace("%", "").strip()
+    if not s or s in ("-", "N/A"):
+        return None
+    try:
+        return round(float(s), 2)
+    except Exception:
+        return None
+
+
+def _extract_market_value_items(stocks: list[dict[str, Any]], out: dict[str, tuple[int | None, int | None, float | None, int | None]]) -> None:
+    for st in stocks:
+        sc = str(st.get("itemCode") or "").strip()
+        if len(sc) != 6 or not sc.isdigit():
+            continue
+        pr = _parse_num_int(st.get("closePriceRaw") if st.get("closePriceRaw") is not None else st.get("closePrice"))
+        cg = _parse_num_int(
+            st.get("compareToPreviousClosePriceRaw")
+            if st.get("compareToPreviousClosePriceRaw") is not None
+            else st.get("compareToPreviousClosePrice")
+        )
+        cp = _parse_num_float(st.get("fluctuationsRatio"))
+        mc_raw = _parse_num_int(st.get("marketValueRaw"))
+        if mc_raw is not None:
+            mc = mc_raw
+        else:
+            mv_eok = _parse_num_int(st.get("marketValue"))
+            mc = mv_eok * 100_000_000 if mv_eok is not None else None
+        out[sc] = (pr, cg, cp, mc)
+
+
+def fetch_krx_market_prices(max_workers: int = 8) -> dict[str, tuple[int | None, int | None, float | None, int | None]]:
+    """
+    네이버 증권 시가총액 공개 API로 코스피·코스닥 전 종목 현재가·전일대비·등락률·시가총액을 일괄 수집합니다 (~10초).
+    반환: { stock_code: (close_krw, change_krw, change_pct, market_cap_krw) }
+    """
+    t0 = time.time()
+    out: dict[str, tuple[int | None, int | None, float | None, int | None]] = {}
+
+    def _fetch_page(mkt: str, page: int) -> dict[str, Any]:
+        raw = fetch_dart.http_get(
+            f"https://m.stock.naver.com/api/stocks/marketValue/{mkt}",
+            {"page": str(page), "pageSize": "100"},
+            timeout=10,
+        ).decode("utf-8", errors="replace")
+        return json.loads(raw)
+
+    jobs: list[tuple[str, int]] = []
+    for mkt in ("KOSPI", "KOSDAQ"):
+        first = _fetch_page(mkt, 1)
+        _extract_market_value_items(first.get("stocks") or [], out)
+        total = int(first.get("totalCount") or 0)
+        pages = (total + 99) // 100
+        for p in range(2, pages + 1):
+            jobs.append((mkt, p))
+
+    if jobs:
+        with ThreadPoolExecutor(max_workers=max_workers) as pool:
+            futs = [pool.submit(_fetch_page, mkt, p) for mkt, p in jobs]
+            for fut in as_completed(futs):
+                try:
+                    obj = fut.result()
+                    _extract_market_value_items(obj.get("stocks") or [], out)
+                except Exception:
+                    pass
+
+    print(f"[KRX-시세] 코스피·코스닥 {len(out)}개 종목 시세 수집 완료 ({time.time() - t0:.1f}s)", flush=True)
+    return out
+
+
+def _apply_prices_to_rows(
+    rows: list[list[Any]],
+    price_map: dict[str, tuple[int | None, int | None, float | None, int | None]],
+) -> int:
+    matched = 0
+    for idx, row in enumerate(rows):
+        base = list(row[:19])
+        if len(base) < 19:
+            base.extend([None] * (19 - len(base)))
+        sc = str(base[0] or "")
+        pinfo = price_map.get(sc)
+        if pinfo and pinfo[0] is not None:
+            matched += 1
+            rows[idx] = base + [pinfo[0], pinfo[1], pinfo[2], pinfo[3]]
+        else:
+            prev_extra = list(row[19:23]) if len(row) > 19 else []
+            if len(prev_extra) < 4:
+                prev_extra.extend([None] * (4 - len(prev_extra)))
+            rows[idx] = base + prev_extra
+    return matched
+
+
+def _save_krx_cache(payload: dict[str, Any]) -> None:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     raw_text = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
     KRX_CACHE_PATH.write_text(raw_text, encoding="utf-8")
     with gzip.open(KRX_GZ_PATH, "wt", encoding="utf-8", compresslevel=9) as gf:
         gf.write(raw_text)
-    print(
-        f"[KRX-DART] 완료! 총 {payload['total_count']}개 기업 "
-        f"(KOSPI {payload['kospi_count']}, KOSDAQ {payload['kosdaq_count']}), "
-        f"재무보유 {sum(1 for r in index_rows if r[4] is not None or r[7] is not None)}개 — {time.time()-t0:.1f}s",
-        flush=True,
-    )
+
+
+def refresh_krx_prices(payload: dict[str, Any] | None = None) -> dict[str, Any] | None:
+    """기존 data/krx_all_dart.json(.gz) 재무 캐시를 유지한 채 전 종목 현재가·등락률·시가총액만 빠르게 갱신합니다."""
+    if payload is None:
+        payload = load_krx_cache()
+        if payload is None:
+            return None
+    price_map = fetch_krx_market_prices()
+    if not price_map:
+        return payload
+    rows = payload.get("rows") or []
+    matched = _apply_prices_to_rows(rows, price_map)
+    payload["cols"] = INDEX_COLS
+    payload["rows"] = rows
+    payload["prices_updated_at"] = dt.datetime.now().isoformat(timespec="seconds")
+    _save_krx_cache(payload)
+    print(f"[KRX-시세] 전 종목 캐시 반영 완료: {matched} / {len(rows)}개 매칭", flush=True)
     return payload
 
 
@@ -571,6 +720,7 @@ def export_krx_static_shards(out_data_dir: Path, payload: dict[str, Any] | None 
 
     index_obj = {
         "updated_at": payload.get("updated_at", ""),
+        "prices_updated_at": payload.get("prices_updated_at", ""),
         "source": payload.get("source", "OpenDART"),
         "total_count": payload.get("total_count", 0),
         "kospi_count": payload.get("kospi_count", 0),
@@ -597,4 +747,7 @@ def export_krx_static_shards(out_data_dir: Path, payload: dict[str, Any] | None 
 
 
 if __name__ == "__main__":
-    collect_all_krx_dart()
+    if "--prices-only" in sys.argv:
+        refresh_krx_prices()
+    else:
+        collect_all_krx_dart()

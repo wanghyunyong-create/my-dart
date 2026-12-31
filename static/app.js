@@ -131,15 +131,16 @@
   let watchPage = 1;
   let watchBasis = "ttm";
   let watchSort = { key: "mcap", dir: "desc" };
-  let watchAllSort = { key: "rev", dir: "desc" };
+  let watchAllSort = { key: "mc", dir: "desc" };
   let globalInsightFilter = "all";
   let globalInsightCode = "ALL";
   let rightPanelTab = "stocks"; // stocks | all | holdings | indices
   let rightSortBy = "order";
   let rightAllMarket = "ALL";
-  let rightAllSort = "rev";
+  let rightAllSort = "mc";
   let rightAllFilter = "";
   let rightAllLimit = 80;
+  const krxLivePriceFetched = new Set();
   let toolsAgg = "ttm";
   let toolsMode = "multi_metric"; // multi_metric | multi_company
   let toolsCompany = "";
@@ -229,6 +230,26 @@
     return Boolean(appData?.companies?.[code] || krxDetailCache[code] || krxIndexMap[code]);
   }
 
+  function buildKrxMarketObj(idx, marketName = "") {
+    const row = idx || {};
+    const close = row.pr !== null && row.pr !== undefined ? Number(row.pr) : null;
+    const change = row.cg !== null && row.cg !== undefined ? Number(row.cg) : null;
+    const changePct = row.cp !== null && row.cp !== undefined ? Number(row.cp) : null;
+    const mcap = row.mc !== null && row.mc !== undefined ? Number(row.mc) : null;
+    const per = mcap && row.ni && row.ni > 0 ? Number((mcap / row.ni).toFixed(2)) : null;
+    const pbr = mcap && row.eq && row.eq > 0 ? Number((mcap / row.eq).toFixed(2)) : null;
+    return {
+      market_name: marketName || row.mk || "",
+      close,
+      change,
+      change_pct: changePct,
+      market_cap: mcap,
+      market_cap_str: mcap ? fmtM(mcap) : "",
+      per,
+      pbr,
+    };
+  }
+
   function buildKrxPlaceholderCompany(idx) {
     return {
       _isKrxLite: true,
@@ -243,9 +264,7 @@
         corp_name: idx.nm,
         market: idx.mk,
       },
-      market: {
-        market_name: idx.mk,
-      },
+      market: buildKrxMarketObj(idx, idx.mk),
       shares: {},
       disclosures: idx.rn
         ? [
@@ -294,6 +313,7 @@
       net_income_ctrl: a.net_income,
       equity_ctrl: a.equity,
     }));
+    const sumRow = idx || krxIndexMap[detail.stock_code] || null;
     return {
       _isKrxLite: true,
       _loadingDetail: false,
@@ -310,9 +330,7 @@
         rcept_dt: detail.rcept_dt || "",
         rcept_no: detail.rcept_no || "",
       },
-      market: {
-        market_name: detail.market,
-      },
+      market: buildKrxMarketObj(sumRow, detail.market),
       shares: {},
       disclosures: detail.rcept_no
         ? [
@@ -330,7 +348,7 @@
       quarters: qRows,
       annual: annRows,
       prices: [],
-      krxSummary: idx || krxIndexMap[detail.stock_code] || null,
+      krxSummary: sumRow,
     };
   }
 
@@ -365,6 +383,10 @@
         rn: r[16],
         rd: r[17],
         fs: r[18],
+        pr: r[19] ?? null,
+        cg: r[20] ?? null,
+        cp: r[21] ?? null,
+        mc: r[22] ?? null,
         ch: toChosung(r[2] || ""),
       }));
       krxIndexMap = {};
@@ -395,8 +417,38 @@
     }
   }
 
+  async function ensureKrxLivePrice(code) {
+    if (isStaticMode || !code || appData?.companies?.[code] || krxLivePriceFetched.has(code)) return;
+    krxLivePriceFetched.add(code);
+    try {
+      const resp = await fetch(`/api/price?code=${encodeURIComponent(code)}`);
+      if (!resp.ok) return;
+      const mkt = await resp.json();
+      if (!mkt || !mkt.close) return;
+      if (krxIndexMap[code]) {
+        krxIndexMap[code].pr = mkt.close;
+        krxIndexMap[code].cg = mkt.change ?? krxIndexMap[code].cg;
+        krxIndexMap[code].cp = mkt.change_pct ?? krxIndexMap[code].cp;
+        if (mkt.market_cap) krxIndexMap[code].mc = mkt.market_cap;
+      }
+      if (krxDetailCache[code]) {
+        krxDetailCache[code].market = { ...(krxDetailCache[code].market || {}), ...mkt };
+      }
+      renderShellChrome();
+      if (selectedCode === code && currentRoute === "company") {
+        renderCompanyWorkspace();
+      }
+    } catch {
+      // ignore live price fallback errors
+    }
+  }
+
   async function ensureKrxDetailLoaded(code, reRenderAfter = true) {
-    if (appData?.companies?.[code] || krxDetailCache[code]) return;
+    if (appData?.companies?.[code]) return;
+    if (krxDetailCache[code]) {
+      ensureKrxLivePrice(code);
+      return;
+    }
     if (!krxIndexMap[code]) return;
     krxLoadingCode = code;
     try {
@@ -428,6 +480,7 @@
           renderToolsView();
         }
       }
+      ensureKrxLivePrice(code);
     }
   }
 
@@ -701,21 +754,40 @@
       const slice = list.slice(0, rightAllLimit);
       body.innerHTML =
         slice
-          .map(
-            (it, idx) => `
+          .map((it, idx) => {
+            const hasPr = it.pr !== null && it.pr !== undefined;
+            const hasCp = it.cp !== null && it.cp !== undefined;
+            const arrow = hasCp ? (it.cp > 0 ? "▲" : it.cp < 0 ? "▼" : "") : "";
+            const subMetric =
+              rightAllSort === "roe"
+                ? `ROE ${fmtPctVal(it.roe, 1)}`
+                : rightAllSort === "op"
+                  ? `영익 ${fmtM(it.op)}`
+                  : rightAllSort === "rev"
+                    ? `매출 ${fmtM(it.rev)}`
+                    : it.mc
+                      ? fmtM(it.mc)
+                      : it.lp || "";
+            return `
           <div class="r-stock-row ${it.sc === selectedCode && currentRoute === "company" ? "active" : ""}" data-krxpick="${esc(it.sc)}">
             <span class="r-rank">${idx + 1}</span>
             <div class="r-info">
               <div class="r-name">${esc(it.nm)}</div>
-              <div class="r-sub">${esc(it.sc)} · ${esc(it.mk)} ${it.lp ? `· ${esc(it.lp)}` : ""}</div>
+              <div class="r-sub">${esc(it.sc)} · ${esc(it.mk)}${subMetric ? ` · ${subMetric}` : ""}</div>
             </div>
             <div class="r-price-col">
-              <div class="r-price">${rightAllSort === "roe" ? fmtPctVal(it.roe, 1) : fmtM(it[rightAllSort] ?? it.rev)}</div>
-              <div class="r-chg ${chgClass(it.op)}">${it.op !== null && it.op !== undefined ? `영익 ${fmtM(it.op)}` : `자본 ${fmtM(it.eq)}`}</div>
+              <div class="r-price">${hasPr ? `${Number(it.pr).toLocaleString("ko-KR")}원` : fmtM(it.rev)}</div>
+              <div class="r-chg ${hasCp ? chgClass(it.cp) : "val-flat"}">${
+                hasCp
+                  ? `${arrow} ${Math.abs(Number(it.cp)).toFixed(2)}%`
+                  : it.op !== null && it.op !== undefined
+                    ? `영익 ${fmtM(it.op)}`
+                    : ""
+              }</div>
             </div>
           </div>
-        `
-          )
+        `;
+          })
           .join("") +
         (list.length > rightAllLimit
           ? `<button type="button" class="ghost-btn" id="rightLoadMoreBtn" style="width:100%;justify-content:center;margin-top:6px;">더 보기 (${slice.length} / ${list.length.toLocaleString("ko-KR")})</button>`
@@ -893,14 +965,43 @@
     $("heroName").textContent = comp.company.name;
     if (comp._isKrxLite) {
       const idx = comp.krxSummary || {};
-      $("heroPrice").textContent = idx.lp ? `${idx.lp} 결산` : "OpenDART 공식";
-      $("heroChange").textContent = `${idx.fs === "CFS" ? "연결" : "별도"} 재무현황`;
-      $("heroChange").className = "hero-change val-flat";
+      const closeVal = m.close ?? idx.pr;
+      const chgPct = m.change_pct ?? idx.cp;
+      const chgWon = m.change ?? idx.cg;
+      const mcapVal = m.market_cap ?? idx.mc;
+      const perVal = m.per ?? (mcapVal && idx.ni && idx.ni > 0 ? mcapVal / idx.ni : null);
+      const pbrVal = m.pbr ?? (mcapVal && idx.eq && idx.eq > 0 ? mcapVal / idx.eq : null);
+
+      if (closeVal !== null && closeVal !== undefined) {
+        $("heroPrice").textContent = `${Number(closeVal).toLocaleString("ko-KR")}원`;
+        if (chgPct !== null && chgPct !== undefined) {
+          const arrow = chgPct > 0 ? "▲" : chgPct < 0 ? "▼" : "";
+          const wonDiff = chgWon ? `${Math.abs(Number(chgWon)).toLocaleString("ko-KR")}원 ` : "";
+          $("heroChange").textContent = `${arrow} ${wonDiff}(${chgPct > 0 ? "+" : ""}${Number(chgPct).toFixed(2)}%)`;
+          $("heroChange").className = `hero-change ${chgClass(chgPct)}`;
+        } else {
+          $("heroChange").textContent = "";
+          $("heroChange").className = "hero-change val-flat";
+        }
+      } else {
+        $("heroPrice").textContent = idx.lp ? `${idx.lp} 결산` : "OpenDART 공식";
+        $("heroChange").textContent = `${idx.fs === "CFS" ? "연결" : "별도"} 재무현황`;
+        $("heroChange").className = "hero-change val-flat";
+      }
 
       const liteStrip = [
         `<span class="kpi-strip-badge">${esc(comp.company.stock_code)}</span>`,
         idx.mk ? `<span class="kpi-strip-badge">${esc(idx.mk)}</span>` : "",
-        `<span class="kpi-strip-badge" style="color:var(--accent);border-color:var(--accent);">OpenDART 공식</span>`,
+        `<span class="kpi-strip-badge" style="color:var(--accent);border-color:var(--accent);">OpenDART ${idx.lp ? `${esc(idx.lp)} ${idx.fs === "CFS" ? "연결" : "별도"}` : "공식"}</span>`,
+        mcapVal
+          ? `<span class="kpi-strip-item"><span class="kpi-strip-label">시가총액</span><span class="kpi-strip-val">${fmtM(mcapVal)}</span></span>`
+          : "",
+        perVal
+          ? `<span class="kpi-strip-item"><span class="kpi-strip-label">PER</span><span class="kpi-strip-val">${Number(perVal).toFixed(2)}</span></span>`
+          : "",
+        pbrVal
+          ? `<span class="kpi-strip-item"><span class="kpi-strip-label">PBR</span><span class="kpi-strip-val">${Number(pbrVal).toFixed(2)}</span></span>`
+          : "",
         idx.rev !== null && idx.rev !== undefined
           ? `<span class="kpi-strip-item"><span class="kpi-strip-label">매출(TTM)</span><span class="kpi-strip-val">${fmtM(idx.rev)}</span></span>`
           : "",
@@ -918,9 +1019,6 @@
           : "",
         idx.eq !== null && idx.eq !== undefined
           ? `<span class="kpi-strip-item"><span class="kpi-strip-label">자본총계</span><span class="kpi-strip-val">${fmtM(idx.eq)}</span></span>`
-          : "",
-        idx.as !== null && idx.as !== undefined
-          ? `<span class="kpi-strip-item"><span class="kpi-strip-label">자산총계</span><span class="kpi-strip-val">${fmtM(idx.as)}</span></span>`
           : "",
         idx.dr !== null && idx.dr !== undefined
           ? `<span class="kpi-strip-item"><span class="kpi-strip-label">부채비율</span><span class="kpi-strip-val">${Number(idx.dr).toFixed(1)}%</span></span>`
@@ -3862,13 +3960,15 @@
       { key: "rank", label: "#", left: true, nosort: true },
       { key: "nm", label: "기업명", left: true },
       { key: "mk", label: "시장", left: true },
+      { key: "pr", label: "현재가" },
+      { key: "cp", label: "등락률" },
+      { key: "mc", label: "시가총액" },
       { key: "rev", label: "매출액(TTM)" },
       { key: "op", label: "영업이익" },
       { key: "ni", label: "순이익" },
       { key: "opm", label: "영업이익률" },
       { key: "roe", label: "ROE" },
       { key: "eq", label: "자본총계" },
-      { key: "as", label: "자산총계" },
       { key: "dr", label: "부채비율" },
       { key: "ry", label: "매출 성장률" },
       { key: "oy", label: "영익 성장률" },
@@ -3921,13 +4021,15 @@
             </div>
           </td>
           <td class="col-left"><span class="kpi-strip-badge">${esc(r.mk)}</span></td>
+          <td style="font-weight:700;">${r.pr !== null && r.pr !== undefined ? `${Number(r.pr).toLocaleString("ko-KR")}원` : "—"}</td>
+          <td>${fmtChgBadge(r.cp)}</td>
+          <td style="font-weight:600;">${fmtTM(r.mc)}</td>
           <td style="font-weight:700;">${fmtTM(r.rev)}</td>
           <td class="${chgClass(r.op)}" style="font-weight:700;">${fmtTM(r.op)}</td>
           <td class="${chgClass(r.ni)}">${fmtTM(r.ni)}</td>
           <td>${fmtPctVal(r.opm, 1)}</td>
           <td class="${chgClass(r.roe)}" style="font-weight:700;">${fmtPctVal(r.roe, 1)}</td>
           <td>${fmtTM(r.eq)}</td>
-          <td>${fmtTM(r.as)}</td>
           <td>${fmtPctVal(r.dr, 1)}</td>
           <td class="${chgClass(r.ry)}">${fmtPctVal(r.ry, 1, true)}</td>
           <td class="${chgClass(r.oy)}">${fmtPctVal(r.oy, 1, true)}</td>
@@ -4449,40 +4551,58 @@
                   : 2;
           return { rank, it };
         })
-        .sort((a, b) => a.rank - b.rank || (b.it.rev || 0) - (a.it.rev || 0))
+        .sort((a, b) => a.rank - b.rank || (b.it.mc || b.it.rev || 0) - (a.it.mc || a.it.rev || 0))
         .slice(0, 35)
         .map((x) => x.it);
     }
 
+    const fmtSearchPrice = (pr, cp) => {
+      if (pr === null || pr === undefined) return "";
+      const arrow = cp !== null && cp !== undefined ? (cp > 0 ? "▲" : cp < 0 ? "▼" : "") : "";
+      const cpHtml =
+        cp !== null && cp !== undefined
+          ? `<span class="${chgClass(cp)}" style="font-size:11px;font-weight:700;margin-left:5px;">${arrow}${Math.abs(Number(cp)).toFixed(2)}%</span>`
+          : "";
+      return `<span style="font-variant-numeric:tabular-nums;white-space:nowrap;"><strong>${Number(pr).toLocaleString("ko-KR")}원</strong>${cpHtml}</span>`;
+    };
+
     let html = watchMatches
-      .map(
-        (comp) => `
+      .map((comp) => {
+        const prHtml = fmtSearchPrice(comp.market?.close, comp.market?.change_pct);
+        return `
         <button type="button" class="search-row-btn" data-jumpcode="${esc(comp.company.stock_code)}">
           <div>
             <strong>${esc(comp.company.name)}</strong>
             <span style="font-size:11.5px;color:var(--text-muted);margin-left:6px;">${esc(comp.company.stock_code)}</span>
           </div>
-          <span class="feed-badge cat-report">⭐ 관심기업 (5년 풀 분석)</span>
+          <div style="display:flex;align-items:center;gap:10px;">
+            ${prHtml}
+            <span class="feed-badge cat-report">⭐ 관심기업</span>
+          </div>
         </button>
-      `
-      )
+      `;
+      })
       .join("");
 
     html += krxMatches
-      .map(
-        (it) => `
+      .map((it) => {
+        const prHtml = fmtSearchPrice(it.pr, it.cp);
+        return `
         <button type="button" class="search-row-btn" data-jumpcode="${esc(it.sc)}">
           <div>
             <strong>${esc(it.nm)}</strong>
             <span style="font-size:11.5px;color:var(--text-muted);margin-left:6px;">${esc(it.sc)} · ${esc(it.mk)}</span>
             <span style="font-size:11px;color:var(--text-sec);margin-left:8px;">
-              매출 ${fmtM(it.rev)} · 영익 ${fmtM(it.op)}${it.roe !== null && it.roe !== undefined ? ` · ROE ${it.roe}%` : ""}
+              ${it.mc ? `시총 ${fmtM(it.mc)} · ` : ""}매출 ${fmtM(it.rev)} · 영익 ${fmtM(it.op)}${it.roe !== null && it.roe !== undefined ? ` · ROE ${it.roe}%` : ""}
             </span>
           </div>
-          <span class="feed-badge cat-disclosure">DART 현황 →</span>
+          <div style="display:flex;align-items:center;gap:10px;">
+            ${prHtml}
+            <span class="feed-badge cat-disclosure">DART 현황 →</span>
+          </div>
         </button>
-      `
-      )
+      `;
+      })
       .join("");
 
     box.innerHTML = html || `<div class="empty-box">일치하는 코스피·코스닥 상장기업이 없습니다.</div>`;

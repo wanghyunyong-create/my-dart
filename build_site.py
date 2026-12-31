@@ -231,6 +231,11 @@ def main() -> None:
                 )
             else:
                 print(f"[경고] 전 종목 OpenDART 수집 실패: {exc}", file=sys.stderr)
+    elif args.fetch and fetch_krx_dart.has_krx_cache():
+        try:
+            fetch_krx_dart.refresh_krx_prices()
+        except Exception as exc:
+            print(f"[경고] 전 종목 시세 갱신 오류({exc}) — 기존 시세 캐시 유지", file=sys.stderr)
 
     if args.with_briefings and DASHBOARD_FILE.exists():
         dashboard = json.loads(DASHBOARD_FILE.read_text(encoding="utf-8"))
