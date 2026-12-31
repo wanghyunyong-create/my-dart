@@ -1,7 +1,7 @@
 {
   "app_name": "나만의 DART",
   "brand_label": "MY DART",
-  "updated_at": "2026-12-30T23:32:14",
+  "updated_at": "2026-12-31T11:56:35",
   "has_dart_data": true,
   "indices": [
     {
@@ -47,7 +47,7 @@
       "category": "기타",
       "broker": "하나증권",
       "date": "2026-12-31",
-      "views": 39,
+      "views": 544,
       "url": "https://m.stock.naver.com/research/industry/47706"
     },
     {
@@ -56,7 +56,7 @@
       "category": "기타",
       "broker": "유안타증권",
       "date": "2026-12-31",
-      "views": 114,
+      "views": 590,
       "url": "https://m.stock.naver.com/research/industry/47705"
     },
     {
@@ -65,7 +65,7 @@
       "category": "게임",
       "broker": "IBK투자증권",
       "date": "2026-12-31",
-      "views": 123,
+      "views": 447,
       "url": "https://m.stock.naver.com/research/industry/47704"
     },
     {
@@ -74,7 +74,7 @@
       "category": "기타",
       "broker": "유진투자증권",
       "date": "2026-12-31",
-      "views": 177,
+      "views": 597,
       "url": "https://m.stock.naver.com/research/industry/47703"
     },
     {
@@ -83,7 +83,7 @@
       "category": "기타",
       "broker": "유진투자증권",
       "date": "2026-12-30",
-      "views": 3226,
+      "views": 3421,
       "url": "https://m.stock.naver.com/research/industry/47702"
     },
     {
@@ -92,7 +92,7 @@
       "category": "기타",
       "broker": "대신증권",
       "date": "2026-12-30",
-      "views": 2669,
+      "views": 2817,
       "url": "https://m.stock.naver.com/research/industry/47701"
     },
     {
@@ -101,7 +101,7 @@
       "category": "보험",
       "broker": "대신증권",
       "date": "2026-12-30",
-      "views": 1469,
+      "views": 1592,
       "url": "https://m.stock.naver.com/research/industry/47700"
     },
     {
@@ -110,7 +110,7 @@
       "category": "기타",
       "broker": "한화투자증권",
       "date": "2026-12-30",
-      "views": 2812,
+      "views": 2968,
       "url": "https://m.stock.naver.com/research/industry/47699"
     },
     {
@@ -119,7 +119,7 @@
       "category": "기타",
       "broker": "한화투자증권",
       "date": "2026-12-30",
-      "views": 2950,
+      "views": 3113,
       "url": "https://m.stock.naver.com/research/industry/47698"
     },
     {
@@ -128,7 +128,7 @@
       "category": "은행",
       "broker": "한화투자증권",
       "date": "2026-12-30",
-      "views": 2370,
+      "views": 2506,
       "url": "https://m.stock.naver.com/research/industry/47697"
     },
     {
@@ -137,7 +137,7 @@
       "category": "전기전자",
       "broker": "iM증권",
       "date": "2026-12-30",
-      "views": 1890,
+      "views": 2021,
       "url": "https://m.stock.naver.com/research/industry/47696"
     },
     {
@@ -146,7 +146,7 @@
       "category": "해운",
       "broker": "유진투자증권",
       "date": "2026-12-30",
-      "views": 1610,
+      "views": 1723,
       "url": "https://m.stock.naver.com/research/industry/47695"
     },
     {
@@ -155,7 +155,7 @@
       "category": "인터넷포탈",
       "broker": "IBK투자증권",
       "date": "2026-12-30",
-      "views": 2323,
+      "views": 2432,
       "url": "https://m.stock.naver.com/research/industry/47694"
     },
     {
@@ -164,7 +164,7 @@
       "category": "기타",
       "broker": "유안타증권",
       "date": "2026-12-29",
-      "views": 4358,
+      "views": 4417,
       "url": "https://m.stock.naver.com/research/industry/47693"
     },
     {
@@ -173,7 +173,7 @@
       "category": "보험",
       "broker": "하나증권",
       "date": "2026-12-29",
-      "views": 2261,
+      "views": 2311,
       "url": "https://m.stock.naver.com/research/industry/47692"
     },
     {
@@ -182,7 +182,7 @@
       "category": "기타",
       "broker": "한화투자증권",
       "date": "2026-12-29",
-      "views": 5470,
+      "views": 5532,
       "url": "https://m.stock.naver.com/research/industry/47691"
     },
     {
@@ -191,7 +191,7 @@
       "category": "보험",
       "broker": "한화투자증권",
       "date": "2026-12-29",
-      "views": 4399,
+      "views": 4462,
       "url": "https://m.stock.naver.com/research/industry/47690"
     },
     {
@@ -200,7 +200,7 @@
       "category": "기타",
       "broker": "한화투자증권",
       "date": "2026-12-29",
-      "views": 1952,
+      "views": 1996,
       "url": "https://m.stock.naver.com/research/industry/47689"
     },
     {
@@ -209,7 +209,7 @@
       "category": "기타",
       "broker": "한화투자증권",
       "date": "2026-12-29",
-      "views": 4205,
+      "views": 4263,
       "url": "https://m.stock.naver.com/research/industry/47688"
     },
     {
@@ -218,7 +218,7 @@
       "category": "기타",
       "broker": "신한투자증권",
       "date": "2026-12-29",
-      "views": 2054,
+      "views": 2106,
       "url": "https://m.stock.naver.com/research/industry/47687"
     },
     {
@@ -227,7 +227,7 @@
       "category": "기타",
       "broker": "유진투자증권",
       "date": "2026-12-29",
-      "views": 4612,
+      "views": 4659,
       "url": "https://m.stock.naver.com/research/industry/47686"
     },
     {
@@ -236,7 +236,7 @@
       "category": "전기전자",
       "broker": "iM증권",
       "date": "2026-12-29",
-      "views": 2531,
+      "views": 2575,
       "url": "https://m.stock.naver.com/research/industry/47685"
     },
     {
@@ -245,7 +245,7 @@
       "category": "게임",
       "broker": "IBK투자증권",
       "date": "2026-12-29",
-      "views": 4368,
+      "views": 4415,
       "url": "https://m.stock.naver.com/research/industry/47684"
     },
     {
@@ -254,7 +254,7 @@
       "category": "기타",
       "broker": "신한투자증권",
       "date": "2026-12-29",
-      "views": 2409,
+      "views": 2449,
       "url": "https://m.stock.naver.com/research/industry/47683"
     },
     {
@@ -263,7 +263,7 @@
       "category": "에너지",
       "broker": "교보증권",
       "date": "2026-12-28",
-      "views": 2776,
+      "views": 2807,
       "url": "https://m.stock.naver.com/research/industry/47682"
     },
     {
@@ -272,7 +272,7 @@
       "category": "건설",
       "broker": "대신증권",
       "date": "2026-12-28",
-      "views": 2695,
+      "views": 2729,
       "url": "https://m.stock.naver.com/research/industry/47681"
     },
     {
@@ -281,7 +281,7 @@
       "category": "유틸리티",
       "broker": "대신증권",
       "date": "2026-12-28",
-      "views": 3246,
+      "views": 3284,
       "url": "https://m.stock.naver.com/research/industry/47680"
     },
     {
@@ -290,7 +290,7 @@
       "category": "기타",
       "broker": "유안타증권",
       "date": "2026-12-28",
-      "views": 6093,
+      "views": 6131,
       "url": "https://m.stock.naver.com/research/industry/47679"
     },
     {
@@ -299,7 +299,7 @@
       "category": "항공운송",
       "broker": "신한투자증권",
       "date": "2026-12-28",
-      "views": 2464,
+      "views": 2495,
       "url": "https://m.stock.naver.com/research/industry/47678"
     },
     {
@@ -308,7 +308,7 @@
       "category": "기타",
       "broker": "유진투자증권",
       "date": "2026-12-28",
-      "views": 6493,
+      "views": 6535,
       "url": "https://m.stock.naver.com/research/industry/47677"
     },
     {
@@ -317,7 +317,7 @@
       "category": "자동차",
       "broker": "한화투자증권",
       "date": "2026-12-28",
-      "views": 6550,
+      "views": 6568,
       "url": "https://m.stock.naver.com/research/industry/47676"
     },
     {
@@ -326,7 +326,7 @@
       "category": "기타",
       "broker": "한화투자증권",
       "date": "2026-12-28",
-      "views": 6628,
+      "views": 6647,
       "url": "https://m.stock.naver.com/research/industry/47675"
     },
     {
@@ -335,7 +335,7 @@
       "category": "인터넷포탈",
       "broker": "유진투자증권",
       "date": "2026-12-28",
-      "views": 6589,
+      "views": 6610,
       "url": "https://m.stock.naver.com/research/industry/47674"
     },
     {
@@ -344,7 +344,7 @@
       "category": "기타",
       "broker": "한화투자증권",
       "date": "2026-12-28",
-      "views": 5712,
+      "views": 5724,
       "url": "https://m.stock.naver.com/research/industry/47673"
     },
     {
@@ -353,7 +353,7 @@
       "category": "미디어",
       "broker": "신한투자증권",
       "date": "2026-12-28",
-      "views": 2033,
+      "views": 2048,
       "url": "https://m.stock.naver.com/research/industry/47672"
     },
     {
@@ -362,7 +362,7 @@
       "category": "반도체",
       "broker": "하나증권",
       "date": "2026-12-28",
-      "views": 2836,
+      "views": 2865,
       "url": "https://m.stock.naver.com/research/industry/47671"
     },
     {
@@ -371,7 +371,7 @@
       "category": "기타",
       "broker": "유진투자증권",
       "date": "2026-12-28",
-      "views": 5199,
+      "views": 5212,
       "url": "https://m.stock.naver.com/research/industry/47670"
     },
     {
@@ -380,7 +380,7 @@
       "category": "철강금속",
       "broker": "하나증권",
       "date": "2026-12-28",
-      "views": 2060,
+      "views": 2073,
       "url": "https://m.stock.naver.com/research/industry/47669"
     },
     {
@@ -389,7 +389,7 @@
       "category": "에너지",
       "broker": "하나증권",
       "date": "2026-12-28",
-      "views": 2218,
+      "views": 2237,
       "url": "https://m.stock.naver.com/research/industry/47668"
     },
     {
@@ -398,7 +398,7 @@
       "category": "자동차",
       "broker": "iM증권",
       "date": "2026-12-28",
-      "views": 2494,
+      "views": 2511,
       "url": "https://m.stock.naver.com/research/industry/47667"
     },
     {
@@ -407,7 +407,7 @@
       "category": "화장품",
       "broker": "하나증권",
       "date": "2026-12-28",
-      "views": 5055,
+      "views": 5068,
       "url": "https://m.stock.naver.com/research/industry/47666"
     },
     {
@@ -416,7 +416,7 @@
       "category": "유틸리티",
       "broker": "신한투자증권",
       "date": "2026-12-28",
-      "views": 2105,
+      "views": 2121,
       "url": "https://m.stock.naver.com/research/industry/47665"
     },
     {
@@ -425,7 +425,7 @@
       "category": "기타",
       "broker": "하나증권",
       "date": "2026-12-28",
-      "views": 2022,
+      "views": 2036,
       "url": "https://m.stock.naver.com/research/industry/47664"
     },
     {
@@ -434,7 +434,7 @@
       "category": "기타",
       "broker": "유진투자증권",
       "date": "2026-12-28",
-      "views": 3610,
+      "views": 3625,
       "url": "https://m.stock.naver.com/research/industry/47663"
     },
     {
@@ -443,7 +443,7 @@
       "category": "건설",
       "broker": "유진투자증권",
       "date": "2026-12-28",
-      "views": 3275,
+      "views": 3288,
       "url": "https://m.stock.naver.com/research/industry/47662"
     },
     {
@@ -452,7 +452,7 @@
       "category": "게임",
       "broker": "IBK투자증권",
       "date": "2026-12-28",
-      "views": 2982,
+      "views": 2993,
       "url": "https://m.stock.naver.com/research/industry/47661"
     },
     {
@@ -461,7 +461,7 @@
       "category": "음식료",
       "broker": "키움증권",
       "date": "2026-12-28",
-      "views": 3363,
+      "views": 3377,
       "url": "https://m.stock.naver.com/research/industry/47660"
     },
     {
@@ -470,7 +470,7 @@
       "category": "조선",
       "broker": "SK증권",
       "date": "2026-12-28",
-      "views": 2298,
+      "views": 2317,
       "url": "https://m.stock.naver.com/research/industry/47659"
     },
     {
@@ -479,7 +479,7 @@
       "category": "기타",
       "broker": "IBK투자증권",
       "date": "2026-12-28",
-      "views": 3290,
+      "views": 3307,
       "url": "https://m.stock.naver.com/research/industry/47658"
     },
     {
@@ -488,7 +488,7 @@
       "category": "철강금속",
       "broker": "신한투자증권",
       "date": "2026-12-28",
-      "views": 1710,
+      "views": 1722,
       "url": "https://m.stock.naver.com/research/industry/47657"
     },
     {
@@ -497,7 +497,7 @@
       "category": "기타",
       "broker": "대신증권",
       "date": "2026-12-24",
-      "views": 8495,
+      "views": 8506,
       "url": "https://m.stock.naver.com/research/industry/47656"
     },
     {
@@ -506,7 +506,7 @@
       "category": "인터넷포탈",
       "broker": "IBK투자증권",
       "date": "2026-12-24",
-      "views": 8433,
+      "views": 8440,
       "url": "https://m.stock.naver.com/research/industry/47655"
     },
     {
@@ -515,7 +515,7 @@
       "category": "보험",
       "broker": "하나증권",
       "date": "2026-12-24",
-      "views": 3580,
+      "views": 3586,
       "url": "https://m.stock.naver.com/research/industry/47654"
     },
     {
@@ -524,7 +524,7 @@
       "category": "유틸리티",
       "broker": "하나증권",
       "date": "2026-12-24",
-      "views": 3569,
+      "views": 3576,
       "url": "https://m.stock.naver.com/research/industry/47653"
     },
     {
@@ -533,7 +533,7 @@
       "category": "기타",
       "broker": "유진투자증권",
       "date": "2026-12-24",
-      "views": 7842,
+      "views": 7850,
       "url": "https://m.stock.naver.com/research/industry/47652"
     },
     {
@@ -542,7 +542,7 @@
       "category": "기타",
       "broker": "유진투자증권",
       "date": "2026-12-24",
-      "views": 3420,
+      "views": 3427,
       "url": "https://m.stock.naver.com/research/industry/47651"
     },
     {
@@ -551,7 +551,7 @@
       "category": "기타",
       "broker": "유진투자증권",
       "date": "2026-12-24",
-      "views": 3637,
+      "views": 3644,
       "url": "https://m.stock.naver.com/research/industry/47650"
     },
     {
@@ -560,7 +560,7 @@
       "category": "자동차",
       "broker": "IBK투자증권",
       "date": "2026-12-24",
-      "views": 7126,
+      "views": 7134,
       "url": "https://m.stock.naver.com/research/industry/47649"
     },
     {
@@ -569,7 +569,7 @@
       "category": "자동차",
       "broker": "IBK투자증권",
       "date": "2026-12-24",
-      "views": 3107,
+      "views": 3114,
       "url": "https://m.stock.naver.com/research/industry/47648"
     },
     {
@@ -578,7 +578,7 @@
       "category": "철강금속",
       "broker": "한화투자증권",
       "date": "2026-12-23",
-      "views": 8441,
+      "views": 8450,
       "url": "https://m.stock.naver.com/research/industry/47647"
     },
     {
@@ -587,7 +587,7 @@
       "category": "자동차",
       "broker": "한화투자증권",
       "date": "2026-12-23",
-      "views": 4872,
+      "views": 4878,
       "url": "https://m.stock.naver.com/research/industry/47646"
     },
     {
@@ -596,7 +596,7 @@
       "category": "기타",
       "broker": "한화투자증권",
       "date": "2026-12-23",
-      "views": 8692,
+      "views": 8697,
       "url": "https://m.stock.naver.com/research/industry/47645"
     },
     {
@@ -605,7 +605,7 @@
       "category": "기타",
       "broker": "유안타증권",
       "date": "2026-12-23",
-      "views": 7981,
+      "views": 7984,
       "url": "https://m.stock.naver.com/research/industry/47644"
     },
     {
@@ -614,7 +614,7 @@
       "category": "통신",
       "broker": "유안타증권",
       "date": "2026-12-23",
-      "views": 8549,
+      "views": 8555,
       "url": "https://m.stock.naver.com/research/industry/47643"
     },
     {
@@ -623,7 +623,7 @@
       "category": "화장품",
       "broker": "SK증권",
       "date": "2026-12-23",
-      "views": 8418,
+      "views": 8423,
       "url": "https://m.stock.naver.com/research/industry/47642"
     },
     {
@@ -632,7 +632,7 @@
       "category": "기타",
       "broker": "유진투자증권",
       "date": "2026-12-23",
-      "views": 8435,
+      "views": 8437,
       "url": "https://m.stock.naver.com/research/industry/47641"
     },
     {
@@ -641,7 +641,7 @@
       "category": "인터넷포탈",
       "broker": "IBK투자증권",
       "date": "2026-12-23",
-      "views": 7992,
+      "views": 7994,
       "url": "https://m.stock.naver.com/research/industry/47640"
     },
     {
@@ -650,7 +650,7 @@
       "category": "은행",
       "broker": "SK증권",
       "date": "2026-12-23",
-      "views": 3298,
+      "views": 3304,
       "url": "https://m.stock.naver.com/research/industry/47639"
     },
     {
@@ -659,7 +659,7 @@
       "category": "화장품",
       "broker": "신한투자증권",
       "date": "2026-12-23",
-      "views": 3512,
+      "views": 3519,
       "url": "https://m.stock.naver.com/research/industry/47638"
     },
     {
@@ -668,7 +668,7 @@
       "category": "철강금속",
       "broker": "유진투자증권",
       "date": "2026-12-23",
-      "views": 8635,
+      "views": 8639,
       "url": "https://m.stock.naver.com/research/industry/47637"
     },
     {
@@ -677,7 +677,7 @@
       "category": "기타",
       "broker": "유안타증권",
       "date": "2026-12-22",
-      "views": 9258,
+      "views": 9260,
       "url": "https://m.stock.naver.com/research/industry/47635"
     },
     {
@@ -686,7 +686,7 @@
       "category": "증권",
       "broker": "유안타증권",
       "date": "2026-12-22",
-      "views": 10198,
+      "views": 10201,
       "url": "https://m.stock.naver.com/research/industry/47634"
     },
     {
@@ -695,7 +695,7 @@
       "category": "기타",
       "broker": "한화투자증권",
       "date": "2026-12-22",
-      "views": 9355,
+      "views": 9357,
       "url": "https://m.stock.naver.com/research/industry/47633"
     },
     {
@@ -704,7 +704,7 @@
       "category": "타이어",
       "broker": "하나증권",
       "date": "2026-12-22",
-      "views": 9589,
+      "views": 9592,
       "url": "https://m.stock.naver.com/research/industry/47632"
     },
     {
@@ -713,7 +713,7 @@
       "category": "건설",
       "broker": "하나증권",
       "date": "2026-12-22",
-      "views": 3564,
+      "views": 3570,
       "url": "https://m.stock.naver.com/research/industry/47631"
     },
     {
@@ -722,7 +722,7 @@
       "category": "기타",
       "broker": "유진투자증권",
       "date": "2026-12-22",
-      "views": 9962,
+      "views": 9964,
       "url": "https://m.stock.naver.com/research/industry/47630"
     },
     {
@@ -731,7 +731,7 @@
       "category": "조선",
       "broker": "DS투자증권",
       "date": "2026-12-22",
-      "views": 10114,
+      "views": 10119,
       "url": "https://m.stock.naver.com/research/industry/47629"
     },
     {
@@ -740,7 +740,7 @@
       "category": "인터넷포탈",
       "broker": "신한투자증권",
       "date": "2026-12-22",
-      "views": 3674,
+      "views": 3678,
       "url": "https://m.stock.naver.com/research/industry/47628"
     },
     {
@@ -749,7 +749,7 @@
       "category": "석유화학",
       "broker": "유진투자증권",
       "date": "2026-12-22",
-      "views": 3155,
+      "views": 3161,
       "url": "https://m.stock.naver.com/research/industry/47627"
     },
     {
@@ -758,7 +758,7 @@
       "category": "기타",
       "broker": "신한투자증권",
       "date": "2026-12-22",
-      "views": 3265,
+      "views": 3268,
       "url": "https://m.stock.naver.com/research/industry/47626"
     },
     {
@@ -767,7 +767,7 @@
       "category": "철강금속",
       "broker": "유진투자증권",
       "date": "2026-12-22",
-      "views": 2338,
+      "views": 2339,
       "url": "https://m.stock.naver.com/research/industry/47625"
     },
     {
@@ -776,7 +776,7 @@
       "category": "인터넷포탈",
       "broker": "IBK투자증권",
       "date": "2026-12-22",
-      "views": 5209,
+      "views": 5210,
       "url": "https://m.stock.naver.com/research/industry/47624"
     },
     {
@@ -785,7 +785,7 @@
       "category": "기타",
       "broker": "IBK투자증권",
       "date": "2026-12-22",
-      "views": 6022,
+      "views": 6023,
       "url": "https://m.stock.naver.com/research/industry/47623"
     },
     {
@@ -794,7 +794,7 @@
       "category": "반도체",
       "broker": "iM증권",
       "date": "2026-12-21",
-      "views": 4889,
+      "views": 4898,
       "url": "https://m.stock.naver.com/research/industry/47622"
     },
     {
@@ -803,7 +803,7 @@
       "category": "기타",
       "broker": "한화투자증권",
       "date": "2026-12-21",
-      "views": 7222,
+      "views": 7223,
       "url": "https://m.stock.naver.com/research/industry/47621"
     },
     {
@@ -812,7 +812,7 @@
       "category": "기타",
       "broker": "한화투자증권",
       "date": "2026-12-21",
-      "views": 7400,
+      "views": 7402,
       "url": "https://m.stock.naver.com/research/industry/47620"
     },
     {
@@ -821,7 +821,7 @@
       "category": "기타",
       "broker": "한화투자증권",
       "date": "2026-12-21",
-      "views": 6757,
+      "views": 6759,
       "url": "https://m.stock.naver.com/research/industry/47619"
     },
     {
@@ -830,7 +830,7 @@
       "category": "은행",
       "broker": "한화투자증권",
       "date": "2026-12-21",
-      "views": 6986,
+      "views": 6989,
       "url": "https://m.stock.naver.com/research/industry/47618"
     },
     {
@@ -839,7 +839,7 @@
       "category": "반도체",
       "broker": "하나증권",
       "date": "2026-12-21",
-      "views": 3572,
+      "views": 3580,
       "url": "https://m.stock.naver.com/research/industry/47617"
     },
     {
@@ -848,7 +848,7 @@
       "category": "철강금속",
       "broker": "하나증권",
       "date": "2026-12-21",
-      "views": 2568,
+      "views": 2572,
       "url": "https://m.stock.naver.com/research/industry/47616"
     },
     {
@@ -857,7 +857,7 @@
       "category": "에너지",
       "broker": "하나증권",
       "date": "2026-12-21",
-      "views": 2657,
+      "views": 2661,
       "url": "https://m.stock.naver.com/research/industry/47615"
     },
     {
@@ -866,7 +866,7 @@
       "category": "바이오",
       "broker": "하나증권",
       "date": "2026-12-21",
-      "views": 2697,
+      "views": 2701,
       "url": "https://m.stock.naver.com/research/industry/47614"
     },
     {
@@ -875,7 +875,7 @@
       "category": "반도체",
       "broker": "유안타증권",
       "date": "2026-12-21",
-      "views": 6884,
+      "views": 6894,
       "url": "https://m.stock.naver.com/research/industry/47613"
     },
     {
@@ -884,7 +884,7 @@
       "category": "은행",
       "broker": "하나증권",
       "date": "2026-12-21",
-      "views": 2440,
+      "views": 2441,
       "url": "https://m.stock.naver.com/research/industry/47612"
     },
     {
@@ -893,7 +893,7 @@
       "category": "기타",
       "broker": "하나증권",
       "date": "2026-12-21",
-      "views": 2472,
+      "views": 2476,
       "url": "https://m.stock.naver.com/research/industry/47611"
     },
     {
@@ -902,7 +902,7 @@
       "category": "미디어",
       "broker": "신한투자증권",
       "date": "2026-12-21",
-      "views": 5206,
+      "views": 5209,
       "url": "https://m.stock.naver.com/research/industry/47610"
     },
     {
@@ -911,7 +911,7 @@
       "category": "기타",
       "broker": "유진투자증권",
       "date": "2026-12-21",
-      "views": 5859,
+      "views": 5866,
       "url": "https://m.stock.naver.com/research/industry/47609"
     },
     {
@@ -920,7 +920,7 @@
       "category": "기타",
       "broker": "유진투자증권",
       "date": "2026-12-21",
-      "views": 5460,
+      "views": 5461,
       "url": "https://m.stock.naver.com/research/industry/47608"
     },
     {
@@ -929,7 +929,7 @@
       "category": "에너지",
       "broker": "DS투자증권",
       "date": "2026-12-21",
-      "views": 5533,
+      "views": 5535,
       "url": "https://m.stock.naver.com/research/industry/47607"
     },
     {
@@ -938,7 +938,7 @@
       "category": "지주회사",
       "broker": "DS투자증권",
       "date": "2026-12-21",
-      "views": 5623,
+      "views": 5626,
       "url": "https://m.stock.naver.com/research/industry/47606"
     },
     {
@@ -947,7 +947,7 @@
       "category": "에너지",
       "broker": "교보증권",
       "date": "2026-12-21",
-      "views": 2087,
+      "views": 2088,
       "url": "https://m.stock.naver.com/research/industry/47605"
     },
     {
@@ -956,7 +956,7 @@
       "category": "자동차",
       "broker": "iM증권",
       "date": "2026-12-21",
-      "views": 2748,
+      "views": 2752,
       "url": "https://m.stock.naver.com/research/industry/47604"
     },
     {
@@ -965,7 +965,7 @@
       "category": "건설",
       "broker": "유진투자증권",
       "date": "2026-12-21",
-      "views": 2285,
+      "views": 2287,
       "url": "https://m.stock.naver.com/research/industry/47603"
     },
     {
@@ -974,7 +974,7 @@
       "category": "에너지",
       "broker": "유진투자증권",
       "date": "2026-12-21",
-      "views": 3739,
+      "views": 3740,
       "url": "https://m.stock.naver.com/research/industry/47602"
     },
     {
@@ -983,7 +983,7 @@
       "category": "게임",
       "broker": "IBK투자증권",
       "date": "2026-12-21",
-      "views": 3388,
+      "views": 3389,
       "url": "https://m.stock.naver.com/research/industry/47601"
     },
     {
@@ -992,7 +992,7 @@
       "category": "보험",
       "broker": "신한투자증권",
       "date": "2026-12-21",
-      "views": 2119,
+      "views": 2122,
       "url": "https://m.stock.naver.com/research/industry/47600"
     },
     {
@@ -1001,7 +1001,7 @@
       "category": "유틸리티",
       "broker": "신한투자증권",
       "date": "2026-12-21",
-      "views": 3579,
+      "views": 3580,
       "url": "https://m.stock.naver.com/research/industry/47599"
     },
     {
@@ -1010,7 +1010,7 @@
       "category": "항공운송",
       "broker": "신한투자증권",
       "date": "2026-12-21",
-      "views": 1971,
+      "views": 1973,
       "url": "https://m.stock.naver.com/research/industry/47598"
     },
     {
@@ -1019,7 +1019,7 @@
       "category": "음식료",
       "broker": "키움증권",
       "date": "2026-12-21",
-      "views": 3437,
+      "views": 3440,
       "url": "https://m.stock.naver.com/research/industry/47597"
     },
     {
@@ -1028,7 +1028,7 @@
       "category": "조선",
       "broker": "SK증권",
       "date": "2026-12-21",
-      "views": 2507,
+      "views": 2509,
       "url": "https://m.stock.naver.com/research/industry/47596"
     },
     {
@@ -1037,7 +1037,7 @@
       "category": "석유화학",
       "broker": "iM증권",
       "date": "2026-12-21",
-      "views": 2014,
+      "views": 2019,
       "url": "https://m.stock.naver.com/research/industry/47595"
     },
     {
@@ -1046,7 +1046,7 @@
       "category": "철강금속",
       "broker": "신한투자증권",
       "date": "2026-12-18",
-      "views": 8772,
+      "views": 8773,
       "url": "https://m.stock.naver.com/research/industry/47594"
     },
     {
@@ -1055,7 +1055,7 @@
       "category": "보험",
       "broker": "한화투자증권",
       "date": "2026-12-18",
-      "views": 9177,
+      "views": 9179,
       "url": "https://m.stock.naver.com/research/industry/47593"
     },
     {
@@ -1064,7 +1064,7 @@
       "category": "기타",
       "broker": "유안타증권",
       "date": "2026-12-18",
-      "views": 7069,
+      "views": 7070,
       "url": "https://m.stock.naver.com/research/industry/47592"
     },
     {
@@ -1073,7 +1073,7 @@
       "category": "음식료",
       "broker": "하나증권",
       "date": "2026-12-18",
-      "views": 2868,
+      "views": 2876,
       "url": "https://m.stock.naver.com/research/industry/47591"
     },
     {
@@ -1082,7 +1082,7 @@
       "category": "유틸리티",
       "broker": "하나증권",
       "date": "2026-12-18",
-      "views": 3021,
+      "views": 3022,
       "url": "https://m.stock.naver.com/research/industry/47590"
     },
     {
@@ -1091,7 +1091,7 @@
       "category": "통신",
       "broker": "하나증권",
       "date": "2026-12-18",
-      "views": 3810,
+      "views": 3815,
       "url": "https://m.stock.naver.com/research/industry/47589"
     },
     {
@@ -1100,7 +1100,7 @@
       "category": "기타",
       "broker": "하나증권",
       "date": "2026-12-18",
-      "views": 3064,
+      "views": 3070,
       "url": "https://m.stock.naver.com/research/industry/47588"
     },
     {
@@ -1109,7 +1109,7 @@
       "category": "건설",
       "broker": "유안타증권",
       "date": "2026-12-18",
-      "views": 7491,
+      "views": 7493,
       "url": "https://m.stock.naver.com/research/industry/47587"
     },
     {
@@ -1118,7 +1118,7 @@
       "category": "반도체",
       "broker": "SK증권",
       "date": "2026-12-18",
-      "views": 8331,
+      "views": 8339,
       "url": "https://m.stock.naver.com/research/industry/47586"
     },
     {
@@ -1127,7 +1127,7 @@
       "category": "IT",
       "broker": "IBK투자증권",
       "date": "2026-12-18",
-      "views": 3103,
+      "views": 3107,
       "url": "https://m.stock.naver.com/research/industry/47585"
     },
     {
@@ -1136,7 +1136,7 @@
       "category": "기타",
       "broker": "유진투자증권",
       "date": "2026-12-18",
-      "views": 3011,
+      "views": 3012,
       "url": "https://m.stock.naver.com/research/industry/47584"
     },
     {
@@ -1145,7 +1145,7 @@
       "category": "기타",
       "broker": "유진투자증권",
       "date": "2026-12-18",
-      "views": 7179,
+      "views": 7180,
       "url": "https://m.stock.naver.com/research/industry/47583"
     },
     {
@@ -1154,7 +1154,7 @@
       "category": "인터넷포탈",
       "broker": "IBK투자증권",
       "date": "2026-12-18",
-      "views": 6752,
+      "views": 6753,
       "url": "https://m.stock.naver.com/research/industry/47582"
     },
     {
@@ -1163,7 +1163,7 @@
       "category": "기타",
       "broker": "유안타증권",
       "date": "2026-12-17",
-      "views": 8509,
+      "views": 8510,
       "url": "https://m.stock.naver.com/research/industry/47581"
     },
     {
@@ -1172,7 +1172,7 @@
       "category": "자동차",
       "broker": "하나증권",
       "date": "2026-12-17",
-      "views": 9849,
+      "views": 9852,
       "url": "https://m.stock.naver.com/research/industry/47580"
     },
     {
@@ -1181,7 +1181,7 @@
       "category": "기타",
       "broker": "SK증권",
       "date": "2026-12-17",
-      "views": 4194,
+      "views": 4195,
       "url": "https://m.stock.naver.com/research/industry/47579"
     },
     {
@@ -1190,7 +1190,7 @@
       "category": "기타",
       "broker": "유진투자증권",
       "date": "2026-12-17",
-      "views": 8918,
+      "views": 8920,
       "url": "https://m.stock.naver.com/research/industry/47578"
     },
     {
@@ -1199,7 +1199,7 @@
       "category": "자동차",
       "broker": "SK증권",
       "date": "2026-12-17",
-      "views": 3564,
+      "views": 3566,
       "url": "https://m.stock.naver.com/research/industry/47577"
     },
     {
@@ -1208,7 +1208,7 @@
       "category": "인터넷포탈",
       "broker": "IBK투자증권",
       "date": "2026-12-17",
-      "views": 8345,
+      "views": 8347,
       "url": "https://m.stock.naver.com/research/industry/47576"
     },
     {
@@ -1217,7 +1217,7 @@
       "category": "자동차",
       "broker": "iM증권",
       "date": "2026-12-17",
-      "views": 3083,
+      "views": 3084,
       "url": "https://m.stock.naver.com/research/industry/47575"
     },
     {
@@ -1226,7 +1226,7 @@
       "category": "자동차",
       "broker": "신한투자증권",
       "date": "2026-12-16",
-      "views": 3359,
+      "views": 3360,
       "url": "https://m.stock.naver.com/research/industry/47574"
     },
     {
@@ -1235,7 +1235,7 @@
       "category": "기타",
       "broker": "한화투자증권",
       "date": "2026-12-16",
-      "views": 10775,
+      "views": 10776,
       "url": "https://m.stock.naver.com/research/industry/47573"
     },
     {
@@ -1244,7 +1244,7 @@
       "category": "기타",
       "broker": "유안타증권",
       "date": "2026-12-16",
-      "views": 9906,
+      "views": 9907,
       "url": "https://m.stock.naver.com/research/industry/47572"
     },
     {
@@ -1253,7 +1253,7 @@
       "category": "기타",
       "broker": "한화투자증권",
       "date": "2026-12-16",
-      "views": 9986,
+      "views": 9987,
       "url": "https://m.stock.naver.com/research/industry/47571"
     },
     {
@@ -1262,7 +1262,7 @@
       "category": "은행",
       "broker": "한화투자증권",
       "date": "2026-12-16",
-      "views": 10350,
+      "views": 10351,
       "url": "https://m.stock.naver.com/research/industry/47570"
     },
     {
@@ -1271,7 +1271,7 @@
       "category": "유통",
       "broker": "대신증권",
       "date": "2026-12-16",
-      "views": 2965,
+      "views": 2967,
       "url": "https://m.stock.naver.com/research/industry/47569"
     },
     {
@@ -1280,7 +1280,7 @@
       "category": "유통",
       "broker": "한화투자증권",
       "date": "2026-12-16",
-      "views": 10118,
+      "views": 10120,
       "url": "https://m.stock.naver.com/research/industry/47568"
     },
     {
@@ -1289,7 +1289,7 @@
       "category": "화장품",
       "broker": "SK증권",
       "date": "2026-12-16",
-      "views": 10332,
+      "views": 10333,
       "url": "https://m.stock.naver.com/research/industry/47567"
     },
     {
@@ -1298,7 +1298,7 @@
       "category": "기타",
       "broker": "유진투자증권",
       "date": "2026-12-16",
-      "views": 10267,
+      "views": 10268,
       "url": "https://m.stock.naver.com/research/industry/47566"
     },
     {
@@ -1307,7 +1307,7 @@
       "category": "에너지",
       "broker": "DS투자증권",
       "date": "2026-12-16",
-      "views": 10717,
+      "views": 10720,
       "url": "https://m.stock.naver.com/research/industry/47565"
     },
     {
@@ -1316,7 +1316,7 @@
       "category": "IT",
       "broker": "신한투자증권",
       "date": "2026-12-16",
-      "views": 3136,
+      "views": 3140,
       "url": "https://m.stock.naver.com/research/industry/47564"
     },
     {
@@ -1325,7 +1325,7 @@
       "category": "전기전자",
       "broker": "iM증권",
       "date": "2026-12-16",
-      "views": 3045,
+      "views": 3047,
       "url": "https://m.stock.naver.com/research/industry/47563"
     },
     {
@@ -1334,7 +1334,7 @@
       "category": "인터넷포탈",
       "broker": "IBK투자증권",
       "date": "2026-12-16",
-      "views": 5368,
+      "views": 5369,
       "url": "https://m.stock.naver.com/research/industry/47562"
     },
     {
@@ -1343,7 +1343,7 @@
       "category": "제약",
       "broker": "키움증권",
       "date": "2026-12-16",
-      "views": 6105,
+      "views": 6110,
       "url": "https://m.stock.naver.com/research/industry/47561"
     },
     {
@@ -1352,7 +1352,7 @@
       "category": "기타",
       "broker": "키움증권",
       "date": "2026-12-16",
-      "views": 2511,
+      "views": 2512,
       "url": "https://m.stock.naver.com/research/industry/47560"
     },
     {
@@ -1361,7 +1361,7 @@
       "category": "화장품",
       "broker": "키움증권",
       "date": "2026-12-16",
-      "views": 2552,
+      "views": 2553,
       "url": "https://m.stock.naver.com/research/industry/47559"
     },
     {
@@ -1370,7 +1370,7 @@
       "category": "화장품",
       "broker": "하나증권",
       "date": "2026-12-15",
-      "views": 7857,
+      "views": 7858,
       "url": "https://m.stock.naver.com/research/industry/47558"
     },
     {
@@ -1379,7 +1379,7 @@
       "category": "기타",
       "broker": "한화투자증권",
       "date": "2026-12-15",
-      "views": 7667,
+      "views": 7668,
       "url": "https://m.stock.naver.com/research/industry/47557"
     },
     {
@@ -1388,7 +1388,7 @@
       "category": "기타",
       "broker": "한화투자증권",
       "date": "2026-12-15",
-      "views": 6964,
+      "views": 6965,
       "url": "https://m.stock.naver.com/research/industry/47556"
     }
   ],
@@ -1397,7 +1397,7 @@
       "hs_code": "903082",
       "label": "반도체 웨이퍼·디바이스 검사기기",
       "hs_desc": "반도체 웨이퍼나 소자(집적회로를 포함한다)의 측정용이나 검사용",
-      "updated_at": "2026-12-30T23:32:18",
+      "updated_at": "2026-12-31T11:56:39",
       "latest_ym": "202611",
       "rec12_exp": 420211780,
       "rec12_imp": 2455890828,
@@ -1754,7 +1754,7 @@
       "hs_code": "848640",
       "label": "반도체·디스플레이 제조·조립장비",
       "hs_desc": "사출식ㆍ압축식의 고무ㆍ플라스틱 성형용 주형",
-      "updated_at": "2026-12-30T23:32:20",
+      "updated_at": "2026-12-31T11:56:42",
       "latest_ym": "202611",
       "rec12_exp": 2125334508,
       "rec12_imp": 2153465841,
@@ -2111,7 +2111,7 @@
       "hs_code": "853710",
       "label": "1,000V 이하 전기제어·배전반 (정션박스·PCDU)",
       "hs_desc": "배전용의 것",
-      "updated_at": "2026-12-30T23:32:23",
+      "updated_at": "2026-12-31T11:56:44",
       "latest_ym": "202611",
       "rec12_exp": 2231332544,
       "rec12_imp": 2260982307,
@@ -2468,7 +2468,7 @@
       "hs_code": "852349",
       "label": "기록된 광학매체 (CD·음반 등)",
       "hs_desc": "비디오 녹화된 것",
-      "updated_at": "2026-12-30T23:32:29",
+      "updated_at": "2026-12-31T11:56:49",
       "latest_ym": "202611",
       "rec12_exp": 624591973,
       "rec12_imp": 254039883,
@@ -2825,7 +2825,7 @@
       "hs_code": "850440",
       "label": "정지형 전력변환기·컨버터",
       "hs_desc": "자동자료처리기계와 그 단위기기(제8471호, 제8443.31호, 제8443.32호, 제8528.42호, 제8528.52호, 제8528.62호)의 것 및 전기통신용 기기의 것",
-      "updated_at": "2026-12-30T23:32:28",
+      "updated_at": "2026-12-31T11:56:49",
       "latest_ym": "202611",
       "rec12_exp": 1045513561,
       "rec12_imp": 2851887042,
@@ -3967,6 +3967,15 @@
       "dividends": [],
       "disclosures": [
         {
+          "title": "[기재정정]단일판매ㆍ공급계약체결",
+          "date": "2026-12-31",
+          "flr_nm": "제이티",
+          "rcept_no": "20261231900126",
+          "category": "수주·투자",
+          "rm": "코",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261231900126"
+        },
+        {
           "title": "단일판매ㆍ공급계약체결",
           "date": "2026-12-24",
           "flr_nm": "제이티",
@@ -4035,7 +4044,7 @@
           "flr_nm": "제이티",
           "rcept_no": "20260702900520",
           "category": "수주·투자",
-          "rm": "코",
+          "rm": "코정",
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260702900520"
         },
         {
@@ -4226,15 +4235,6 @@
           "category": "실적·정기",
           "rm": "",
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250515001878"
-        },
-        {
-          "title": "임원ㆍ주요주주특정증권등소유상황보고서",
-          "date": "2025-04-14",
-          "flr_nm": "유동완",
-          "rcept_no": "20250414002270",
-          "category": "지분·내부자",
-          "rm": "",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250414002270"
         }
       ],
       "researches": [],
@@ -8407,7 +8407,7 @@
           "volume": 80737
         }
       ],
-      "updated_at": "2026-12-30T23:27:37",
+      "updated_at": "2026-12-31T11:54:46",
       "sector_profile": {
         "industry_label": "반도체·검사장비",
         "categories": [
@@ -8452,7 +8452,7 @@
           "category": "반도체",
           "broker": "유안타증권",
           "date": "2026-12-21",
-          "views": 6884,
+          "views": 6894,
           "url": "https://m.stock.naver.com/research/industry/47613"
         },
         {
@@ -8461,7 +8461,7 @@
           "category": "반도체",
           "broker": "메리츠증권",
           "date": "2026-12-08",
-          "views": 3996,
+          "views": 4002,
           "url": "https://m.stock.naver.com/research/industry/47470"
         },
         {
@@ -8470,7 +8470,7 @@
           "category": "반도체",
           "broker": "한화투자증권",
           "date": "2026-11-25",
-          "views": 5971,
+          "views": 5972,
           "url": "https://m.stock.naver.com/research/industry/47225"
         },
         {
@@ -8479,7 +8479,7 @@
           "category": "반도체",
           "broker": "유안타증권",
           "date": "2026-11-25",
-          "views": 5023,
+          "views": 5025,
           "url": "https://m.stock.naver.com/research/industry/47221"
         },
         {
@@ -8497,7 +8497,7 @@
           "category": "반도체",
           "broker": "SK증권",
           "date": "2026-11-23",
-          "views": 1425,
+          "views": 1428,
           "url": "https://m.stock.naver.com/research/industry/47126"
         },
         {
@@ -8506,7 +8506,7 @@
           "category": "반도체",
           "broker": "SK증권",
           "date": "2026-11-23",
-          "views": 1323,
+          "views": 1324,
           "url": "https://m.stock.naver.com/research/industry/47125"
         },
         {
@@ -8515,7 +8515,7 @@
           "category": "반도체",
           "broker": "하나증권",
           "date": "2026-12-28",
-          "views": 2836,
+          "views": 2865,
           "url": "https://m.stock.naver.com/research/industry/47671"
         },
         {
@@ -8524,7 +8524,7 @@
           "category": "반도체",
           "broker": "iM증권",
           "date": "2026-12-21",
-          "views": 4889,
+          "views": 4898,
           "url": "https://m.stock.naver.com/research/industry/47622"
         },
         {
@@ -8533,7 +8533,7 @@
           "category": "반도체",
           "broker": "하나증권",
           "date": "2026-12-21",
-          "views": 3572,
+          "views": 3580,
           "url": "https://m.stock.naver.com/research/industry/47617"
         },
         {
@@ -8542,7 +8542,7 @@
           "category": "반도체",
           "broker": "SK증권",
           "date": "2026-12-18",
-          "views": 8331,
+          "views": 8339,
           "url": "https://m.stock.naver.com/research/industry/47586"
         },
         {
@@ -8551,7 +8551,7 @@
           "category": "반도체",
           "broker": "하나증권",
           "date": "2026-12-14",
-          "views": 3621,
+          "views": 3626,
           "url": "https://m.stock.naver.com/research/industry/47541"
         },
         {
@@ -8560,7 +8560,7 @@
           "category": "반도체",
           "broker": "한화투자증권",
           "date": "2026-12-14",
-          "views": 5918,
+          "views": 5922,
           "url": "https://m.stock.naver.com/research/industry/47537"
         },
         {
@@ -8569,7 +8569,7 @@
           "category": "반도체",
           "broker": "하나증권",
           "date": "2026-12-07",
-          "views": 2738,
+          "views": 2743,
           "url": "https://m.stock.naver.com/research/industry/47431"
         },
         {
@@ -8578,7 +8578,7 @@
           "category": "반도체",
           "broker": "DS투자증권",
           "date": "2026-12-07",
-          "views": 3937,
+          "views": 3943,
           "url": "https://m.stock.naver.com/research/industry/47417"
         },
         {
@@ -8587,7 +8587,7 @@
           "category": "반도체",
           "broker": "유안타증권",
           "date": "2026-12-01",
-          "views": 4214,
+          "views": 4220,
           "url": "https://m.stock.naver.com/research/industry/47336"
         },
         {
@@ -8596,7 +8596,7 @@
           "category": "반도체",
           "broker": "하나증권",
           "date": "2026-11-30",
-          "views": 2291,
+          "views": 2293,
           "url": "https://m.stock.naver.com/research/industry/47304"
         },
         {
@@ -8605,7 +8605,7 @@
           "category": "반도체",
           "broker": "유진투자증권",
           "date": "2026-11-26",
-          "views": 8328,
+          "views": 8331,
           "url": "https://m.stock.naver.com/research/industry/47238"
         },
         {
@@ -8614,7 +8614,7 @@
           "category": "반도체",
           "broker": "iM증권",
           "date": "2026-11-24",
-          "views": 1956,
+          "views": 1959,
           "url": "https://m.stock.naver.com/research/industry/47187"
         },
         {
@@ -8623,7 +8623,7 @@
           "category": "반도체",
           "broker": "하나증권",
           "date": "2026-11-23",
-          "views": 2026,
+          "views": 2027,
           "url": "https://m.stock.naver.com/research/industry/47161"
         }
       ],
@@ -8632,7 +8632,7 @@
           "hs_code": "903082",
           "label": "반도체 웨이퍼·디바이스 검사기기",
           "hs_desc": "반도체 웨이퍼나 소자(집적회로를 포함한다)의 측정용이나 검사용",
-          "updated_at": "2026-12-30T23:32:18",
+          "updated_at": "2026-12-31T11:56:39",
           "latest_ym": "202611",
           "rec12_exp": 420211780,
           "rec12_imp": 2455890828,
@@ -9293,7 +9293,7 @@
           "hs_code": "848640",
           "label": "반도체·디스플레이 제조·조립장비",
           "hs_desc": "사출식ㆍ압축식의 고무ㆍ플라스틱 성형용 주형",
-          "updated_at": "2026-12-30T23:32:20",
+          "updated_at": "2026-12-31T11:56:42",
           "latest_ym": "202611",
           "rec12_exp": 2125334508,
           "rec12_imp": 2153465841,
@@ -14502,7 +14502,7 @@
           "volume": 65568
         }
       ],
-      "updated_at": "2026-12-30T23:28:10",
+      "updated_at": "2026-12-31T11:54:55",
       "sector_profile": {
         "industry_label": "자동차부품·전장",
         "categories": [
@@ -14558,7 +14558,7 @@
           "category": "자동차",
           "broker": "iM증권",
           "date": "2026-12-28",
-          "views": 2494,
+          "views": 2511,
           "url": "https://m.stock.naver.com/research/industry/47667"
         },
         {
@@ -14567,7 +14567,7 @@
           "category": "자동차",
           "broker": "IBK투자증권",
           "date": "2026-12-24",
-          "views": 3107,
+          "views": 3114,
           "url": "https://m.stock.naver.com/research/industry/47648"
         },
         {
@@ -14576,7 +14576,7 @@
           "category": "자동차",
           "broker": "하나증권",
           "date": "2026-12-17",
-          "views": 9849,
+          "views": 9852,
           "url": "https://m.stock.naver.com/research/industry/47580"
         },
         {
@@ -14585,7 +14585,7 @@
           "category": "자동차",
           "broker": "신한투자증권",
           "date": "2026-12-16",
-          "views": 3359,
+          "views": 3360,
           "url": "https://m.stock.naver.com/research/industry/47574"
         },
         {
@@ -14720,7 +14720,7 @@
           "category": "자동차",
           "broker": "한화투자증권",
           "date": "2026-12-28",
-          "views": 6550,
+          "views": 6568,
           "url": "https://m.stock.naver.com/research/industry/47676"
         },
         {
@@ -14729,7 +14729,7 @@
           "category": "자동차",
           "broker": "IBK투자증권",
           "date": "2026-12-24",
-          "views": 7126,
+          "views": 7134,
           "url": "https://m.stock.naver.com/research/industry/47649"
         }
       ],
@@ -14738,7 +14738,7 @@
           "hs_code": "853710",
           "label": "1,000V 이하 전기제어·배전반 (정션박스·PCDU)",
           "hs_desc": "배전용의 것",
-          "updated_at": "2026-12-30T23:32:23",
+          "updated_at": "2026-12-31T11:56:44",
           "latest_ym": "202611",
           "rec12_exp": 2231332544,
           "rec12_imp": 2260982307,
@@ -15399,7 +15399,7 @@
           "hs_code": "850440",
           "label": "정지형 전력변환기·컨버터",
           "hs_desc": "자동자료처리기계와 그 단위기기(제8471호, 제8443.31호, 제8443.32호, 제8528.42호, 제8528.52호, 제8528.62호)의 것 및 전기통신용 기기의 것",
-          "updated_at": "2026-12-30T23:32:28",
+          "updated_at": "2026-12-31T11:56:49",
           "latest_ym": "202611",
           "rec12_exp": 1045513561,
           "rec12_imp": 2851887042,
@@ -16104,7 +16104,7 @@
         "low_52w": 35850,
         "target_price": 57053,
         "recomm_mean": 4.0,
-        "consensus_date": "2026-12-29"
+        "consensus_date": "2026-12-30"
       },
       "shares": {
         "period": "2026Q2",
@@ -16447,7 +16447,7 @@
           "title": "out of the blue",
           "broker": "한화투자증권",
           "date": "2026-11-26",
-          "views": 10534,
+          "views": 10571,
           "url": "https://m.stock.naver.com/investment/research/company/98505"
         },
         {
@@ -16455,7 +16455,7 @@
           "title": "재차 확인된 스트레이키즈의 높은 서구권 팬덤",
           "broker": "하나증권",
           "date": "2026-11-12",
-          "views": 10009,
+          "views": 10036,
           "url": "https://m.stock.naver.com/investment/research/company/98109"
         },
         {
@@ -16463,7 +16463,7 @@
           "title": "RUN IT, 아직 끝나지 않은 질주",
           "broker": "SK증권",
           "date": "2026-11-12",
-          "views": 8983,
+          "views": 9008,
           "url": "https://m.stock.naver.com/investment/research/company/98067"
         },
         {
@@ -16471,7 +16471,7 @@
           "title": "온 세상이 스트레이키즈",
           "broker": "유진투자증권",
           "date": "2026-11-12",
-          "views": 8195,
+          "views": 8217,
           "url": "https://m.stock.naver.com/investment/research/company/98062"
         },
         {
@@ -16479,7 +16479,7 @@
           "title": "역대 최대 실적, 그래도 남아 있는 과제들",
           "broker": "키움증권",
           "date": "2026-11-12",
-          "views": 8809,
+          "views": 8831,
           "url": "https://m.stock.naver.com/investment/research/company/98042"
         }
       ],
@@ -20658,7 +20658,7 @@
           "volume": 1203963
         }
       ],
-      "updated_at": "2026-12-30T23:28:57",
+      "updated_at": "2026-12-31T11:55:08",
       "sector_profile": {
         "industry_label": "엔터테인먼트·미디어",
         "categories": [
@@ -20699,7 +20699,7 @@
           "category": "미디어",
           "broker": "DS투자증권",
           "date": "2026-12-03",
-          "views": 8020,
+          "views": 8021,
           "url": "https://m.stock.naver.com/research/industry/47375"
         },
         {
@@ -20708,7 +20708,7 @@
           "category": "미디어",
           "broker": "신한투자증권",
           "date": "2026-12-28",
-          "views": 2033,
+          "views": 2048,
           "url": "https://m.stock.naver.com/research/industry/47672"
         },
         {
@@ -20717,7 +20717,7 @@
           "category": "미디어",
           "broker": "신한투자증권",
           "date": "2026-12-21",
-          "views": 5206,
+          "views": 5209,
           "url": "https://m.stock.naver.com/research/industry/47610"
         },
         {
@@ -20726,7 +20726,7 @@
           "category": "미디어",
           "broker": "신한투자증권",
           "date": "2026-12-14",
-          "views": 1719,
+          "views": 1721,
           "url": "https://m.stock.naver.com/research/industry/47528"
         },
         {
@@ -20735,7 +20735,7 @@
           "category": "미디어",
           "broker": "신한투자증권",
           "date": "2026-12-07",
-          "views": 2889,
+          "views": 2890,
           "url": "https://m.stock.naver.com/research/industry/47430"
         },
         {
@@ -20753,7 +20753,7 @@
           "category": "미디어",
           "broker": "신한투자증권",
           "date": "2026-11-30",
-          "views": 1262,
+          "views": 1263,
           "url": "https://m.stock.naver.com/research/industry/47298"
         },
         {
@@ -20834,7 +20834,7 @@
           "hs_code": "852349",
           "label": "기록된 광학매체 (CD·음반 등)",
           "hs_desc": "비디오 녹화된 것",
-          "updated_at": "2026-12-30T23:32:29",
+          "updated_at": "2026-12-31T11:56:49",
           "latest_ym": "202611",
           "rec12_exp": 624591973,
           "rec12_imp": 254039883,
@@ -21575,7 +21575,7 @@
           "title": "[AI] 기능성식품소재 개발·제조 전문기업",
           "broker": "한국IR협의회",
           "date": "2026-09-22",
-          "views": 13710,
+          "views": 13714,
           "url": "https://m.stock.naver.com/investment/research/company/96269"
         }
       ],
@@ -25640,7 +25640,7 @@
           "volume": 19820
         }
       ],
-      "updated_at": "2026-12-30T23:29:23",
+      "updated_at": "2026-12-31T11:55:20",
       "sector_profile": {
         "industry_label": "음식료·식품소재",
         "categories": [
@@ -25687,7 +25687,7 @@
           "category": "음식료",
           "broker": "키움증권",
           "date": "2026-12-28",
-          "views": 3363,
+          "views": 3377,
           "url": "https://m.stock.naver.com/research/industry/47660"
         },
         {
@@ -25696,7 +25696,7 @@
           "category": "음식료",
           "broker": "키움증권",
           "date": "2026-12-21",
-          "views": 3437,
+          "views": 3440,
           "url": "https://m.stock.naver.com/research/industry/47597"
         },
         {
@@ -25705,7 +25705,7 @@
           "category": "음식료",
           "broker": "하나증권",
           "date": "2026-12-18",
-          "views": 2868,
+          "views": 2876,
           "url": "https://m.stock.naver.com/research/industry/47591"
         },
         {
@@ -25714,7 +25714,7 @@
           "category": "음식료",
           "broker": "키움증권",
           "date": "2026-12-14",
-          "views": 1487,
+          "views": 1488,
           "url": "https://m.stock.naver.com/research/industry/47510"
         },
         {
@@ -25723,7 +25723,7 @@
           "category": "음식료",
           "broker": "메리츠증권",
           "date": "2026-12-08",
-          "views": 2494,
+          "views": 2496,
           "url": "https://m.stock.naver.com/research/industry/47467"
         },
         {
@@ -25741,7 +25741,7 @@
           "category": "음식료",
           "broker": "키움증권",
           "date": "2026-12-07",
-          "views": 2794,
+          "views": 2795,
           "url": "https://m.stock.naver.com/research/industry/47419"
         },
         {
@@ -25759,7 +25759,7 @@
           "category": "음식료",
           "broker": "키움증권",
           "date": "2026-11-24",
-          "views": 1305,
+          "views": 1307,
           "url": "https://m.stock.naver.com/research/industry/47179"
         },
         {
@@ -25768,7 +25768,7 @@
           "category": "음식료",
           "broker": "키움증권",
           "date": "2026-11-23",
-          "views": 823,
+          "views": 824,
           "url": "https://m.stock.naver.com/research/industry/47106"
         },
         {
@@ -25777,7 +25777,7 @@
           "category": "음식료",
           "broker": "하나증권",
           "date": "2026-12-14",
-          "views": 1887,
+          "views": 1891,
           "url": "https://m.stock.naver.com/research/industry/47531"
         },
         {
@@ -25786,7 +25786,7 @@
           "category": "음식료",
           "broker": "하나증권",
           "date": "2026-12-07",
-          "views": 1807,
+          "views": 1808,
           "url": "https://m.stock.naver.com/research/industry/47425"
         },
         {
@@ -25795,7 +25795,7 @@
           "category": "음식료",
           "broker": "하나증권",
           "date": "2026-12-04",
-          "views": 2218,
+          "views": 2219,
           "url": "https://m.stock.naver.com/research/industry/47396"
         },
         {
@@ -25831,7 +25831,7 @@
           "category": "IT",
           "broker": "메리츠증권",
           "date": "2026-12-08",
-          "views": 2716,
+          "views": 2718,
           "url": "https://m.stock.naver.com/research/industry/47469"
         },
         {
@@ -26554,7 +26554,7 @@
         "low_52w": 98000,
         "target_price": 153000,
         "recomm_mean": 3.8,
-        "consensus_date": "2026-12-29"
+        "consensus_date": "2026-12-30"
       },
       "shares": {
         "period": "2026Q2",
@@ -26888,7 +26888,7 @@
           "title": "주식시장 변동성에 노출",
           "broker": "신한투자증권",
           "date": "2026-11-12",
-          "views": 6159,
+          "views": 6183,
           "url": "https://m.stock.naver.com/investment/research/company/98060"
         },
         {
@@ -26896,7 +26896,7 @@
           "title": "소외되었던 26년보다 27년이 기대되는 회사",
           "broker": "iM증권",
           "date": "2026-11-12",
-          "views": 5992,
+          "views": 6014,
           "url": "https://m.stock.naver.com/investment/research/company/98053"
         },
         {
@@ -26904,7 +26904,7 @@
           "title": "3Q26 Re: 기대치 하회, 리스크 관리 능력에 초점",
           "broker": "키움증권",
           "date": "2026-11-12",
-          "views": 5345,
+          "views": 5366,
           "url": "https://m.stock.naver.com/investment/research/company/98039"
         },
         {
@@ -26912,7 +26912,7 @@
           "title": "화재가 견인한 2분기 서프",
           "broker": "대신증권",
           "date": "2026-08-14",
-          "views": 14885,
+          "views": 14899,
           "url": "https://m.stock.naver.com/investment/research/company/95633"
         },
         {
@@ -26920,7 +26920,7 @@
           "title": "차별화된 성장세 지속",
           "broker": "미래에셋증권",
           "date": "2026-08-14",
-          "views": 8532,
+          "views": 8545,
           "url": "https://m.stock.naver.com/investment/research/company/95592"
         }
       ],
@@ -30458,7 +30458,7 @@
           "volume": 540648
         }
       ],
-      "updated_at": "2026-12-30T23:30:27",
+      "updated_at": "2026-12-31T11:55:51",
       "sector_profile": {
         "industry_label": "금융·보험·지주",
         "categories": [
@@ -30490,7 +30490,7 @@
           "category": "증권",
           "broker": "유안타증권",
           "date": "2026-12-22",
-          "views": 10198,
+          "views": 10201,
           "url": "https://m.stock.naver.com/research/industry/47634"
         },
         {
@@ -30499,7 +30499,7 @@
           "category": "금융",
           "broker": "iM증권",
           "date": "2026-12-15",
-          "views": 2785,
+          "views": 2786,
           "url": "https://m.stock.naver.com/research/industry/47545"
         },
         {
@@ -30508,7 +30508,7 @@
           "category": "지주회사",
           "broker": "SK증권",
           "date": "2026-12-11",
-          "views": 2918,
+          "views": 2919,
           "url": "https://m.stock.naver.com/research/industry/47494"
         },
         {
@@ -30517,7 +30517,7 @@
           "category": "금융",
           "broker": "메리츠증권",
           "date": "2026-12-08",
-          "views": 2542,
+          "views": 2543,
           "url": "https://m.stock.naver.com/research/industry/47472"
         },
         {
@@ -30526,7 +30526,7 @@
           "category": "지주회사",
           "broker": "키움증권",
           "date": "2026-12-08",
-          "views": 2292,
+          "views": 2293,
           "url": "https://m.stock.naver.com/research/industry/47446"
         },
         {
@@ -30562,7 +30562,7 @@
           "category": "보험",
           "broker": "대신증권",
           "date": "2026-12-30",
-          "views": 1469,
+          "views": 1592,
           "url": "https://m.stock.naver.com/research/industry/47700"
         },
         {
@@ -30571,7 +30571,7 @@
           "category": "보험",
           "broker": "하나증권",
           "date": "2026-12-29",
-          "views": 2261,
+          "views": 2311,
           "url": "https://m.stock.naver.com/research/industry/47692"
         },
         {
@@ -30580,7 +30580,7 @@
           "category": "보험",
           "broker": "한화투자증권",
           "date": "2026-12-29",
-          "views": 4399,
+          "views": 4462,
           "url": "https://m.stock.naver.com/research/industry/47690"
         },
         {
@@ -30589,7 +30589,7 @@
           "category": "보험",
           "broker": "하나증권",
           "date": "2026-12-24",
-          "views": 3580,
+          "views": 3586,
           "url": "https://m.stock.naver.com/research/industry/47654"
         },
         {
@@ -30598,7 +30598,7 @@
           "category": "지주회사",
           "broker": "DS투자증권",
           "date": "2026-12-21",
-          "views": 5623,
+          "views": 5626,
           "url": "https://m.stock.naver.com/research/industry/47606"
         },
         {
@@ -30607,7 +30607,7 @@
           "category": "보험",
           "broker": "신한투자증권",
           "date": "2026-12-21",
-          "views": 2119,
+          "views": 2122,
           "url": "https://m.stock.naver.com/research/industry/47600"
         },
         {
@@ -30616,7 +30616,7 @@
           "category": "보험",
           "broker": "한화투자증권",
           "date": "2026-12-18",
-          "views": 9177,
+          "views": 9179,
           "url": "https://m.stock.naver.com/research/industry/47593"
         },
         {
@@ -30625,7 +30625,7 @@
           "category": "금융",
           "broker": "iM증권",
           "date": "2026-12-11",
-          "views": 2136,
+          "views": 2137,
           "url": "https://m.stock.naver.com/research/industry/47496"
         },
         {
@@ -30634,7 +30634,7 @@
           "category": "증권",
           "broker": "하나증권",
           "date": "2026-12-10",
-          "views": 2869,
+          "views": 2870,
           "url": "https://m.stock.naver.com/research/industry/47492"
         },
         {
@@ -30643,7 +30643,7 @@
           "category": "지주회사",
           "broker": "유안타증권",
           "date": "2026-12-09",
-          "views": 10612,
+          "views": 10613,
           "url": "https://m.stock.naver.com/research/industry/47480"
         },
         {
@@ -30713,7 +30713,7 @@
         "low_52w": 178300,
         "target_price": 331118,
         "recomm_mean": 3.94,
-        "consensus_date": "2026-12-29"
+        "consensus_date": "2026-12-30"
       },
       "shares": {
         "period": "2026Q2",
@@ -31056,7 +31056,7 @@
           "title": "3Q26 Re - 평가손실 확대에 따른 컨센 미스",
           "broker": "하나증권",
           "date": "2026-11-02",
-          "views": 8746,
+          "views": 8771,
           "url": "https://m.stock.naver.com/investment/research/company/97488"
         },
         {
@@ -31064,7 +31064,7 @@
           "title": "괜찮아 배당은 별도 기준이니까",
           "broker": "유안타증권",
           "date": "2026-11-02",
-          "views": 6679,
+          "views": 6700,
           "url": "https://m.stock.naver.com/investment/research/company/97463"
         },
         {
@@ -31072,7 +31072,7 @@
           "title": "3Q26 Review: 2분기 호실적 요인이 역으로 작용",
           "broker": "SK증권",
           "date": "2026-11-02",
-          "views": 5126,
+          "views": 5144,
           "url": "https://m.stock.naver.com/investment/research/company/97422"
         },
         {
@@ -31080,7 +31080,7 @@
           "title": "그래도 영업이익은 선방",
           "broker": "신한투자증권",
           "date": "2026-11-02",
-          "views": 4307,
+          "views": 4319,
           "url": "https://m.stock.naver.com/investment/research/company/97417"
         },
         {
@@ -31088,7 +31088,7 @@
           "title": "3Q26 Review: 거래대금 하락에 법인세를 싸서 드셔보세요",
           "broker": "iM증권",
           "date": "2026-11-02",
-          "views": 4124,
+          "views": 4134,
           "url": "https://m.stock.naver.com/investment/research/company/97393"
         }
       ],
@@ -34615,7 +34615,7 @@
           "volume": 625397
         }
       ],
-      "updated_at": "2026-12-30T23:31:17",
+      "updated_at": "2026-12-31T11:56:17",
       "sector_profile": {
         "industry_label": "증권·금융",
         "categories": [
@@ -34645,7 +34645,7 @@
           "category": "증권",
           "broker": "유안타증권",
           "date": "2026-12-22",
-          "views": 10198,
+          "views": 10201,
           "url": "https://m.stock.naver.com/research/industry/47634"
         },
         {
@@ -34654,7 +34654,7 @@
           "category": "금융",
           "broker": "iM증권",
           "date": "2026-12-15",
-          "views": 2785,
+          "views": 2786,
           "url": "https://m.stock.naver.com/research/industry/47545"
         },
         {
@@ -34663,7 +34663,7 @@
           "category": "증권",
           "broker": "하나증권",
           "date": "2026-12-10",
-          "views": 2869,
+          "views": 2870,
           "url": "https://m.stock.naver.com/research/industry/47492"
         },
         {
@@ -34672,7 +34672,7 @@
           "category": "금융",
           "broker": "메리츠증권",
           "date": "2026-12-08",
-          "views": 2542,
+          "views": 2543,
           "url": "https://m.stock.naver.com/research/industry/47472"
         },
         {
@@ -34699,7 +34699,7 @@
           "category": "금융",
           "broker": "iM증권",
           "date": "2026-12-11",
-          "views": 2136,
+          "views": 2137,
           "url": "https://m.stock.naver.com/research/industry/47496"
         },
         {
@@ -34708,7 +34708,7 @@
           "category": "증권",
           "broker": "유안타증권",
           "date": "2026-12-03",
-          "views": 8381,
+          "views": 8383,
           "url": "https://m.stock.naver.com/research/industry/47382"
         },
         {
@@ -34744,7 +34744,7 @@
           "category": "증권",
           "broker": "SK증권",
           "date": "2026-11-23",
-          "views": 1480,
+          "views": 1481,
           "url": "https://m.stock.naver.com/research/industry/47151"
         },
         {
@@ -34753,7 +34753,7 @@
           "category": "게임",
           "broker": "IBK투자증권",
           "date": "2026-12-31",
-          "views": 123,
+          "views": 447,
           "url": "https://m.stock.naver.com/research/industry/47704"
         },
         {
@@ -34762,7 +34762,7 @@
           "category": "인터넷포탈",
           "broker": "IBK투자증권",
           "date": "2026-12-30",
-          "views": 2323,
+          "views": 2432,
           "url": "https://m.stock.naver.com/research/industry/47694"
         },
         {
@@ -34771,7 +34771,7 @@
           "category": "게임",
           "broker": "IBK투자증권",
           "date": "2026-12-29",
-          "views": 4368,
+          "views": 4415,
           "url": "https://m.stock.naver.com/research/industry/47684"
         },
         {
@@ -34780,7 +34780,7 @@
           "category": "게임",
           "broker": "IBK투자증권",
           "date": "2026-12-28",
-          "views": 2982,
+          "views": 2993,
           "url": "https://m.stock.naver.com/research/industry/47661"
         },
         {
@@ -34789,7 +34789,7 @@
           "category": "음식료",
           "broker": "키움증권",
           "date": "2026-12-28",
-          "views": 3363,
+          "views": 3377,
           "url": "https://m.stock.naver.com/research/industry/47660"
         },
         {
@@ -34798,7 +34798,7 @@
           "category": "기타",
           "broker": "IBK투자증권",
           "date": "2026-12-28",
-          "views": 3290,
+          "views": 3307,
           "url": "https://m.stock.naver.com/research/industry/47658"
         },
         {
@@ -34807,7 +34807,7 @@
           "category": "인터넷포탈",
           "broker": "IBK투자증권",
           "date": "2026-12-24",
-          "views": 8433,
+          "views": 8440,
           "url": "https://m.stock.naver.com/research/industry/47655"
         },
         {
@@ -34816,7 +34816,7 @@
           "category": "인터넷포탈",
           "broker": "IBK투자증권",
           "date": "2026-12-23",
-          "views": 7992,
+          "views": 7994,
           "url": "https://m.stock.naver.com/research/industry/47640"
         }
       ],
@@ -34868,7 +34868,7 @@
         "low_52w": 102000,
         "target_price": 173818,
         "recomm_mean": 4.0,
-        "consensus_date": "2026-12-29"
+        "consensus_date": "2026-12-30"
       },
       "shares": {
         "period": "2026Q2",
@@ -35211,7 +35211,7 @@
           "title": "더멘털 강화와 주주 환원 확대",
           "broker": "DS투자증권",
           "date": "2026-12-23",
-          "views": 5298,
+          "views": 5342,
           "url": "https://m.stock.naver.com/investment/research/company/98893"
         },
         {
@@ -35219,7 +35219,7 @@
           "title": "최선의 공격은 방어다",
           "broker": "신한투자증권",
           "date": "2026-12-14",
-          "views": 8929,
+          "views": 8959,
           "url": "https://m.stock.naver.com/investment/research/company/98761"
         },
         {
@@ -35227,7 +35227,7 @@
           "title": "가격 인상과 밸류업 전략에 주목",
           "broker": "키움증권",
           "date": "2026-12-14",
-          "views": 6591,
+          "views": 6620,
           "url": "https://m.stock.naver.com/investment/research/company/98747"
         },
         {
@@ -35235,7 +35235,7 @@
           "title": "글로벌 수요가 만드는 성장의 선순환",
           "broker": "신한투자증권",
           "date": "2026-11-23",
-          "views": 7146,
+          "views": 7167,
           "url": "https://m.stock.naver.com/investment/research/company/98399"
         },
         {
@@ -35243,7 +35243,7 @@
           "title": "러시아가 이끄는 이익 성장",
           "broker": "유안타증권",
           "date": "2026-10-21",
-          "views": 6971,
+          "views": 6986,
           "url": "https://m.stock.naver.com/investment/research/company/96910"
         }
       ],
@@ -39429,7 +39429,7 @@
           "volume": 205981
         }
       ],
-      "updated_at": "2026-12-30T23:32:14",
+      "updated_at": "2026-12-31T11:56:35",
       "sector_profile": {
         "industry_label": "음식료·제과",
         "categories": [
@@ -39489,7 +39489,7 @@
           "category": "음식료",
           "broker": "키움증권",
           "date": "2026-12-28",
-          "views": 3363,
+          "views": 3377,
           "url": "https://m.stock.naver.com/research/industry/47660"
         },
         {
@@ -39498,7 +39498,7 @@
           "category": "음식료",
           "broker": "키움증권",
           "date": "2026-12-21",
-          "views": 3437,
+          "views": 3440,
           "url": "https://m.stock.naver.com/research/industry/47597"
         },
         {
@@ -39507,7 +39507,7 @@
           "category": "음식료",
           "broker": "하나증권",
           "date": "2026-12-14",
-          "views": 1887,
+          "views": 1891,
           "url": "https://m.stock.naver.com/research/industry/47531"
         },
         {
@@ -39516,7 +39516,7 @@
           "category": "음식료",
           "broker": "키움증권",
           "date": "2026-12-14",
-          "views": 1487,
+          "views": 1488,
           "url": "https://m.stock.naver.com/research/industry/47510"
         },
         {
@@ -39525,7 +39525,7 @@
           "category": "음식료",
           "broker": "메리츠증권",
           "date": "2026-12-08",
-          "views": 2494,
+          "views": 2496,
           "url": "https://m.stock.naver.com/research/industry/47467"
         },
         {
@@ -39534,7 +39534,7 @@
           "category": "음식료",
           "broker": "키움증권",
           "date": "2026-12-07",
-          "views": 2794,
+          "views": 2795,
           "url": "https://m.stock.naver.com/research/industry/47419"
         },
         {
@@ -39552,7 +39552,7 @@
           "category": "음식료",
           "broker": "키움증권",
           "date": "2026-11-23",
-          "views": 823,
+          "views": 824,
           "url": "https://m.stock.naver.com/research/industry/47106"
         },
         {
@@ -39561,7 +39561,7 @@
           "category": "음식료",
           "broker": "하나증권",
           "date": "2026-12-18",
-          "views": 2868,
+          "views": 2876,
           "url": "https://m.stock.naver.com/research/industry/47591"
         },
         {
@@ -39579,7 +39579,7 @@
           "category": "음식료",
           "broker": "하나증권",
           "date": "2026-12-07",
-          "views": 1807,
+          "views": 1808,
           "url": "https://m.stock.naver.com/research/industry/47425"
         },
         {
@@ -39588,7 +39588,7 @@
           "category": "음식료",
           "broker": "하나증권",
           "date": "2026-12-04",
-          "views": 2218,
+          "views": 2219,
           "url": "https://m.stock.naver.com/research/industry/47396"
         },
         {
@@ -39597,7 +39597,7 @@
           "category": "음식료",
           "broker": "키움증권",
           "date": "2026-11-24",
-          "views": 1305,
+          "views": 1307,
           "url": "https://m.stock.naver.com/research/industry/47179"
         },
         {
@@ -39624,7 +39624,7 @@
           "category": "유틸리티",
           "broker": "신한투자증권",
           "date": "2026-12-28",
-          "views": 2105,
+          "views": 2121,
           "url": "https://m.stock.naver.com/research/industry/47665"
         },
         {
@@ -39633,7 +39633,7 @@
           "category": "조선",
           "broker": "SK증권",
           "date": "2026-12-28",
-          "views": 2298,
+          "views": 2317,
           "url": "https://m.stock.naver.com/research/industry/47659"
         },
         {
@@ -39642,7 +39642,7 @@
           "category": "철강금속",
           "broker": "하나증권",
           "date": "2026-12-21",
-          "views": 2568,
+          "views": 2572,
           "url": "https://m.stock.naver.com/research/industry/47616"
         },
         {
@@ -39651,7 +39651,7 @@
           "category": "기타",
           "broker": "유안타증권",
           "date": "2026-12-15",
-          "views": 5425,
+          "views": 5426,
           "url": "https://m.stock.naver.com/research/industry/47550"
         },
         {
