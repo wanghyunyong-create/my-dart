@@ -75,114 +75,517 @@ COMPANY_SECTOR_OVERRIDES: dict[str, dict[str, Any]] = {
         "categories": ["반도체"],
         "keywords": ["반도체", "검사장비", "후공정", "테스트", "번인", "HBM", "메모리", "소부장", "반도체장비"],
         "hs_codes": [
-            {"code": "903082", "label": "반도체 웨이퍼·디바이스 검사기기"},
-            {"code": "848640", "label": "반도체·디스플레이 제조·조립장비"},
+            {"code": "903082", "label": "반도체 웨이퍼·디바이스 검사기기", "focus_countries": ["TW", "CN", "SG", "MY", "IN", "US"]},
+            {"code": "848640", "label": "반도체·디스플레이 제조·조립장비", "focus_countries": ["TW", "CN", "US"]},
         ],
         "factories": [
-            {"sido_cd": "44", "sgg_match": "천안시", "label": "충남 천안시", "role": "본사 (외주생산 참고)"},
+            {"sido_cd": "44", "sgg_match": "천안시", "label": "충남 천안시", "role": "제이티 본사·출하 거점"},
+            {"sido_cd": "44", "sgg_match": "아산시", "label": "충남 아산시", "role": "최대고객 삼성전자 온양/아산"},
         ],
         "export_profile": {
-            "export_share_pct": 22.7,
+            "export_share_pct": 24.2,
             "prev_export_share_pct": 26.9,
             "export_type": "domestic_main",
-            "export_type_label": "내수 중심 · 부분 직접수출",
+            "export_type_label": "내수 75.8% · 해외 24.2% (메모리 3사 직공급)",
             "is_high_export": False,
-            "basis": "2026.09 분기보고서 연결 기준 (해외 111억 / 총매출 486억, 2025년 26.9%)",
-            "note": "삼성전자·SK하이닉스 등 국내 비중(77%)이 높고 외주생산·장비 검수 시차(설치→검수→매출인식)가 있어 레벨 상관은 낮으며, 방향성 참고용으로 활용합니다.",
+            "basis": "2026.09 분기보고서 연결 기준 (수출 118억 / 총매출 486억, 삼성전자 69% · 해외 24%)",
+            "note": "글로벌 메모리 3사 번인소터 직공급 구조입니다. 충남 후공정 클러스터(천안 제이티 본사 + 아산 삼성 온양) HS 9030.82와 해외 메모리 거점(대만·동남아/인도·중국)을 쪼개어 추적합니다.",
         },
-        "factory_note": "사업보고서상 자체 생산설비 미보유(외주생산) 기업으로, 본사 소재지인 충남 천안시(외주생산 참고)와 전국 통계를 함께 제공합니다.",
-        "trade_note": "관세청 공식 API 연동 (전국 품목×국가 + 시군구×품목). 수출 지역은 제조장소 우편번호 기준 집계입니다.",
+        "trade_model": {
+            "title": "충남 후공정 클러스터(천안·아산) + 글로벌 메모리 3사 거점 분해 모델",
+            "subtitle": "DART 2026.09 기준 내수 75.8%(삼성전자 69%·SK하이닉스)와 해외 24.2%(마이크론 해외법인 등)를 반영해, 충남 후공정 거점(천안 본사·아산 삼성 온양)과 해외 메모리 3사 거점(대만·동남아/인도·중국)으로 쪼개어 산출합니다.",
+            "composite": {
+                "id": "jt_chungnam_cluster",
+                "label": "충남 후공정 클러스터 (천안 본사 + 아산 삼성)",
+                "detail": "충남 천안시(제이티 본사) + 충남 아산시(삼성 온양/아산) HS 9030.82 합산",
+                "hs_code": "903082",
+                "include_ids": ["jt_cheonan_9030", "jt_asan_9030"],
+                "formula_note": "천안시 + 아산시 반도체 검사기기(HS 9030.82) 합산 ($M)",
+            },
+            "channels": [
+                {
+                    "id": "jt_cheonan_9030",
+                    "group": "충남 후공정 거점",
+                    "label": "충남 천안시 · 검사기기",
+                    "detail": "제이티 본사·출하 거점 (자가 토지/건물 152억)",
+                    "hs_code": "903082",
+                    "source": "sigungu",
+                    "sido_cd": "44",
+                    "sgg_match": "천안시",
+                    "role_badge": "본사 출하",
+                },
+                {
+                    "id": "jt_asan_9030",
+                    "group": "충남 후공정 거점",
+                    "label": "충남 아산시 · 검사기기",
+                    "detail": "최대고객 삼성전자 온양·아산 후공정 (매출 69% 연동)",
+                    "hs_code": "903082",
+                    "source": "sigungu",
+                    "sido_cd": "44",
+                    "sgg_match": "아산시",
+                    "role_badge": "핵심 고객",
+                },
+                {
+                    "id": "jt_icheon_9030",
+                    "group": "국내 고객 거점",
+                    "label": "경기 이천시 · 검사기기",
+                    "detail": "SK하이닉스 이천 P&T 후공정 거점 (12/24 46.8억 수주)",
+                    "hs_code": "903082",
+                    "source": "sigungu",
+                    "sido_cd": "41",
+                    "sgg_match": "이천시",
+                    "role_badge": "SK 거점",
+                },
+                {
+                    "id": "jt_tw_9030",
+                    "group": "해외 메모리 3사",
+                    "label": "대만향 · 검사기기 (TW)",
+                    "detail": "마이크론 대만 AATT 후공정 거점향 수출",
+                    "hs_code": "903082",
+                    "source": "country",
+                    "countries": ["TW"],
+                    "role_badge": "마이크론",
+                },
+                {
+                    "id": "jt_sea_in_9030",
+                    "group": "해외 메모리 3사",
+                    "label": "동남아·인도향 · 검사기기 (SG·MY·IN)",
+                    "detail": "마이크론 인도(10/16 56.8억 수주)·싱가포르·페낭 증설 거점",
+                    "hs_code": "903082",
+                    "source": "country",
+                    "countries": ["SG", "MY", "IN"],
+                    "role_badge": "신규 증설",
+                },
+                {
+                    "id": "jt_cn_9030",
+                    "group": "해외 메모리 3사",
+                    "label": "중국향 · 검사기기 (CN)",
+                    "detail": "삼성 쑤저우(SESS)·SK 우시/충칭·마이크론 시안",
+                    "hs_code": "903082",
+                    "source": "country",
+                    "countries": ["CN"],
+                    "role_badge": "중국 거점",
+                },
+                {
+                    "id": "jt_cheonan_8486",
+                    "group": "핸들러·조립 보조",
+                    "label": "충남 천안시 · 조립·핸들링장비",
+                    "detail": "테스트 핸들러·자동화 설비 보조지표 (HS 8486.40)",
+                    "hs_code": "848640",
+                    "source": "sigungu",
+                    "sido_cd": "44",
+                    "sgg_match": "천안시",
+                    "role_badge": "보조 품목",
+                },
+            ],
+        },
+        "factory_note": "DART 2026.09 기준 충남 천안시 자가 사업장(토지·건물 152억)을 중심으로 조립·출하하며, 최대 고객 삼성전자(69%)의 충남 아산 온양 후공정 거점과 해외 메모리 3사 거점(대만·동남아/인도·중국)을 분리 추적합니다.",
+        "trade_note": "관세청 공식 API 2종(시군구×품목 + 전국 품목×국가)으로 충남 천안·아산 후공정 클러스터와 해외 메모리 3사 거점별 수출 추이를 세분화해 제공합니다.",
     },
     "265560": {
         "industry_label": "자동차부품·전장",
         "categories": ["자동차"],
         "keywords": ["자동차", "부품", "전장", "전기차", "하이브리드", "현대차", "기아", "모비스", "수소차", "타이어"],
         "hs_codes": [
-            {"code": "853710", "label": "1,000V 이하 전기제어·배전반 (정션박스·PCDU)", "focus_countries": ["US", "MX", "CN"]},
-            {"code": "850440", "label": "정지형 전력변환기·컨버터", "focus_countries": ["US", "MX", "CN"]},
+            {"code": "853710", "label": "1,000V 이하 전기제어·배전반 (정션박스·BDU)", "focus_countries": ["US", "MX", "CN"]},
+            {"code": "850440", "label": "정지형 전력변환기·컨버터 (OBC·PDU)", "focus_countries": ["US", "MX", "CN"]},
         ],
         "factories": [
-            {"sido_cd": "44", "sgg_match": "아산시", "label": "충남 아산시", "role": "아산 본사공장"},
+            {"sido_cd": "44", "sgg_match": "아산시", "label": "충남 아산시", "role": "아산 본사·신규 2공장"},
         ],
         "export_profile": {
             "export_share_pct": 61.9,
             "prev_export_share_pct": 79.3,
             "export_type": "direct_high",
-            "export_type_label": "고수출 직접제조",
+            "export_type_label": "고수출 직접제조 (GM 북미 78.5%)",
             "is_high_export": True,
-            "basis": "2026.09 분기보고서 연결 기준 (수출 539억 / 총매출 871억, 2025년 79.3%)",
-            "note": "수출 비중 60~80%의 핵심 수출 기업입니다. 아산 본사공장 직접수출과 해외법인(중국·멕시코) 동반 수요가 전국 HS 8537.10 수출 흐름과 강하게 동행합니다.",
+            "basis": "2026.09 분기보고서 연결 기준 (수출 539억 / 총매출 871억, 고객1 GM 78.5%)",
+            "note": "국내 아산 1·2공장 직접수출과 북미 GM(미국·멕시코 몬테레이 법인), 중국 심양 법인 수요를 거점·품목(정션박스 8537.10 vs 전력변환기 8504.40)별로 쪼개어 추적합니다.",
         },
-        "factory_note": "DART 사업보고서 '생산설비의 현황' 기준 국내 제조공장은 충남 아산시(둔포면 아산밸리로 132)입니다. 용인 기흥은 기술연구소이므로 제외했습니다. (해외: 중국 심양, 멕시코 몬테레이)",
-        "trade_note": "관세청 시군구별 품목별 수출입실적 공식 API(수출: 제조장소 우편번호 기준)와 전국 HS 통계를 함께 제공합니다.",
+        "trade_model": {
+            "title": "국내 아산 1·2공장 직접통관 + GM 북미(US·MX)·중국 심양 거점 분해 모델",
+            "subtitle": "DART 2026.09 기준 수출 61.9%(2025년 79.3%, 고객1 GM 78.5%)를 ① 아산 본사·2공장 직접통관, ② 북미 GM(미국·멕시코 몬테레이) 정션박스·전력변환기, ③ 중국 심양 법인 거점으로 쪼개어 산출합니다.",
+            "composite": {
+                "id": "yh_core3_8537",
+                "label": "핵심 3국 정션박스·BDU (미국+멕시코+중국)",
+                "detail": "GM 북미(US+MX) + 중국 심양법인(CN) HS 8537.10 합산",
+                "hs_code": "853710",
+                "include_ids": ["yh_us_8537", "yh_mx_8537", "yh_cn_8537"],
+                "formula_note": "미국(US) + 멕시코(MX) + 중국(CN) 정션박스·배전반(HS 8537.10) 합산 ($M)",
+            },
+            "channels": [
+                {
+                    "id": "yh_asan_8537",
+                    "group": "국내 아산공장",
+                    "label": "충남 아산시 · 정션박스·BDU",
+                    "detail": "아산 본사공장 + 2026 신규 취득 아산 2공장 직접통관",
+                    "hs_code": "853710",
+                    "source": "sigungu",
+                    "sido_cd": "44",
+                    "sgg_match": "아산시",
+                    "role_badge": "직접 통관",
+                },
+                {
+                    "id": "yh_asan_8504",
+                    "group": "국내 아산공장",
+                    "label": "충남 아산시 · 전력변환기",
+                    "detail": "아산공장 OBC·컨버터·PDU 직접통관",
+                    "hs_code": "850440",
+                    "source": "sigungu",
+                    "sido_cd": "44",
+                    "sgg_match": "아산시",
+                    "role_badge": "직접 통관",
+                },
+                {
+                    "id": "yh_us_8537",
+                    "group": "GM 북미 거점",
+                    "label": "미국향 · 정션박스·BDU (US)",
+                    "detail": "북미 GM 완성차 공장 UEC·REC·BDU 직납 연동",
+                    "hs_code": "853710",
+                    "source": "country",
+                    "countries": ["US"],
+                    "role_badge": "GM 주력",
+                },
+                {
+                    "id": "yh_mx_8537",
+                    "group": "GM 북미 거점",
+                    "label": "멕시코향 · 정션박스·BDU (MX)",
+                    "detail": "멕시코 몬테레이 법인·GM 북미 조립공장 공급 연동",
+                    "hs_code": "853710",
+                    "source": "country",
+                    "countries": ["MX"],
+                    "role_badge": "멕시코법인",
+                },
+                {
+                    "id": "yh_na_8504",
+                    "group": "전기차 전력변환",
+                    "label": "북미향 · 전력변환기·OBC (US+MX)",
+                    "detail": "전기차 컨버터·FDC·OBC·PDU 북미 수요",
+                    "hs_code": "850440",
+                    "source": "country",
+                    "countries": ["US", "MX"],
+                    "role_badge": "EV 전장",
+                },
+                {
+                    "id": "yh_cn_8537",
+                    "group": "중국 심양법인",
+                    "label": "중국향 · 정션박스·전장 (CN)",
+                    "detail": "중국 심양공장·현지 완성차 전장 수요 연동",
+                    "hs_code": "853710",
+                    "source": "country",
+                    "countries": ["CN"],
+                    "role_badge": "중국법인",
+                },
+            ],
+        },
+        "factory_note": "DART 2026.09 '생산설비의 현황' 기준 국내 제조공장은 충남 아산시(둔포면 본사공장 + 2026년 신규 취득 아산 2공장)입니다. 용인 기흥·아산밸리로140은 기술연구소이므로 제외했습니다. (해외: 중국 심양, 멕시코 몬테레이)",
+        "trade_note": "아산 1·2공장 직접통관(시군구 API)과 핵심 해외 거점(미국·멕시코 GM, 중국 심양)별 수출입을 품목 단위로 쪼개어 제공합니다.",
     },
     "035900": {
         "industry_label": "엔터테인먼트·미디어",
         "categories": ["미디어"],
         "keywords": ["엔터", "음반", "케이팝", "k-pop", "콘서트", "기획사", "jyp", "하이브", "스트레이", "트와이스", "엔터테인먼트"],
         "hs_codes": [
-            {"code": "852349", "label": "기록된 광학매체 (CD·음반 등)", "focus_countries": ["JP", "US", "CN"]},
+            {"code": "852349", "label": "기록된 광학매체 (CD·실물 음반)", "focus_countries": ["JP", "US", "CN", "TW"]},
         ],
         "factories": [],
         "export_profile": {
             "export_share_pct": 57.7,
             "prev_export_share_pct": 57.2,
             "export_type": "service_mix",
-            "export_type_label": "고수출 (서비스·음반 복합)",
+            "export_type_label": "고수출 (음반 31.5% · MD 25.6% · 콘서트 19.5%)",
             "is_high_export": True,
-            "basis": "2026.09 분기보고서 연결 기준 (수출 3,674억 / 총매출 6,366억, 2025년 57.2%)",
-            "note": "해외 매출 비중은 57.7%로 높으나 콘서트·음원 스트리밍·MD 등 비통관/서비스 비중이 커, 실물 CD(HS 8523.49) 통계는 음반 출하 업황 보조지표로 해석해야 합니다.",
+            "basis": "2026.09 분기보고서 연결 기준 (해외 3,674억 / 총매출 6,366억 · 실물음반+음원 31.5%)",
+            "note": "콘서트(19.5%)·MD(25.6%)·광고/기타(23.3%) 등 비통관/서비스 비중이 68.5%에 달하므로, 실물 CD(HS 8523.49)를 일본(Sony Music)·미국(Republic)·중국(TME) 유통 권역별로 쪼개어 확인합니다.",
         },
-        "factory_note": "음반 제조는 외주·유통 구조이며, 스트리밍·콘서트·IP 로열티 등 서비스 수출 비중이 높아 전국 HS 8523.49 통계를 중심으로 표시합니다.",
-        "trade_note": "실물 음반(CD 등) 기준 전국 HS 8523.49 통계입니다. 음원 스트리밍·콘서트·IP 로열티 등 서비스 수출은 상품통계에 포함되지 않습니다.",
+        "trade_model": {
+            "title": "글로벌 3대 유통사 권역별 실물 음반(CD) 분해 모델",
+            "subtitle": "DART 2026.09 매출 구성(음반/음원 31.5% · MD 25.6% · 콘서트 19.5% · 광고/출연/기타 23.3%) 중 실물 통관 대상인 CD(HS 8523.49)를 핵심 3대 해외 유통사 권역별로 쪼개어 산출합니다.",
+            "composite": {
+                "id": "jyp_core3_cd",
+                "label": "핵심 3대 유통국 실물 음반 합계 (JP+US+CN)",
+                "detail": "일본(Sony Music) + 미국(Republic Records) + 중국(TME) HS 8523.49 합산",
+                "hs_code": "852349",
+                "include_ids": ["jyp_jp_cd", "jyp_us_cd", "jyp_cn_cd"],
+                "formula_note": "일본(JP) + 미국(US) + 중국(CN) 실물 음반 CD(HS 8523.49) 합산 ($M)",
+            },
+            "channels": [
+                {
+                    "id": "jyp_jp_cd",
+                    "group": "글로벌 음반 유통",
+                    "label": "일본향 · 실물 음반 CD (JP)",
+                    "detail": "Sony Music Japan 유통 · TWICE·Stray Kids·NiziU 핵심 팬덤 시장",
+                    "hs_code": "852349",
+                    "source": "country",
+                    "countries": ["JP"],
+                    "role_badge": "핵심 정합",
+                },
+                {
+                    "id": "jyp_us_cd",
+                    "group": "글로벌 음반 유통",
+                    "label": "미국향 · 실물 음반 CD (US)",
+                    "detail": "Republic Records 유통 · 북미 스타디움 투어·MD 동반",
+                    "hs_code": "852349",
+                    "source": "country",
+                    "countries": ["US"],
+                    "role_badge": "북미 유통",
+                },
+                {
+                    "id": "jyp_cn_cd",
+                    "group": "글로벌 음반 유통",
+                    "label": "중국향 · 실물 음반 CD (CN)",
+                    "detail": "TME 유통 · 중화권 음반 공구 및 출하 추세",
+                    "hs_code": "852349",
+                    "source": "country",
+                    "countries": ["CN"],
+                    "role_badge": "중화권",
+                },
+            ],
+        },
+        "factory_note": "음반 제조는 외주·유통(드림어스컴퍼니·Republic Records·Sony Music·TME) 구조이며, 콘서트·음원·MD 등 비통관 매출 비중이 커 실물 CD(HS 8523.49)를 핵심 3개 수출국별로 분해해 제공합니다.",
+        "trade_note": "실물 음반(CD 등) 기준 HS 8523.49의 핵심 3국(일본·미국·중국)별 수출입 분해 통계입니다. 음원 스트리밍·콘서트·IP 로열티는 상품통계에 포함되지 않습니다.",
     },
     "260970": {
         "industry_label": "음식료·식품소재",
         "categories": ["음식료"],
         "keywords": ["음식료", "식품", "라면", "소스", "조미료", "스프", "불닭", "K-푸드", "삼양", "소재"],
         "hs_codes": [
-            {"code": "190230", "label": "라면·인스턴트 면류 (간접수출 핵심지표)", "focus_countries": ["US", "CN", "JP", "NL"], "national_only": True},
-            {"code": "210390", "label": "소스·혼합조미료·시즈닝", "focus_countries": ["US", "CN", "JP"]},
+            {"code": "190230", "label": "라면·인스턴트 면류 (삼양 4개 거점 간접수출)", "focus_countries": ["US", "CN", "JP", "NL"]},
+            {"code": "210390", "label": "소스·혼합조미료·시즈닝 (원주→중국 등 해외)", "focus_countries": ["CN", "US", "JP"]},
         ],
         "factories": [
-            {"sido_cd": "43", "sgg_match": "청주시", "label": "충북 청주시", "role": "오송 본사·공장"},
+            {"sido_cd": "48", "sgg_match": "밀양시", "label": "경남 밀양시", "role": "삼양 밀양 1·2공장 (라면)"},
+            {"sido_cd": "51", "sgg_match": "원주시", "label": "강원 원주시", "role": "삼양 원주공장 (라면+중국향 소스)"},
+            {"sido_cd": "52", "sgg_match": "익산시", "label": "전북 익산시", "role": "삼양 익산공장 (라면)"},
+            {"sido_cd": "11", "sgg_match": "성북구", "label": "서울 성북구", "role": "삼양 본사 통관분 (라면)"},
+            {"sido_cd": "43", "sgg_match": "청주시", "label": "충북 청주시", "role": "에스앤디 오송공장 (직접수출 참고)"},
         ],
         "export_profile": {
             "export_share_pct": 0.0,
             "indirect_high": True,
             "export_type": "indirect_high",
-            "export_type_label": "간접수출 고비중 (국내직판 100%)",
+            "export_type_label": "간접수출 고비중 (삼양 국내 라면 + 원주→중국 소스)",
             "is_high_export": True,
-            "basis": "2026.09 분기보고서 기준 국내 직판 100% — 핵심 고객사(불닭볶음면 등 K-라면) 수출 연동",
-            "note": "직접 수출(청주시 HS 2103.90, 연 $31만)은 미미하나, 국내 고객사에 납품한 스프·소스가 완제품 라면으로 수출되어 전국 라면 수출(HS 1902.30)과 매출 정합성이 매우 높습니다.",
+            "basis": "DART 2026.09 국내 직판 100% + 12/30 삼양식품 IR 확인 (국내 4거점 라면 + 원주공장 경유 중국 자싱 소스 납품)",
+            "note": "에스앤디(청주 오송) 원료가 ① 삼양식품 국내 4개 거점(밀양·원주·익산·성북) 라면 수출(HS 1902.30)과 ② 삼양 원주공장 소스 제조→중국 자싱 공장 등 해외 수출(HS 2103.90)로 이어지므로, 두 경로를 쪼개어 합산 산출합니다.",
+        },
+        "trade_model": {
+            "title": "삼양식품 국내 4개 거점 라면 + 원주공장 해외(중국) 소스 분해 모델",
+            "subtitle": "12/30 삼양식품 IR 교차검증 반영: 에스앤디(오송) 원료 납품 경로를 ① 삼양 국내 4개 거점 라면 수출(밀양·원주·익산·성북 HS 1902.30)과 ② 삼양 원주공장→중국 자싱 공장 등 소스 수출(원주 HS 2103.90)로 쪼개어 합산 선행지표를 산출합니다.",
+            "composite": {
+                "id": "snd_composite_model",
+                "label": "★ 복합 선행모델 (4거점 라면 + 원주 소스)",
+                "detail": "삼양 4개 거점 라면(밀양·원주·익산·성북 HS 1902.30) + 원주 해외 소스(HS 2103.90) 합산",
+                "hs_code": "190230+210390",
+                "include_ids": ["snd_miryang_1902", "snd_wonju_1902", "snd_iksan_1902", "snd_seongbuk_1902", "snd_wonju_2103"],
+                "formula_note": "4개 거점 라면(HS 1902.30) + 원주 소스(HS 2103.90) 단순 합산 ($M)",
+            },
+            "subtotals": [
+                {
+                    "id": "snd_4hubs_ramen",
+                    "group": "국내 라면 납품 (소계)",
+                    "label": "삼양 국내 라면 4개 거점 소계",
+                    "detail": "밀양·원주·익산·성북구 HS 1902.30 합산 (국내생산 라면 납품분)",
+                    "hs_code": "190230",
+                    "include_ids": ["snd_miryang_1902", "snd_wonju_1902", "snd_iksan_1902", "snd_seongbuk_1902"],
+                    "role_badge": "라면 소계",
+                },
+            ],
+            "channels": [
+                {
+                    "id": "snd_miryang_1902",
+                    "group": "국내 라면 납품 (삼양)",
+                    "label": "경남 밀양시 · 라면",
+                    "detail": "삼양 밀양 1·2공장 (불닭 글로벌 수출 핵심 거점)",
+                    "hs_code": "190230",
+                    "source": "sigungu",
+                    "sido_cd": "48",
+                    "sgg_match": "밀양시",
+                    "role_badge": "수출 주력",
+                },
+                {
+                    "id": "snd_wonju_1902",
+                    "group": "국내 라면 납품 (삼양)",
+                    "label": "강원 원주시 · 라면",
+                    "detail": "삼양 원주공장 면류 수출 (가동률 101%)",
+                    "hs_code": "190230",
+                    "source": "sigungu",
+                    "sido_cd": "51",
+                    "sgg_match": "원주시",
+                    "role_badge": "국내 면류",
+                },
+                {
+                    "id": "snd_iksan_1902",
+                    "group": "국내 라면 납품 (삼양)",
+                    "label": "전북 익산시 · 라면",
+                    "detail": "삼양 익산공장 면류 수출 (가동률 119%)",
+                    "hs_code": "190230",
+                    "source": "sigungu",
+                    "sido_cd": "52",
+                    "sgg_match": "익산시",
+                    "role_badge": "국내 면류",
+                },
+                {
+                    "id": "snd_seongbuk_1902",
+                    "group": "국내 라면 납품 (삼양)",
+                    "label": "서울 성북구 · 라면",
+                    "detail": "삼양식품 본사 통관분 (HS 1902.30)",
+                    "hs_code": "190230",
+                    "source": "sigungu",
+                    "sido_cd": "11",
+                    "sgg_match": "성북구",
+                    "role_badge": "본사 통관",
+                },
+                {
+                    "id": "snd_wonju_2103",
+                    "group": "중국 등 해외 소스 납품",
+                    "label": "강원 원주시 · 소스 (중국향 핵심)",
+                    "detail": "에스앤디 원료→삼양 원주공장 소스 제조→중국 자싱 공장 등 해외 수출",
+                    "hs_code": "210390",
+                    "source": "sigungu",
+                    "sido_cd": "51",
+                    "sgg_match": "원주시",
+                    "role_badge": "중국 자싱",
+                },
+                {
+                    "id": "snd_cheongju_2103",
+                    "group": "자체 직접수출 참고",
+                    "label": "충북 청주시 · 소스",
+                    "detail": "에스앤디 오송 본사·공장 직접통관 (국내 직판 100%라 극소수)",
+                    "hs_code": "210390",
+                    "source": "sigungu",
+                    "sido_cd": "43",
+                    "sgg_match": "청주시",
+                    "role_badge": "직수출 참고",
+                },
+            ],
         },
         "default_scope": "national",
-        "factory_note": "에스앤디는 오송 본사·공장(충북 청주시)에서 국내 직판 100%로 고객사에 납품하므로 청주시 직접수출은 극소수이며, 고객사 완제품 기준 전국 라면(HS 1902.30)·소스(HS 2103.90) 수출이 실질 선행지표입니다.",
-        "trade_note": "라면 스프·액상/분말 조미소재 간접수출 업황 파악을 위해 전국 HS 1902.30(라면·면류)과 HS 2103.90(소스·시즈닝, 전국+청주시)을 함께 제공합니다.",
+        "factory_note": "에스앤디(충북 청주 오송)는 국내 직판 100% 구조이며, 12/30 삼양식품 IR 확인에 따라 ① 국내 라면 4개 거점(밀양·원주·익산·성북 HS 1902.30)과 ② 원주공장→중국 자싱 등 해외 소스(원주 HS 2103.90)를 분리 추적·합산합니다.",
+        "trade_note": "삼양식품 4개 라면 수출 거점(HS 1902.30)과 원주 소스 해외수출(HS 2103.90)을 관세청 시군구 공식 API로 매월 자동 분해·합산합니다.",
     },
     "271560": {
         "industry_label": "음식료·제과",
         "categories": ["음식료"],
         "keywords": ["음식료", "제과", "과자", "스낵", "초코파이", "식품", "K-푸드", "오리온", "중국", "베트남"],
         "hs_codes": [
-            {"code": "190590", "label": "비스킷·스낵·과자류", "focus_countries": ["US", "JP", "CN", "VN"]},
+            {"code": "190590", "label": "비스킷·스낵·과자류 (주력 제과)", "focus_countries": ["US", "CN", "JP", "VN", "RU"]},
+            {"code": "200520", "label": "감자스낵·감자칩 (포카칩 등)", "focus_countries": ["US", "JP", "CN"]},
+            {"code": "180690", "label": "초콜릿과자·파이류 (초코파이 업황)", "focus_countries": ["US", "CN", "JP", "RU"]},
         ],
         "factories": [
-            {"sido_cd": "52", "sgg_match": "익산시", "label": "전북 익산시", "role": "익산2·3공장"},
-            {"sido_cd": "43", "sgg_match": "청주시", "label": "충북 청주시", "role": "청주4·5공장"},
+            {"sido_cd": "43", "sgg_match": "청주시", "label": "충북 청주시", "role": "청주 4·5공장 (국내 수출 98.6%)"},
+            {"sido_cd": "52", "sgg_match": "익산시", "label": "전북 익산시", "role": "익산 2·3공장"},
             {"sido_cd": "41", "sgg_match": "안산시", "label": "경기 안산시", "role": "안산공장"},
         ],
         "export_profile": {
             "export_share_pct": 65.0,
             "direct_export_share_pct": 7.3,
             "export_type": "overseas_mix",
-            "export_type_label": "해외 현지생산 중심 + 국내공장 수출",
+            "export_type_label": "해외 현지생산 65% + 국내 청주공장 수출 7.3%",
             "is_high_export": True,
-            "basis": "연결 해외법인(중국·베트남·러시아) 비중 ~65% / 국내 별도 직접수출 7.3%(712억)",
-            "note": "국내 3개 공장(청주·익산·안산) 직접수출 비중은 전국 제과의 9.3%를 차지하며, K-스낵 글로벌 수요를 반영한 전국 HS 1905.90과 연결 매출 방향성이 높게 동행합니다.",
+            "basis": "DART 2026.09 연결 해외법인 ~65%(중국·베트남·러시아) / 국내 별도 수출 712억(스낵 49%·파이 25%·비스킷 19%)",
+            "note": "국내 직접수출의 98.6%가 충북 청주 4·5공장에서 발생하며, 연결 실적의 핵심인 해외 법인 권역(베트남·러시아·미국·중국)별 K-제과 수요를 분리해 함께 점검합니다.",
         },
-        "factory_note": "본사(서울 강남구)가 아닌 DART 분기보고서 '공장 현황' 기준 실제 국내 제조공장 3개 지역(익산2·3공장, 청주4·5공장, 안산공장)으로 분류했습니다. (해외 법인 현지생산분은 국내 수출통계 미포함)",
-        "trade_note": "관세청 시군구별 품목별 수출입실적 공식 API로 국내 3개 공장 소재지 합계 및 개별 지역 수출입을 제공합니다.",
+        "trade_model": {
+            "title": "국내 3개 공장별 직접수출 + 해외 법인 권역(VN·RU·US·CN) 분해 모델",
+            "subtitle": "DART 2026.09 기준 국내 별도 수출(712억: 스낵 49%·파이 25%·비스킷 19%)은 청주 4·5공장이 98.6%를 담당합니다. 국내 공장별 통관과 해외 법인 권역(베트남·러시아·미국·중국) 수요를 쪼개어 산출합니다.",
+            "composite": {
+                "id": "or_kr3_190590",
+                "label": "국내 3개 공장 직접수출 합계 (청주+익산+안산)",
+                "detail": "청주 4·5공장 + 익산 2·3공장 + 안산공장 HS 1905.90 합산 (전국의 9.3%)",
+                "hs_code": "190590",
+                "include_ids": ["or_cj_190590", "or_ik_190590", "or_as_190590"],
+                "formula_note": "청주 + 익산 + 안산 국내 3개 공장 제과(HS 1905.90) 합산 ($M)",
+            },
+            "channels": [
+                {
+                    "id": "or_cj_190590",
+                    "group": "국내 공장 수출",
+                    "label": "충북 청주 4·5공장 · 스낵·파이",
+                    "detail": "오리온 국내 수출의 98.6% 핵심 거점 (HS 1905.90)",
+                    "hs_code": "190590",
+                    "source": "sigungu",
+                    "sido_cd": "43",
+                    "sgg_match": "청주시",
+                    "role_badge": "수출 98.6%",
+                },
+                {
+                    "id": "or_cj_200520",
+                    "group": "국내 공장 수출",
+                    "label": "충북 청주 4·5공장 · 감자스낵",
+                    "detail": "포카칩 등 감자스낵 직접수출 (HS 2005.20)",
+                    "hs_code": "200520",
+                    "source": "sigungu",
+                    "sido_cd": "43",
+                    "sgg_match": "청주시",
+                    "role_badge": "감자스낵",
+                },
+                {
+                    "id": "or_ik_190590",
+                    "group": "국내 공장 수출",
+                    "label": "전북 익산 2·3공장 · 스낵·비스킷",
+                    "detail": "익산공장 (내수 생산 중심, 소규모 직접수출)",
+                    "hs_code": "190590",
+                    "source": "sigungu",
+                    "sido_cd": "52",
+                    "sgg_match": "익산시",
+                    "role_badge": "내수 중심",
+                },
+                {
+                    "id": "or_as_190590",
+                    "group": "국내 공장 수출",
+                    "label": "경기 안산공장 · 스낵·파이",
+                    "detail": "안산공장 (내수 생산 중심, 소규모 직접수출)",
+                    "hs_code": "190590",
+                    "source": "sigungu",
+                    "sido_cd": "41",
+                    "sgg_match": "안산시",
+                    "role_badge": "내수 중심",
+                },
+                {
+                    "id": "or_vnru_190590",
+                    "group": "해외 법인 권역",
+                    "label": "베트남·러시아향 · 스낵·과자 (VN+RU)",
+                    "detail": "호치민·하노이·트베르·노보시비르스크 법인 권역 수요",
+                    "hs_code": "190590",
+                    "source": "country",
+                    "countries": ["VN", "RU"],
+                    "role_badge": "고성장 권역",
+                },
+                {
+                    "id": "or_us_190590",
+                    "group": "해외 법인 권역",
+                    "label": "미국향 · 스낵·과자 (US)",
+                    "detail": "북미 코스트코·K-스낵 주력 수출시장",
+                    "hs_code": "190590",
+                    "source": "country",
+                    "countries": ["US"],
+                    "role_badge": "북미 K-스낵",
+                },
+                {
+                    "id": "or_cn_190590",
+                    "group": "해외 법인 권역",
+                    "label": "중국향 · 스낵·과자 (CN)",
+                    "detail": "중국 4개 법인 현지생산 중심 (춘절 계절성 유의)",
+                    "hs_code": "190590",
+                    "source": "country",
+                    "countries": ["CN"],
+                    "role_badge": "현지 생산",
+                },
+                {
+                    "id": "or_kr_180690",
+                    "group": "품목 업황 참고",
+                    "label": "전국 · 초콜릿과자·파이류",
+                    "detail": "초코파이·초콜릿 코팅 제과 업황 (HS 1806.90)",
+                    "hs_code": "180690",
+                    "source": "national",
+                    "role_badge": "파이 업황",
+                },
+            ],
+        },
+        "factory_note": "DART 2026.09 '공장 현황' 기준 국내 제조공장 3개 지역(청주 4·5공장, 익산 2·3공장, 안산공장)으로 분류했습니다. 국내 직접수출의 98.6%가 청주공장에 집중되어 있으며, 중국·베트남·러시아 8개 해외공장 현지생산분은 권역별 수요 지표로 보조 추적합니다.",
+        "trade_note": "국내 3개 공장별 직접통관(청주·익산·안산)과 해외 핵심 법인 권역(베트남·러시아·미국·중국)별 수출을 쪼개어 제공합니다.",
     },
     "138040": {
         "industry_label": "금융·보험·지주",
@@ -415,6 +818,7 @@ def resolve_sector_profile(
         "trade_note": company_cfg.get("trade_note") or base.get("trade_note", ""),
         "export_profile": company_cfg.get("export_profile") or base.get("export_profile") or {},
         "default_scope": company_cfg.get("default_scope") or base.get("default_scope") or "",
+        "trade_model": company_cfg.get("trade_model") or base.get("trade_model") or None,
     }
 
 
@@ -783,8 +1187,10 @@ def fetch_hs_trade_series(
             picked_ccs.append(fc)
 
     top_countries: list[dict[str, Any]] = []
+    country_monthly: dict[str, dict[str, int]] = {}
     for cc in picked_ccs:
         ym_map = country_ym_exp.get(cc, {})
+        country_monthly[cc] = {ym: int(ym_map.get(ym, 0)) for ym in months_sorted if ym_map.get(ym, 0) > 0}
         tot_12 = sum(ym_map.get(ym, 0) for ym in recent_12_yms)
         prev_12 = sum(ym_map.get(ym, 0) for ym in prev_12_yms) if prev12_has else None
         lat_v = ym_map.get(latest_ym, 0)
@@ -814,6 +1220,7 @@ def fetch_hs_trade_series(
         "rec12_exp_yoy": _yoy(rec12_exp, prev12_exp),
         "monthly": monthly_list,
         "top_countries": top_countries[:8],
+        "country_monthly": country_monthly,
     }
 
 
@@ -1009,6 +1416,40 @@ def compute_trade_revenue_alignment(
     yoy_match_pct = round(yoy_match / yoy_total * 100.0, 1) if yoy_total > 0 else None
     qoq_match_pct = round(qoq_match / qoq_total * 100.0, 1) if qoq_total > 0 else None
 
+    # 선형 회귀 선행 추정 모델 (레벨 상관 r >= 0.70 & 5분기 이상 매칭 시 자동 산출)
+    regression: dict[str, Any] | None = None
+    if len(matched_qs) >= 5 and pearson_r is not None and pearson_r >= 0.70:
+        rx = [full_q_exp[p] / 1e6 for p in matched_qs]  # $M
+        ry = [q_rev[p] / 1e8 for p in matched_qs]       # 억 원
+        mx = sum(rx) / len(rx)
+        my = sum(ry) / len(ry)
+        var_x = sum((x - mx) ** 2 for x in rx)
+        if var_x > 0:
+            slope = sum((x - mx) * (y - my) for x, y in zip(rx, ry)) / var_x
+            intercept = my - slope * mx
+            ape_list = [abs(y - (slope * x + intercept)) / abs(y) * 100.0 for x, y in zip(rx, ry) if y != 0]
+            mape_pct = round(sum(ape_list) / len(ape_list), 2) if ape_list else None
+            r2 = round(pearson_r * pearson_r, 3)
+            est_q_exp_musd: float | None = None
+            est_rev_eok: float | None = None
+            est_rev_qoq: float | None = None
+            if leading_signal and leading_signal.get("months_count"):
+                mc = int(leading_signal["months_count"])
+                est_q_exp_musd = round((float(leading_signal["exp_dlr"]) / mc * 3.0) / 1e6, 1)
+                est_rev_eok = round(slope * est_q_exp_musd + intercept, 1)
+                last_rev_eok = q_rev.get(last_reported_p, 0) / 1e8 if last_reported_p else 0
+                if last_rev_eok > 0:
+                    est_rev_qoq = round((est_rev_eok - last_rev_eok) / last_rev_eok * 100.0, 1)
+            regression = {
+                "slope": round(slope, 3),
+                "intercept": round(intercept, 1),
+                "r2": r2,
+                "mape_pct": mape_pct,
+                "est_q_exp_musd": est_q_exp_musd,
+                "est_rev_eok": est_rev_eok,
+                "est_rev_qoq": est_rev_qoq,
+            }
+
     if (
         ((qoq_match_pct or 0) >= 66.0 and ((qoq_corr_r is not None and qoq_corr_r >= 0.45) or (pearson_r is not None and pearson_r >= 0.65)))
         or ((qoq_match_pct or 0) >= 80.0 and (qoq_corr_r is not None and qoq_corr_r >= 0.25))
@@ -1036,13 +1477,245 @@ def compute_trade_revenue_alignment(
         "qoq_match_pct": qoq_match_pct,
         "grade": grade,
         "leading_signal": leading_signal,
+        "regression": regression,
         "quarterly_rows": rows,
+    }
+
+
+def _summarize_monthly_channel(
+    monthly_list: list[dict[str, Any]],
+    quarters: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """월별 수출 시계열에서 최근 12M 합계·YoY·최신월·QoQ 정합성을 표준 포맷으로 요약합니다."""
+    if not monthly_list:
+        return {}
+    by_ym = {m["ym"]: m for m in monthly_list}
+    months = sorted(by_ym.keys())[-24:]
+    norm_monthly: list[dict[str, Any]] = []
+    for ym in months:
+        cur = by_ym[ym]
+        prev = by_ym.get(_shift_ym(ym, -12))
+        row: dict[str, Any] = {
+            "ym": ym,
+            "label": cur.get("label") or f"{ym[2:4]}.{ym[4:6]}",
+            "exp_dlr": int(cur.get("exp_dlr") or 0),
+            "imp_dlr": int(cur.get("imp_dlr") or 0),
+            "bal_dlr": int(cur.get("bal_dlr") if cur.get("bal_dlr") is not None else (int(cur.get("exp_dlr") or 0) - int(cur.get("imp_dlr") or 0))),
+            "exp_yoy": _yoy(int(cur.get("exp_dlr") or 0), int(prev.get("exp_dlr") or 0) if prev else None),
+        }
+        if cur.get("exp_cnt") is not None:
+            row["exp_cnt"] = int(cur.get("exp_cnt") or 0)
+        norm_monthly.append(row)
+
+    rec12 = months[-12:]
+    prev12 = [_shift_ym(ym, -12) for ym in rec12]
+    rec12_exp = sum(int(by_ym[ym].get("exp_dlr") or 0) for ym in rec12)
+    rec12_imp = sum(int(by_ym[ym].get("imp_dlr") or 0) for ym in rec12)
+    rec12_cnt = sum(int(by_ym[ym].get("exp_cnt") or 0) for ym in rec12) if any(by_ym[ym].get("exp_cnt") is not None for ym in rec12) else None
+    has_prev12 = any(ym in by_ym for ym in prev12)
+    prev12_exp = sum(int((by_ym.get(ym) or {}).get("exp_dlr") or 0) for ym in prev12) if has_prev12 else None
+    latest = norm_monthly[-1]
+    return {
+        "latest_ym": latest["ym"],
+        "latest_label": latest["label"],
+        "latest_exp": latest["exp_dlr"],
+        "latest_yoy": latest.get("exp_yoy"),
+        "latest_cnt": latest.get("exp_cnt"),
+        "rec12_exp": rec12_exp,
+        "rec12_imp": rec12_imp,
+        "rec12_bal": rec12_exp - rec12_imp,
+        "rec12_cnt": rec12_cnt,
+        "rec12_exp_yoy": _yoy(rec12_exp, prev12_exp),
+        "monthly": norm_monthly,
+        "alignment": compute_trade_revenue_alignment(norm_monthly, quarters),
+    }
+
+
+def _sum_channel_monthlies(series_list: list[list[dict[str, Any]]]) -> list[dict[str, Any]]:
+    agg: dict[str, dict[str, Any]] = {}
+    has_cnt = any(any(m.get("exp_cnt") is not None for m in lst) for lst in series_list)
+    for lst in series_list:
+        for m in lst:
+            ym = m["ym"]
+            slot = agg.setdefault(
+                ym,
+                {
+                    "ym": ym,
+                    "label": m.get("label") or f"{ym[2:4]}.{ym[4:6]}",
+                    "exp_dlr": 0,
+                    "imp_dlr": 0,
+                    "bal_dlr": 0,
+                    **({"exp_cnt": 0} if has_cnt else {}),
+                },
+            )
+            slot["exp_dlr"] += int(m.get("exp_dlr") or 0)
+            slot["imp_dlr"] += int(m.get("imp_dlr") or 0)
+            slot["bal_dlr"] += int(m.get("bal_dlr") or 0)
+            if has_cnt:
+                slot["exp_cnt"] = slot.get("exp_cnt", 0) + int(m.get("exp_cnt") or 0)
+    return [agg[ym] for ym in sorted(agg.keys())]
+
+
+def build_company_trade_model(
+    model_spec: dict[str, Any],
+    trade_cache: dict[str, Any],
+    sido_hs_data: dict[tuple[str, str], dict[str, dict[str, dict[str, Any]]]],
+    quarters: list[dict[str, Any]],
+    prev_model: dict[str, Any] | None = None,
+) -> dict[str, Any] | None:
+    """기업별 세부 수출입 공급망 분해 모델(개별 채널·소계·복합 선행지표)을 조립합니다."""
+    if not model_spec or not model_spec.get("channels"):
+        return None
+
+    prev_ch_by_id: dict[str, dict[str, Any]] = {}
+    if prev_model:
+        for ch in prev_model.get("channels") or []:
+            if ch.get("id"):
+                prev_ch_by_id[ch["id"]] = ch
+
+    built_channels: list[dict[str, Any]] = []
+    ch_by_id: dict[str, dict[str, Any]] = {}
+
+    for spec in model_spec.get("channels") or []:
+        cid = spec["id"]
+        hc = str(spec.get("hs_code") or "").strip()
+        src = spec.get("source", "national")
+        raw_monthly: list[dict[str, Any]] = []
+
+        if src == "sigungu":
+            sido_cd = str(spec.get("sido_cd") or "").strip()
+            sgg_match = str(spec.get("sgg_match") or "").strip()
+            by_sgg = sido_hs_data.get((sido_cd, hc)) or {}
+            nat_months = [m["ym"] for m in (trade_cache.get(hc, {}).get("monthly") or [])]
+            agg_ym: dict[str, dict[str, Any]] = {}
+            matched_sggs: list[str] = []
+            for sgg_nm, ym_map in by_sgg.items():
+                if sgg_match and sgg_match in sgg_nm:
+                    matched_sggs.append(sgg_nm)
+                    for ym, v in ym_map.items():
+                        slot = agg_ym.setdefault(
+                            ym,
+                            {"ym": ym, "label": v["label"], "exp_dlr": 0, "imp_dlr": 0, "bal_dlr": 0, "exp_cnt": 0},
+                        )
+                        slot["exp_dlr"] += int(v.get("exp_dlr") or 0)
+                        slot["imp_dlr"] += int(v.get("imp_dlr") or 0)
+                        slot["bal_dlr"] += int(v.get("bal_dlr") or 0)
+                        slot["exp_cnt"] += int(v.get("exp_cnt") or 0)
+            if agg_ym:
+                all_yms = sorted(set(nat_months) | set(agg_ym.keys()))[-24:]
+                raw_monthly = [
+                    agg_ym.get(ym) or {"ym": ym, "label": f"{ym[2:4]}.{ym[4:6]}", "exp_dlr": 0, "imp_dlr": 0, "bal_dlr": 0, "exp_cnt": 0}
+                    for ym in all_yms
+                ]
+            elif cid in prev_ch_by_id and prev_ch_by_id[cid].get("monthly"):
+                raw_monthly = prev_ch_by_id[cid]["monthly"]
+
+        elif src == "country":
+            ccs = list(spec.get("countries") or [])
+            hc_data = trade_cache.get(hc) or {}
+            cm = hc_data.get("country_monthly") or {}
+            nat_months = [m["ym"] for m in (hc_data.get("monthly") or [])]
+            if nat_months and any(cc in cm for cc in ccs):
+                for ym in nat_months[-24:]:
+                    exp_sum = sum(int((cm.get(cc) or {}).get(ym, 0)) for cc in ccs)
+                    raw_monthly.append(
+                        {"ym": ym, "label": f"{ym[2:4]}.{ym[4:6]}", "exp_dlr": exp_sum, "imp_dlr": 0, "bal_dlr": exp_sum}
+                    )
+            elif cid in prev_ch_by_id and prev_ch_by_id[cid].get("monthly"):
+                raw_monthly = prev_ch_by_id[cid]["monthly"]
+
+        elif src == "national":
+            hc_data = trade_cache.get(hc) or {}
+            if hc_data.get("monthly"):
+                raw_monthly = hc_data["monthly"]
+            elif cid in prev_ch_by_id and prev_ch_by_id[cid].get("monthly"):
+                raw_monthly = prev_ch_by_id[cid]["monthly"]
+
+        if not raw_monthly:
+            continue
+
+        summary = _summarize_monthly_channel(raw_monthly, quarters)
+        ch_obj = {
+            "id": cid,
+            "kind": "channel",
+            "group": spec.get("group", ""),
+            "label": spec.get("label", cid),
+            "detail": spec.get("detail", ""),
+            "hs_code": hc,
+            "source": src,
+            "role_badge": spec.get("role_badge", ""),
+            "countries": spec.get("countries") or [],
+            **summary,
+        }
+        built_channels.append(ch_obj)
+        ch_by_id[cid] = ch_obj
+
+    if not built_channels:
+        return None
+
+    # 소계(subtotals) 조립
+    built_subtotals: list[dict[str, Any]] = []
+    for sub in model_spec.get("subtotals") or []:
+        inc_series = [ch_by_id[i]["monthly"] for i in (sub.get("include_ids") or []) if i in ch_by_id]
+        if not inc_series:
+            continue
+        summed = _sum_channel_monthlies(inc_series)
+        summary = _summarize_monthly_channel(summed, quarters)
+        sub_obj = {
+            "id": sub["id"],
+            "kind": "subtotal",
+            "group": sub.get("group", "소계"),
+            "label": sub.get("label", sub["id"]),
+            "detail": sub.get("detail", ""),
+            "hs_code": sub.get("hs_code", ""),
+            "source": "composite",
+            "role_badge": sub.get("role_badge", "소계"),
+            "include_ids": list(sub.get("include_ids") or []),
+            **summary,
+        }
+        built_subtotals.append(sub_obj)
+        ch_by_id[sub["id"]] = sub_obj
+
+    # 복합 선행지표(composite) 조립
+    composite_obj: dict[str, Any] | None = None
+    comp_spec = model_spec.get("composite")
+    if comp_spec:
+        inc_ids = list(comp_spec.get("include_ids") or [])
+        inc_series = [ch_by_id[i]["monthly"] for i in inc_ids if i in ch_by_id]
+        if inc_series:
+            summed = _sum_channel_monthlies(inc_series)
+            summary = _summarize_monthly_channel(summed, quarters)
+            composite_obj = {
+                "id": comp_spec.get("id", "composite"),
+                "kind": "composite",
+                "group": "복합 선행지표",
+                "label": comp_spec.get("label", "복합 선행지표"),
+                "detail": comp_spec.get("detail", ""),
+                "hs_code": comp_spec.get("hs_code", ""),
+                "source": "composite",
+                "role_badge": "복합 모델",
+                "formula_note": comp_spec.get("formula_note", ""),
+                "include_ids": inc_ids,
+                **summary,
+            }
+            comp_12m = composite_obj.get("rec12_exp") or 0
+            if comp_12m > 0:
+                for ch in built_channels + built_subtotals:
+                    if ch["id"] in inc_ids or (ch.get("kind") == "subtotal"):
+                        ch["share_of_model_pct"] = round((ch.get("rec12_exp") or 0) / comp_12m * 100.0, 1)
+
+    return {
+        "title": model_spec.get("title", "세부 수출입 공급망 분해 모델"),
+        "subtitle": model_spec.get("subtitle", ""),
+        "composite": composite_obj,
+        "subtotals": built_subtotals,
+        "channels": built_channels,
     }
 
 
 def enrich_dashboard(dashboard: dict[str, Any], fetch_trade: bool = True) -> dict[str, Any]:
     """
-    dashboard_data.json에 산업 리포트 풀, 기업별 업종/공장 프로필, 전국 + 공장 시군구별 수출입동향을 주입합니다.
+    dashboard_data.json에 산업 리포트 풀, 기업별 업종/공장 프로필, 전국 + 공장 시군구별 수출입동향 및 세부 공급망 분해 모델을 주입합니다.
     """
     companies = dashboard.get("companies") or {}
     order = dashboard.get("companies_order") or list(companies.keys())
@@ -1058,15 +1731,30 @@ def enrich_dashboard(dashboard: dict[str, Any], fetch_trade: bool = True) -> dic
         pool = dashboard.get("industry_reports_pool") or []
         print("[산업 리포트] 신규 수집 실패 — 기존 캐시 유지", file=sys.stderr, flush=True)
 
-    # 2. 기업별 업종·공장 프로필 & 산업 리포트 매칭 & 필요한 (HS코드, 시도코드) 목록 수집
+    # 2. 기업별 업종·공장 프로필 & 산업 리포트 매칭 & 필요한 (HS코드, 시도코드, 국가코드) 목록 수집
     unique_hs_specs: dict[str, dict[str, Any]] = {}
     unique_sido_hs: set[tuple[str, str]] = set()
+    needed_country_by_hs: dict[str, set[str]] = {}
+
+    def _register_hs(hc: str, label: str = "", countries: list[str] | None = None) -> None:
+        if not hc:
+            return
+        prev_spec = unique_hs_specs.get(hc)
+        if not prev_spec:
+            unique_hs_specs[hc] = {
+                "code": hc,
+                "label": label or hc,
+                "focus_countries": list(countries or []),
+            }
+        else:
+            for fc in countries or []:
+                if fc not in prev_spec["focus_countries"]:
+                    prev_spec["focus_countries"].append(fc)
 
     for code in order:
         c_obj = companies.get(code)
         if not c_obj:
             continue
-        # 최신 사업보고서(없으면 최신 정기보고서) 접수번호 확보 (자동 공장 탐색용)
         discs = c_obj.get("disclosures") or []
         ann_disc = next((d.get("rcept_no", "") for d in discs if "사업보고서" in (d.get("title") or "")), "")
         q_rcept = (c_obj.get("quarters") or [{}])[-1].get("rcept_no", "") if c_obj.get("quarters") else ""
@@ -1087,23 +1775,24 @@ def enrich_dashboard(dashboard: dict[str, Any], fetch_trade: bool = True) -> dic
             hc = str(hs_spec.get("code") or "").strip()
             if not hc:
                 continue
-            prev_spec = unique_hs_specs.get(hc)
-            if not prev_spec:
-                unique_hs_specs[hc] = {
-                    "code": hc,
-                    "label": hs_spec.get("label", hc),
-                    "focus_countries": list(hs_spec.get("focus_countries") or []),
-                }
-            else:
-                for fc in hs_spec.get("focus_countries") or []:
-                    if fc not in prev_spec["focus_countries"]:
-                        prev_spec["focus_countries"].append(fc)
-
+            _register_hs(hc, hs_spec.get("label", hc), hs_spec.get("focus_countries"))
             if not hs_spec.get("national_only"):
                 for fac in sp.get("factories") or []:
                     sido_cd = str(fac.get("sido_cd") or "").strip()
                     if sido_cd:
                         unique_sido_hs.add((sido_cd, hc))
+
+        tm_spec = sp.get("trade_model") or {}
+        for ch in tm_spec.get("channels") or []:
+            hc = str(ch.get("hs_code") or "").strip()
+            ccs = list(ch.get("countries") or [])
+            _register_hs(hc, ch.get("label", hc), ccs)
+            if ch.get("source") == "sigungu":
+                sido_cd = str(ch.get("sido_cd") or "").strip()
+                if sido_cd and hc:
+                    unique_sido_hs.add((sido_cd, hc))
+            elif ch.get("source") == "country" and hc:
+                needed_country_by_hs.setdefault(hc, set()).update(ccs)
 
     # 3. 관세청 전국 + 시군구별 수출입동향 수집
     trade_cache: dict[str, Any] = dict(dashboard.get("hs_trade_cache") or {})
@@ -1114,20 +1803,27 @@ def enrich_dashboard(dashboard: dict[str, Any], fetch_trade: bool = True) -> dic
         if data_key:
             print(
                 f"[수출입동향] 관세청 API 조회 중 — 전국 {len(unique_hs_specs)}개 HS품목, "
-                f"공장 시군구 {len(unique_sido_hs)}개 (시도×HS)...",
+                f"공장·거점 시군구 {len(unique_sido_hs)}개 (시도×HS)...",
                 flush=True,
             )
 
-            # 3A. 전국 품목×국가 (기존 캐시가 오늘 갱신되었고 월수가 24개월이면 재사용 가능)
             today_prefix = dt.date.today().isoformat()
-            need_hs = [
-                s for s in unique_hs_specs.values()
-                if not (
-                    s["code"] in trade_cache
-                    and (trade_cache[s["code"]].get("updated_at") or "").startswith(today_prefix)
-                    and len(trade_cache[s["code"]].get("monthly") or []) >= 24
+            need_hs: list[dict[str, Any]] = []
+            for s in unique_hs_specs.values():
+                hc = s["code"]
+                cached_entry = trade_cache.get(hc)
+                cm = (cached_entry or {}).get("country_monthly") or {}
+                req_ccs = needed_country_by_hs.get(hc) or set()
+                has_needed_cc = all(cc in cm for cc in req_ccs)
+                is_fresh = (
+                    cached_entry is not None
+                    and (cached_entry.get("updated_at") or "").startswith(today_prefix)
+                    and len(cached_entry.get("monthly") or []) >= 24
+                    and has_needed_cc
                 )
-            ]
+                if not is_fresh:
+                    need_hs.append(s)
+
             if need_hs:
                 with ThreadPoolExecutor(max_workers=3) as exec_pool:
                     futs = {
@@ -1149,7 +1845,7 @@ def enrich_dashboard(dashboard: dict[str, Any], fetch_trade: bool = True) -> dic
                         except Exception as exc:
                             print(f"[수출입동향 경고] 전국 HS {hc}: {exc}", file=sys.stderr, flush=True)
 
-            # 3B. 공장 소재지 시도×HS 시군구별 수출입실적
+            # 3B. 공장·거점 시도×HS 시군구별 수출입실적
             with ThreadPoolExecutor(max_workers=4) as exec_pool:
                 futs = {
                     exec_pool.submit(fetch_sido_hs_cache, data_key, sido_cd, hc): (sido_cd, hc)
@@ -1169,7 +1865,17 @@ def enrich_dashboard(dashboard: dict[str, Any], fetch_trade: bool = True) -> dic
 
     dashboard["hs_trade_cache"] = trade_cache
 
-    # 4. 기업별 trade_data 조립 (전국 + 공장 시군구 개별 + 국내공장 합계 + 분기 매출 정합성 계산)
+    def _qoq_score(al: dict[str, Any]) -> float:
+        qr = al.get("qoq_corr_r")
+        qp = al.get("qoq_match_pct")
+        pr = al.get("pearson_r")
+        return (
+            (0.55 * float(qr) if qr is not None else -0.5)
+            + (0.55 * (float(qp) / 100.0) if qp is not None else 0.0)
+            + (0.30 * float(pr) if pr is not None else 0.0)
+        )
+
+    # 4. 기업별 trade_data + trade_model 조립 및 QoQ 정합성 산출
     for code in order:
         c_obj = companies.get(code)
         if not c_obj:
@@ -1186,23 +1892,13 @@ def enrich_dashboard(dashboard: dict[str, Any], fetch_trade: bool = True) -> dic
             hc = str(hs_spec.get("code") or "").strip()
             if not hc or hc not in trade_cache:
                 continue
-            entry = dict(trade_cache[hc])
+            entry = {k: v for k, v in trade_cache[hc].items() if k != "country_monthly"}
             if hs_spec.get("label"):
                 entry["label"] = hs_spec["label"]
 
             nat_map = {m["ym"]: m for m in (entry.get("monthly") or [])}
             nat_align = compute_trade_revenue_alignment(entry.get("monthly") or [], quarters)
             entry["alignment"] = nat_align
-
-            def _qoq_score(al: dict[str, Any]) -> float:
-                qr = al.get("qoq_corr_r")
-                qp = al.get("qoq_match_pct")
-                pr = al.get("pearson_r")
-                return (
-                    (0.55 * float(qr) if qr is not None else -0.5)
-                    + (0.55 * (float(qp) / 100.0) if qp is not None else 0.0)
-                    + (0.30 * float(pr) if pr is not None else 0.0)
-                )
 
             nat_score = _qoq_score(nat_align)
             cand_nat = {
@@ -1228,7 +1924,6 @@ def enrich_dashboard(dashboard: dict[str, Any], fetch_trade: bool = True) -> dic
                     by_sgg = sido_hs_data.get((sido_cd, hc))
                     if not by_sgg or not sgg_match:
                         continue
-                    # 일치하는 시군구 찾기 (예: "천안시" -> "충청남도 천안시", "아산시" -> "충청남도 아산시")
                     matched_key = next((k for k in by_sgg if sgg_match in k), None)
                     if not matched_key:
                         continue
@@ -1269,7 +1964,6 @@ def enrich_dashboard(dashboard: dict[str, Any], fetch_trade: bool = True) -> dic
                 if regional_list:
                     entry["regional"] = regional_list
                 elif prev_trade_by_hs.get(hc, {}).get("regional"):
-                    # 시군구 호출이 일시 실패/생략된 경우 기존 지역 캐시 보존 + 정합성 재계산
                     preserved = prev_trade_by_hs[hc]["regional"]
                     for reg in preserved:
                         reg["alignment"] = compute_trade_revenue_alignment(reg.get("monthly") or [], quarters)
@@ -1277,7 +1971,6 @@ def enrich_dashboard(dashboard: dict[str, Any], fetch_trade: bool = True) -> dic
 
                 for reg in entry.get("regional") or []:
                     ra = reg.get("alignment") or {}
-                    # 전국 비중이 0.5% 이상인 유의미한 지역만 최적 후보로 고려
                     if (reg.get("share_kr_12m_pct") or 0) >= 0.5:
                         reg_score = _qoq_score(ra)
                         if best_candidate is None or reg_score > best_candidate[0]:
@@ -1299,13 +1992,71 @@ def enrich_dashboard(dashboard: dict[str, Any], fetch_trade: bool = True) -> dic
 
         c_obj["trade_data"] = t_items
 
-        # 기업별 수출입동향 점검 요약 (trade_audit — QoQ 중심)
+        # 4B. 기업별 세부 공급망 분해 모델(trade_model) 조립
+        tm_spec = sp.get("trade_model")
+        built_tm = build_company_trade_model(
+            tm_spec,
+            trade_cache,
+            sido_hs_data,
+            quarters,
+            prev_model=c_obj.get("trade_model"),
+        ) if tm_spec else None
+        if built_tm:
+            c_obj["trade_model"] = built_tm
+            # 세부 분해 모델의 복합지표 및 유의미 채널(연 $5M 이상)을 최우선 평가
+            model_best: tuple[float, dict[str, Any]] | None = None
+            comp_ch = built_tm.get("composite")
+            if comp_ch and comp_ch.get("alignment"):
+                ca = comp_ch["alignment"]
+                c_score = _qoq_score(ca) + (0.18 if ca.get("grade") == "높음" else 0.05)
+                model_best = (
+                    c_score,
+                    {
+                        "hs_code": comp_ch.get("hs_code", ""),
+                        "hs_label": comp_ch.get("label", ""),
+                        "scope": "model",
+                        "channel_id": comp_ch.get("id", ""),
+                        "region_label": comp_ch.get("label", ""),
+                        "months_count": len(comp_ch.get("monthly") or []),
+                        "rec12_exp": comp_ch.get("rec12_exp"),
+                        "rec12_exp_yoy": comp_ch.get("rec12_exp_yoy"),
+                        "alignment": ca,
+                    },
+                )
+            for ch in built_tm.get("channels") or []:
+                if (ch.get("rec12_exp") or 0) < 5_000_000:
+                    continue
+                cha = ch.get("alignment") or {}
+                ch_score = _qoq_score(cha)
+                if model_best is None or ch_score > model_best[0]:
+                    model_best = (
+                        ch_score,
+                        {
+                            "hs_code": ch.get("hs_code", ""),
+                            "hs_label": ch.get("label", ""),
+                            "scope": "model",
+                            "channel_id": ch.get("id", ""),
+                            "region_label": ch.get("label", ""),
+                            "months_count": len(ch.get("monthly") or []),
+                            "rec12_exp": ch.get("rec12_exp"),
+                            "rec12_exp_yoy": ch.get("rec12_exp_yoy"),
+                            "alignment": cha,
+                        },
+                    )
+            if model_best is not None:
+                best_candidate = model_best
+                built_tm["default_channel_id"] = model_best[1].get("channel_id") or (comp_ch.get("id") if comp_ch else "")
+        else:
+            c_obj.pop("trade_model", None)
+
+        # 기업별 수출입동향 점검 요약 (trade_audit — 세부 모델 + QoQ 중심)
         ep = sp.get("export_profile") or {}
         if not (sp.get("hs_codes") or []):
             c_obj["trade_audit"] = {
                 "status": "non_trade",
                 "status_label": "비대상 (금융·서비스)",
                 "hs_count": 0,
+                "channel_count": 0,
                 "export_profile": ep,
             }
         elif not t_items:
@@ -1313,19 +2064,24 @@ def enrich_dashboard(dashboard: dict[str, Any], fetch_trade: bool = True) -> dic
                 "status": "missing",
                 "status_label": "미수집",
                 "hs_count": 0,
+                "channel_count": 0,
                 "export_profile": ep,
             }
         else:
             best = best_candidate[1] if best_candidate else {}
             ba = best.get("alignment") or {}
+            ch_cnt = len((built_tm or {}).get("channels") or [])
             c_obj["trade_audit"] = {
                 "status": "ok",
                 "status_label": "정상 반영",
                 "hs_count": len(t_items),
+                "channel_count": ch_cnt,
+                "model_title": (built_tm or {}).get("title", ""),
                 "has_regional": any(bool(t.get("regional")) for t in t_items),
                 "best_hs_code": best.get("hs_code", ""),
                 "best_hs_label": best.get("hs_label", ""),
                 "best_scope": best.get("scope", "national"),
+                "best_channel_id": best.get("channel_id", ""),
                 "best_region_label": best.get("region_label", "전국"),
                 "months_count": best.get("months_count", 0),
                 "rec12_exp": best.get("rec12_exp"),
@@ -1341,6 +2097,7 @@ def enrich_dashboard(dashboard: dict[str, Any], fetch_trade: bool = True) -> dic
                 "qoq_match_pct": ba.get("qoq_match_pct"),
                 "grade": ba.get("grade", "참고"),
                 "leading_signal": ba.get("leading_signal"),
+                "regression": ba.get("regression"),
                 "export_profile": ep,
             }
 

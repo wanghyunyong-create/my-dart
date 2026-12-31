@@ -106,8 +106,9 @@
   let companyFeedFilter = "all";
   let reportSubFilter = "all"; // all | company | industry
   let selectedHsCode = "";
-  let tradeScope = "regional"; // regional | national
+  let tradeScope = "model"; // model | regional | national
   let selectedRegionLabel = "";
+  let selectedModelChannelId = "";
   let tradeRangeMonths = 24; // 12 | 24
   let tradeAlignChartMode = "qoq"; // qoq | amount
   let activeTab = "summary";
@@ -1804,36 +1805,55 @@
     // 6. PBR Band
     C.renderValuationBandChart($("sumChartPbrBand"), comp, "pbr", horizonYears, exTreasury);
 
-    // 7. Compact Trade Summary Card (uses best-aligned scope or factory-region when available)
+    // 7. Compact Trade Summary Card (uses granular trade_model when available, else best-aligned scope)
     if ((comp.trade_data || []).length && $("sumChartTrade")) {
       const ta = comp.trade_audit || {};
       const sp = comp.sector_profile || {};
+      const tm = comp.trade_model || null;
+      let modelCh0 = null;
+      if (tm) {
+        const allM = [
+          ...(tm.composite ? [tm.composite] : []),
+          ...(tm.subtotals || []),
+          ...(tm.channels || []),
+        ];
+        modelCh0 = allM.find((x) => x.id === (tm.default_channel_id || ta.best_channel_id)) || allM[0] || null;
+      }
       const td0 =
         (ta.best_hs_code && comp.trade_data.find((t) => t.hs_code === ta.best_hs_code)) ||
         comp.trade_data[0];
       const preferNat = sp.default_scope === "national" || ta.best_scope === "national";
-      const reg0 = preferNat
-        ? null
-        : (ta.best_region_label && (td0.regional || []).find((r) => r.label === ta.best_region_label)) ||
-          (td0.regional || [])[0] ||
-          null;
-      const cardData = reg0 ? (reg0.monthly || []).slice(-12) : (td0.monthly || []).slice(-12);
-      const cardAlign = reg0 ? reg0.alignment || {} : td0.alignment || {};
+      const reg0 =
+        modelCh0 || preferNat
+          ? null
+          : (ta.best_region_label && (td0.regional || []).find((r) => r.label === ta.best_region_label)) ||
+            (td0.regional || [])[0] ||
+            null;
+      const cardData = modelCh0
+        ? (modelCh0.monthly || []).slice(-12)
+        : reg0
+          ? (reg0.monthly || []).slice(-12)
+          : (td0.monthly || []).slice(-12);
+      const cardAlign = (modelCh0 ? modelCh0.alignment : reg0 ? reg0.alignment : td0.alignment) || {};
       const alignTag =
         cardAlign.qoq_corr_r !== null && cardAlign.qoq_corr_r !== undefined
           ? ` · QoQ 상관 r=${Number(cardAlign.qoq_corr_r).toFixed(2)}${cardAlign.qoq_total ? ` (QoQ ${cardAlign.qoq_match_count}/${cardAlign.qoq_total})` : ""}`
           : "";
       const cardHeadTitle = $("sumChartTrade").closest(".b-card")?.querySelector(".b-card-title");
       if (cardHeadTitle) {
-        cardHeadTitle.innerHTML = reg0
-          ? `🏭 ${esc(reg0.label)} · HS ${esc(td0.hs_code)} ${esc(td0.label)} <span class="b-card-unit">(전국 비중 ${reg0.share_kr_12m_pct ?? "—"}%${alignTag})</span>`
-          : `🇰🇷 전국 · HS ${esc(td0.hs_code)} ${esc(td0.label)} <span class="b-card-unit">(월간 USD${alignTag})</span>`;
+        cardHeadTitle.innerHTML = modelCh0
+          ? `🔬 ${esc(modelCh0.label)} <span class="b-card-unit">(HS ${esc(modelCh0.hs_code || "")}${alignTag})</span>`
+          : reg0
+            ? `🏭 ${esc(reg0.label)} · HS ${esc(td0.hs_code)} ${esc(td0.label)} <span class="b-card-unit">(전국 비중 ${reg0.share_kr_12m_pct ?? "—"}%${alignTag})</span>`
+            : `🇰🇷 전국 · HS ${esc(td0.hs_code)} ${esc(td0.label)} <span class="b-card-unit">(월간 USD${alignTag})</span>`;
       }
       C.renderComboChart($("sumChartTrade"), {
         data: cardData,
         bars: [
           { key: "exp_dlr", label: "수출액", color: "#5b42f3", axis: "left", kind: "usd" },
-          { key: "imp_dlr", label: "수입액", color: "#cbd5e1", axis: "left", kind: "usd" },
+          ...(modelCh0 && modelCh0.source === "country"
+            ? []
+            : [{ key: "imp_dlr", label: "수입액", color: "#cbd5e1", axis: "left", kind: "usd" }]),
         ],
         lines: [{ key: "exp_yoy", label: "수출 YoY(%, 우)", color: "#e12d39", axis: "right", kind: "pct" }],
         leftKind: "usd",
@@ -1841,9 +1861,14 @@
       });
       $("jumpTradeTabBtn")?.addEventListener("click", () => {
         activeTab = "trade";
-        selectedHsCode = td0.hs_code;
-        tradeScope = reg0 ? "regional" : "national";
-        selectedRegionLabel = reg0 ? reg0.label : "";
+        if (modelCh0) {
+          tradeScope = "model";
+          selectedModelChannelId = modelCh0.id;
+        } else {
+          selectedHsCode = td0.hs_code;
+          tradeScope = reg0 ? "regional" : "national";
+          selectedRegionLabel = reg0 ? reg0.label : "";
+        }
         renderCompanyAnalysisTabs(comp);
       });
     }
@@ -1874,16 +1899,17 @@
     return `<span class="align-badge ${cls}">QoQ 정합성 ${esc(grade)}${rTxt}</span>`;
   }
 
-  /* ---- TAB 4.5: 수출입동향 (Factory-Region Sigungu + National Korea Customs Service + QoQ Revenue Alignment) ---- */
+  /* ---- TAB 4.5: 수출입동향 (Granular Supply-Chain Model + Factory-Region Sigungu + National + QoQ Revenue Alignment) ---- */
   function renderTradeTab(canvas, comp) {
     const tradeList = comp.trade_data || [];
+    const tm = comp.trade_model || null;
     const sp = comp.sector_profile || {};
     const ep = sp.export_profile || {};
     const ta = comp.trade_audit || {};
     const note = sp.trade_note || "";
     const factoryNote = sp.factory_note || "";
 
-    if (!tradeList.length) {
+    if (!tradeList.length && !tm) {
       canvas.innerHTML = `
         <div class="b-card" style="text-align:center;padding:42px 20px;">
           <h3 style="font-size:15px;font-weight:800;">연관 품목 수출입동향 (HS 무역통계)</h3>
@@ -1902,25 +1928,58 @@
       return;
     }
 
+    const modelRows = tm
+      ? [
+          ...(tm.composite ? [tm.composite] : []),
+          ...(tm.subtotals || []),
+          ...(tm.channels || []),
+        ]
+      : [];
+    const hasModel = modelRows.length > 0;
+
+    // Resolve default HS code & scope cleanly on first open or company switch
     if (!selectedHsCode || !tradeList.some((t) => t.hs_code === selectedHsCode)) {
       selectedHsCode =
         (ta.best_hs_code && tradeList.some((t) => t.hs_code === ta.best_hs_code) && ta.best_hs_code) ||
-        tradeList[0].hs_code;
-      const initTd = tradeList.find((t) => t.hs_code === selectedHsCode) || tradeList[0];
-      if (sp.default_scope === "national" || !(initTd.regional || []).length) {
-        tradeScope = "national";
-      } else if (ta.best_hs_code === selectedHsCode && ta.best_scope) {
-        tradeScope = ta.best_scope;
+        (tradeList[0] ? tradeList[0].hs_code : "");
+      if (hasModel) {
+        tradeScope = "model";
+      } else {
+        const initTd = tradeList.find((t) => t.hs_code === selectedHsCode) || tradeList[0];
+        if (!initTd || sp.default_scope === "national" || !(initTd.regional || []).length) {
+          tradeScope = "national";
+        } else if (ta.best_hs_code === selectedHsCode && ta.best_scope) {
+          tradeScope = ta.best_scope;
+        } else {
+          tradeScope = "regional";
+        }
       }
       selectedRegionLabel = ta.best_hs_code === selectedHsCode && ta.best_scope === "regional" ? ta.best_region_label || "" : "";
     }
-    const td = tradeList.find((t) => t.hs_code === selectedHsCode) || tradeList[0];
+
+    if (tradeScope === "model" && !hasModel) {
+      tradeScope = "regional";
+    }
+
+    const td = tradeList.find((t) => t.hs_code === selectedHsCode) || tradeList[0] || {};
     const regList = td.regional || [];
     const hasRegional = regList.length > 0;
     if (!hasRegional && tradeScope === "regional") {
-      tradeScope = "national";
+      tradeScope = hasModel ? "model" : "national";
     }
-    const isRegMode = hasRegional && tradeScope === "regional";
+
+    const isModelMode = hasModel && tradeScope === "model";
+    const isRegMode = !isModelMode && hasRegional && tradeScope === "regional";
+
+    if (isModelMode && (!selectedModelChannelId || !modelRows.some((r) => r.id === selectedModelChannelId))) {
+      selectedModelChannelId =
+        (tm.default_channel_id && modelRows.some((r) => r.id === tm.default_channel_id) && tm.default_channel_id) ||
+        (tm.composite && tm.composite.id) ||
+        modelRows[0].id;
+    }
+    const activeCh = isModelMode
+      ? modelRows.find((r) => r.id === selectedModelChannelId) || modelRows[0]
+      : null;
 
     if (isRegMode && (!selectedRegionLabel || !regList.some((r) => r.label === selectedRegionLabel))) {
       selectedRegionLabel = regList[0].label;
@@ -1929,22 +1988,30 @@
       ? regList.find((r) => r.label === selectedRegionLabel) || regList[0]
       : null;
 
-    const mAll = isRegMode ? (activeReg.monthly || []) : (td.monthly || []);
+    const mAll = isModelMode
+      ? activeCh.monthly || []
+      : isRegMode
+        ? activeReg.monthly || []
+        : td.monthly || [];
     const mVis = tradeRangeMonths === 12 ? mAll.slice(-12) : mAll.slice(-24);
     const latest = mAll[mAll.length - 1] || {};
-    const countries = td.top_countries || [];
-    const rec12Exp = isRegMode ? activeReg.rec12_exp : td.rec12_exp;
-    const rec12ExpYoY = isRegMode ? activeReg.rec12_exp_yoy : td.rec12_exp_yoy;
-    const align = (isRegMode ? activeReg.alignment : td.alignment) || {};
+    const countries = !isModelMode && !isRegMode ? td.top_countries || [] : [];
+    const rec12Exp = isModelMode ? activeCh.rec12_exp : isRegMode ? activeReg.rec12_exp : td.rec12_exp;
+    const rec12ExpYoY = isModelMode ? activeCh.rec12_exp_yoy : isRegMode ? activeReg.rec12_exp_yoy : td.rec12_exp_yoy;
+    const align = (isModelMode ? activeCh.alignment : isRegMode ? activeReg.alignment : td.alignment) || {};
     const alignRows = align.quarterly_rows || [];
     const leadSig = align.leading_signal || null;
+    const regFit = align.regression || null;
+    const isExportOnlyCh = isModelMode && activeCh.source === "country";
+    const hasExpCnt = mVis.some((m) => m.exp_cnt !== null && m.exp_cnt !== undefined);
 
-    const isViewingBest =
-      ta.best_hs_code === td.hs_code &&
-      ta.best_scope === (isRegMode ? "regional" : "national") &&
-      (!isRegMode || !ta.best_region_label || ta.best_region_label === activeReg?.label);
+    const isViewingBest = isModelMode
+      ? Boolean(ta.best_channel_id && activeCh && activeCh.id === ta.best_channel_id)
+      : ta.best_hs_code === td.hs_code &&
+        ta.best_scope === (isRegMode ? "regional" : "national") &&
+        (!isRegMode || !ta.best_region_label || ta.best_region_label === activeReg?.label);
     const canJumpBest =
-      Boolean(ta.best_hs_code) &&
+      Boolean(ta.best_channel_id || ta.best_hs_code) &&
       !isViewingBest &&
       ((ta.qoq_corr_r !== null &&
         ta.qoq_corr_r !== undefined &&
@@ -1965,9 +2032,12 @@
       return `<span class="val-flat">—</span>`;
     };
 
-    const scopeSubtitle = isRegMode
-      ? `🏭 ${esc(activeReg.sgg_nm)} (${esc(activeReg.role || "공장 소재지")}) · 수출 집계: 제조장소 우편번호 기준`
-      : `🇰🇷 전국 전체 · 공식 nitemtrade API 기준`;
+    const activeLabel = isModelMode ? activeCh.label : isRegMode ? activeReg.label : "전국";
+    const scopeSubtitle = isModelMode
+      ? `🔬 ${esc(activeCh.label)} — ${esc(activeCh.detail || activeCh.formula_note || "")} (HS ${esc(activeCh.hs_code || "")})`
+      : isRegMode
+        ? `🏭 ${esc(activeReg.sgg_nm)} (${esc(activeReg.role || "공장 소재지")}) · 수출 집계: 제조장소 우편번호 기준`
+        : `🇰🇷 전국 전체 · 공식 nitemtrade API 기준`;
 
     const indivFactories = regList.filter((r) => !r.is_combined);
 
@@ -1975,18 +2045,15 @@
       <div class="b-card">
         <div class="b-card-head" style="margin-bottom:8px;">
           <div>
-            <div class="b-card-title">관세청 품목별 수출입동향 <span class="b-card-unit">(${isRegMode ? "공장 지역 시군구" : "전국 전체"})</span></div>
-            <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">HS ${esc(td.hs_code)} · ${esc(td.label)} — ${scopeSubtitle}</div>
+            <div class="b-card-title">관세청 품목별 수출입동향 <span class="b-card-unit">(${isModelMode ? "세부 공급망 분해 모델" : isRegMode ? "공장 지역 시군구" : "전국 전체"})</span></div>
+            <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">${isModelMode ? scopeSubtitle : `HS ${esc(td.hs_code)} · ${esc(td.label)} — ${scopeSubtitle}`}</div>
           </div>
           <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-            ${
-              hasRegional
-                ? `<div class="seg-group" id="tradeScopeBtns">
-                    <button type="button" class="seg-btn ${isRegMode ? "active" : ""}" data-tscope="regional">🏭 공장 지역</button>
-                    <button type="button" class="seg-btn ${!isRegMode ? "active" : ""}" data-tscope="national">🇰🇷 전국</button>
-                  </div>`
-                : ""
-            }
+            <div class="seg-group" id="tradeScopeBtns">
+              ${hasModel ? `<button type="button" class="seg-btn ${isModelMode ? "active" : ""}" data-tscope="model">🔬 세부 분해</button>` : ""}
+              ${hasRegional ? `<button type="button" class="seg-btn ${isRegMode ? "active" : ""}" data-tscope="regional">🏭 공장 지역</button>` : ""}
+              <button type="button" class="seg-btn ${!isModelMode && !isRegMode ? "active" : ""}" data-tscope="national">🇰🇷 전국</button>
+            </div>
             <div class="seg-group" id="tradeRangeBtns">
               <button type="button" class="seg-btn ${tradeRangeMonths === 12 ? "active" : ""}" data-trm="12">12개월</button>
               <button type="button" class="seg-btn ${tradeRangeMonths === 24 ? "active" : ""}" data-trm="24">24개월</button>
@@ -1994,7 +2061,7 @@
           </div>
         </div>
         ${
-          tradeList.length > 1
+          !isModelMode && tradeList.length > 1
             ? `<div class="chip-check-list" id="tradeHsPills" style="margin-bottom:${isRegMode && regList.length > 1 ? "6px" : "0"};">
                 ${tradeList
                   .map(
@@ -2022,6 +2089,96 @@
       </div>
 
       ${
+        isModelMode
+          ? `<div class="b-card" id="tradeModelCard">
+              <div class="b-card-head" style="margin-bottom:8px;">
+                <div>
+                  <div class="b-card-title">🔬 ${esc(tm.title)} <span class="b-card-unit">(행 클릭 시 하단 QoQ 차트·표 즉시 전환)</span></div>
+                  <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;line-height:1.5;">${esc(tm.subtitle || "")}</div>
+                </div>
+              </div>
+              <div class="sheet-scroll">
+                <table class="screener-table">
+                  <thead>
+                    <tr>
+                      <th class="col-left">구분 · 세부 채널 (공장/고객/국가)</th>
+                      <th>12M 누적 수출</th>
+                      <th>12M YoY</th>
+                      <th>최신월(${esc(latest.label || "")})</th>
+                      <th>QoQ 상관(r)</th>
+                      <th>QoQ 일치</th>
+                      <th>레벨 r</th>
+                      <th>미공시 선행(QoQ)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${modelRows
+                      .map((r) => {
+                        const ra = r.alignment || {};
+                        const rls = ra.leading_signal || null;
+                        const rReg = ra.regression || null;
+                        const isAct = activeCh && r.id === activeCh.id;
+                        const rowCls = [
+                          r.kind === "composite" ? "model-row-composite" : r.kind === "subtotal" ? "model-row-subtotal" : "",
+                          isAct ? "model-row-active" : "",
+                        ]
+                          .filter(Boolean)
+                          .join(" ");
+                        const pillCls =
+                          r.kind === "composite" ? "is-composite" : r.kind === "subtotal" ? "is-subtotal" : "";
+                        return `
+                        <tr class="${rowCls}" data-mchid="${esc(r.id)}" style="cursor:pointer;">
+                          <td class="col-left">
+                            <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+                              <span class="model-group-pill ${pillCls}">${esc(r.group || r.role_badge || "채널")}</span>
+                              <strong style="font-size:12.5px;">${esc(r.label)}</strong>
+                              <span style="font-size:10.5px;color:var(--text-muted);">HS ${esc(r.hs_code || "")}</span>
+                            </div>
+                            <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">${esc(r.detail || "")}</div>
+                          </td>
+                          <td style="font-weight:700;">
+                            <div>${C.fmtUsd(r.rec12_exp)}</div>
+                            ${
+                              r.share_of_model_pct !== null && r.share_of_model_pct !== undefined
+                                ? `<div style="font-size:10.5px;color:var(--text-muted);font-weight:500;">모델 비중 ${r.share_of_model_pct.toFixed(1)}%</div>`
+                                : ""
+                            }
+                          </td>
+                          <td>${fmtYoySpan(r.rec12_exp_yoy)}</td>
+                          <td>
+                            <div style="font-weight:700;">${C.fmtUsd(r.latest_exp)}</div>
+                            <div style="font-size:10.5px;color:var(--text-muted);">
+                              ${fmtYoySpan(r.latest_yoy)}${r.latest_cnt !== null && r.latest_cnt !== undefined ? ` · ${r.latest_cnt}건` : ""}
+                            </div>
+                          </td>
+                          <td style="font-weight:700;" class="${ra.qoq_corr_r !== null && ra.qoq_corr_r >= 0.45 ? "val-up" : ""}">
+                            ${ra.qoq_corr_r !== null && ra.qoq_corr_r !== undefined ? Number(ra.qoq_corr_r).toFixed(3) : "—"}
+                          </td>
+                          <td>${ra.qoq_total ? `<strong>${ra.qoq_match_count}/${ra.qoq_total}</strong> (${Number(ra.qoq_match_pct).toFixed(0)}%)` : "—"}</td>
+                          <td>
+                            <div style="font-weight:700;" class="${ra.pearson_r !== null && ra.pearson_r >= 0.7 ? "val-up" : ""}">
+                              ${ra.pearson_r !== null && ra.pearson_r !== undefined ? Number(ra.pearson_r).toFixed(2) : "—"}
+                            </div>
+                            ${rReg ? `<div style="font-size:10px;color:var(--accent);font-weight:700;">R² ${Number(rReg.r2).toFixed(2)}</div>` : ""}
+                          </td>
+                          <td>
+                            ${
+                              rls && rls.exp_qoq !== null && rls.exp_qoq !== undefined
+                                ? `<div>${fmtYoySpan(rls.exp_qoq)}</div><div style="font-size:10px;color:var(--text-muted);">${esc(rls.months_label || "")}</div>`
+                                : "—"
+                            }
+                          </td>
+                        </tr>`;
+                      })
+                      .join("")}
+                  </tbody>
+                </table>
+              </div>
+            </div>`
+          : ""
+      }
+
+      ${
         ep.export_type
           ? `<div class="export-profile-banner">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
@@ -2039,36 +2196,50 @@
 
       <div class="pf-kpi-row">
         <div class="pf-kpi-card">
-          <div class="pf-kpi-label">${esc(latest.label || "")} ${isRegMode ? esc(activeReg.label) : "전국"} 수출액</div>
+          <div class="pf-kpi-label">${esc(latest.label || "")} ${esc(activeLabel)} 수출액</div>
           <div class="pf-kpi-val">${C.fmtUsd(latest.exp_dlr)}</div>
-          <div class="pf-kpi-sub">전년 동월 대비 ${fmtYoySpan(latest.exp_yoy)}${isRegMode && latest.exp_cnt !== undefined ? ` · ${latest.exp_cnt}건` : ""}</div>
+          <div class="pf-kpi-sub">전년 동월 대비 ${fmtYoySpan(latest.exp_yoy)}${latest.exp_cnt !== null && latest.exp_cnt !== undefined ? ` · ${latest.exp_cnt}건` : ""}</div>
         </div>
-        <div class="pf-kpi-card">
-          <div class="pf-kpi-label">${esc(latest.label || "")} ${isRegMode ? esc(activeReg.label) : "전국"} 수입액</div>
-          <div class="pf-kpi-val">${C.fmtUsd(latest.imp_dlr)}</div>
-          <div class="pf-kpi-sub">전년 동월 대비 ${fmtYoySpan(latest.imp_yoy)}${isRegMode && latest.imp_cnt !== undefined ? ` · ${latest.imp_cnt}건` : ""}</div>
-        </div>
-        <div class="pf-kpi-card">
-          <div class="pf-kpi-label">${esc(latest.label || "")} 무역수지</div>
-          <div class="pf-kpi-val ${chgClass(latest.bal_dlr)}">${C.fmtUsd(latest.bal_dlr)}</div>
-          <div class="pf-kpi-sub">${latest.bal_dlr >= 0 ? "흑자" : "적자"}</div>
-        </div>
+        ${
+          isExportOnlyCh
+            ? `<div class="pf-kpi-card">
+                <div class="pf-kpi-label">채널 구분 · HS 코드</div>
+                <div class="pf-kpi-val" style="font-size:15px;">HS ${esc(activeCh.hs_code || "")}</div>
+                <div class="pf-kpi-sub">${esc(activeCh.group || "")} (${esc((activeCh.countries || []).join(", "))})</div>
+              </div>
+              <div class="pf-kpi-card">
+                <div class="pf-kpi-label">복합 모델 내 비중</div>
+                <div class="pf-kpi-val">${activeCh.share_of_model_pct !== null && activeCh.share_of_model_pct !== undefined ? `${activeCh.share_of_model_pct.toFixed(1)}%` : "단독 채널"}</div>
+                <div class="pf-kpi-sub">${esc(activeCh.role_badge || "국가별 분해")}</div>
+              </div>`
+            : `<div class="pf-kpi-card">
+                <div class="pf-kpi-label">${esc(latest.label || "")} ${esc(activeLabel)} 수입액</div>
+                <div class="pf-kpi-val">${C.fmtUsd(latest.imp_dlr)}</div>
+                <div class="pf-kpi-sub">전년 동월 대비 ${fmtYoySpan(latest.imp_yoy)}${latest.imp_cnt !== null && latest.imp_cnt !== undefined ? ` · ${latest.imp_cnt}건` : ""}</div>
+              </div>
+              <div class="pf-kpi-card">
+                <div class="pf-kpi-label">${esc(latest.label || "")} 무역수지</div>
+                <div class="pf-kpi-val ${chgClass(latest.bal_dlr)}">${C.fmtUsd(latest.bal_dlr)}</div>
+                <div class="pf-kpi-sub">${latest.bal_dlr >= 0 ? "흑자" : "적자"}</div>
+              </div>`
+        }
         <div class="pf-kpi-card">
           <div class="pf-kpi-label">최근 12개월 누적 수출</div>
           <div class="pf-kpi-val">${C.fmtUsd(rec12Exp)}</div>
           <div class="pf-kpi-sub">
             직전 12M 대비 ${fmtYoySpan(rec12ExpYoY)}
             ${isRegMode && activeReg.share_kr_12m_pct !== null && activeReg.share_kr_12m_pct !== undefined ? ` · <strong>전국 ${activeReg.share_kr_12m_pct}%</strong>` : ""}
+            ${isModelMode && activeCh.share_of_model_pct !== null && activeCh.share_of_model_pct !== undefined ? ` · <strong>모델 ${activeCh.share_of_model_pct.toFixed(1)}%</strong>` : ""}
           </div>
         </div>
       </div>
 
       <div class="b-card">
         <div class="b-card-head">
-          <div class="b-card-title">${isRegMode ? `🏭 ${esc(activeReg.label)} ` : "🇰🇷 전국 "}월간 수출 · 수입 추이 & 수출 YoY(%)</div>
+          <div class="b-card-title">${isModelMode ? `🔬 ${esc(activeCh.label)} ` : isRegMode ? `🏭 ${esc(activeReg.label)} ` : "🇰🇷 전국 "}월간 수출 추이 & YoY(%)</div>
           <div class="chart-legend">
             <span class="legend-item"><span class="legend-dot" style="background:#5b42f3"></span>수출액</span>
-            <span class="legend-item"><span class="legend-dot" style="background:#cbd5e1"></span>수입액</span>
+            ${isExportOnlyCh ? "" : `<span class="legend-item"><span class="legend-dot" style="background:#cbd5e1"></span>수입액</span>`}
             <span class="legend-item"><span class="legend-line" style="background:#e12d39"></span>수출 YoY(%, 우)</span>
           </div>
         </div>
@@ -2080,7 +2251,7 @@
           ? `<div class="b-card">
               <div class="b-card-head">
                 <div>
-                  <div class="b-card-title">📊 수출입동향 ↔ 분기 매출 QoQ 정합성 점검 <span class="b-card-unit">(직전분기 대비 QoQ 기준 · 최근 ${align.qoq_total || 0}개 분기 전환)</span></div>
+                  <div class="b-card-title">📊 ${esc(activeLabel)} ↔ 분기 매출 QoQ 정합성 점검 <span class="b-card-unit">(직전분기 대비 QoQ 기준 · 최근 ${align.qoq_total || 0}개 분기 전환)</span></div>
                   <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">
                     관세청 분기 수출 증감률(QoQ)과 OpenDART 실제 분기 매출 증감률(QoQ)의 동행성·방향 일치율
                   </div>
@@ -2093,11 +2264,32 @@
                   ${renderAlignGradeBadge(align.grade, align.qoq_corr_r, "QoQ r")}
                   ${
                     canJumpBest
-                      ? `<button type="button" class="primary-sm-btn" id="jumpBestAlignBtn" style="height:26px;font-size:11.5px;">🎯 최적 QoQ 기준 (${esc(ta.best_region_label)} HS ${esc(ta.best_hs_code)} · r=${ta.qoq_corr_r !== null && ta.qoq_corr_r !== undefined ? Number(ta.qoq_corr_r).toFixed(2) : "—"})</button>`
+                      ? `<button type="button" class="primary-sm-btn" id="jumpBestAlignBtn" style="height:26px;font-size:11.5px;">🎯 최적 기준 (${esc(ta.best_region_label)} · r=${ta.qoq_corr_r !== null && ta.qoq_corr_r !== undefined ? Number(ta.qoq_corr_r).toFixed(2) : "—"})</button>`
                       : ""
                   }
                 </div>
               </div>
+
+              ${
+                regFit
+                  ? `<div class="regression-callout">
+                      <div>
+                        <strong>📐 선형 회귀 선행 추정 모델:</strong>
+                        <span style="font-family:var(--font-mono);font-size:11.5px;margin-left:4px;">매출(억) = ${Number(regFit.slope).toFixed(3)} × 수출($M) ${regFit.intercept >= 0 ? "+" : ""} ${Number(regFit.intercept).toFixed(1)}</span>
+                        <span style="color:var(--text-muted);margin-left:6px;">(R² = <strong>${Number(regFit.r2).toFixed(3)}</strong> · 평균오차 MAPE <strong>${regFit.mape_pct}%</strong>)</span>
+                      </div>
+                      ${
+                        regFit.est_rev_eok !== null && regFit.est_rev_eok !== undefined
+                          ? `<div>
+                              <span style="color:var(--text-sec);font-size:11.5px;">${esc(leadSig?.period || "")} 월평균 환산($${regFit.est_q_exp_musd}M) 추정 매출:</span>
+                              <strong style="font-size:13.5px;color:var(--accent);margin-left:4px;">${Number(regFit.est_rev_eok).toLocaleString("ko-KR")}억</strong>
+                              ${regFit.est_rev_qoq !== null && regFit.est_rev_qoq !== undefined ? ` <span style="font-size:11.5px;">(QoQ ${fmtYoySpan(regFit.est_rev_qoq)})</span>` : ""}
+                            </div>`
+                          : ""
+                      }
+                    </div>`
+                  : ""
+              }
 
               <div class="pf-kpi-row" style="margin-bottom:12px;">
                 <div class="pf-kpi-card">
@@ -2160,8 +2352,14 @@
                         </td>
                         <td style="font-weight:700;">${C.fmtUsd(r.exp_dlr)}</td>
                         <td>${fmtYoySpan(r.exp_qoq)}</td>
-                        <td style="font-weight:700;">${r.is_partial ? `<span style="color:var(--accent);font-size:11.5px;">실적 미공시 (선행)</span>` : fmtTM(r.revenue)}</td>
-                        <td>${r.is_partial ? "—" : fmtYoySpan(r.rev_qoq)}</td>
+                        <td style="font-weight:700;">${
+                          r.is_partial
+                            ? regFit && regFit.est_rev_eok
+                              ? `<span style="color:var(--accent);font-size:11.5px;">추정 ${Number(regFit.est_rev_eok).toLocaleString("ko-KR")}억 (회귀)</span>`
+                              : `<span style="color:var(--accent);font-size:11.5px;">실적 미공시 (선행)</span>`
+                            : fmtTM(r.revenue)
+                        }</td>
+                        <td>${r.is_partial ? (regFit && regFit.est_rev_qoq !== null ? fmtYoySpan(regFit.est_rev_qoq) : "—") : fmtYoySpan(r.rev_qoq)}</td>
                         <td>${r.is_partial ? `<span class="align-badge align-badge-mid">선행 QoQ</span>` : fmtMatchBadge(r.qoq_match)}</td>
                       </tr>
                     `
@@ -2221,7 +2419,7 @@
       }
 
       ${
-        !isRegMode && countries.length
+        !isModelMode && !isRegMode && countries.length
           ? `<div class="b-card">
               <div class="b-card-head">
                 <div class="b-card-title">주요 수출국 비중 & 증감률 <span class="b-card-unit">(전국 최근 12개월 누적 기준)</span></div>
@@ -2265,7 +2463,7 @@
 
       <div class="b-card">
         <div class="b-card-head">
-          <div class="b-card-title">월별 상세 수출입 표 <span class="b-card-unit">(${isRegMode ? "USD · 수출 건수 · 전국 비중" : "USD · 단가 $/kg"})</span></div>
+          <div class="b-card-title">월별 상세 수출입 표 <span class="b-card-unit">(${esc(activeLabel)} · ${hasExpCnt ? "USD · 수출 건수" : isRegMode ? "USD · 수출 건수 · 전국 비중" : isExportOnlyCh ? "국가별 수출 USD" : "USD · 단가 $/kg"})</span></div>
         </div>
         <div class="sheet-scroll">
           <table class="screener-table">
@@ -2274,10 +2472,9 @@
                 <th class="col-left">연월</th>
                 <th>수출액</th>
                 <th>수출 YoY</th>
-                <th>수입액</th>
-                <th>수입 YoY</th>
-                <th>무역수지</th>
-                ${isRegMode ? `<th>수출 건수</th><th>전국 비중</th>` : `<th>수출단가($/kg)</th>`}
+                ${isExportOnlyCh ? "" : `<th>수입액</th><th>무역수지</th>`}
+                ${hasExpCnt ? `<th>수출 건수</th>` : ""}
+                ${isRegMode ? `<th>전국 비중</th>` : !isModelMode ? `<th>수출단가($/kg)</th>` : ""}
               </tr>
             </thead>
             <tbody>
@@ -2290,13 +2487,14 @@
                   <td class="col-left" style="font-weight:700;">${esc(m.label)}</td>
                   <td style="font-weight:700;">${C.fmtUsd(m.exp_dlr)}</td>
                   <td>${fmtYoySpan(m.exp_yoy)}</td>
-                  <td>${C.fmtUsd(m.imp_dlr)}</td>
-                  <td>${fmtYoySpan(m.imp_yoy)}</td>
-                  <td class="${chgClass(m.bal_dlr)}">${C.fmtUsd(m.bal_dlr)}</td>
+                  ${isExportOnlyCh ? "" : `<td>${C.fmtUsd(m.imp_dlr)}</td><td class="${chgClass(m.bal_dlr)}">${C.fmtUsd(m.bal_dlr)}</td>`}
+                  ${hasExpCnt ? `<td>${(m.exp_cnt ?? 0).toLocaleString("ko-KR")}건</td>` : ""}
                   ${
                     isRegMode
-                      ? `<td>${(m.exp_cnt ?? 0).toLocaleString("ko-KR")}건</td><td>${m.share_kr_pct !== null && m.share_kr_pct !== undefined ? `${m.share_kr_pct.toFixed(2)}%` : "—"}</td>`
-                      : `<td>${m.unit_price !== null && m.unit_price !== undefined ? `$${m.unit_price.toFixed(1)}` : "—"}</td>`
+                      ? `<td>${m.share_kr_pct !== null && m.share_kr_pct !== undefined ? `${m.share_kr_pct.toFixed(2)}%` : "—"}</td>`
+                      : !isModelMode
+                        ? `<td>${m.unit_price !== null && m.unit_price !== undefined ? `$${m.unit_price.toFixed(1)}` : "—"}</td>`
+                        : ""
                   }
                 </tr>
               `
@@ -2307,7 +2505,7 @@
         </div>
       </div>
 
-      ${factoryNote ? `<div class="trade-note-box">🏭 <strong>공장 소재지 분류 근거:</strong> ${esc(factoryNote)}</div>` : ""}
+      ${factoryNote ? `<div class="trade-note-box">🏭 <strong>공장·거점 분류 근거:</strong> ${esc(factoryNote)}</div>` : ""}
       ${note ? `<div class="trade-note-box">ℹ️ ${esc(note)}</div>` : ""}
     `;
 
@@ -2315,7 +2513,7 @@
       data: mVis,
       bars: [
         { key: "exp_dlr", label: "수출액", color: "#5b42f3", axis: "left", kind: "usd" },
-        { key: "imp_dlr", label: "수입액", color: "#cbd5e1", axis: "left", kind: "usd" },
+        ...(isExportOnlyCh ? [] : [{ key: "imp_dlr", label: "수입액", color: "#cbd5e1", axis: "left", kind: "usd" }]),
       ],
       lines: [{ key: "exp_yoy", label: "수출 YoY(%, 우)", color: "#e12d39", axis: "right", kind: "pct" }],
       leftKind: "usd",
@@ -2342,6 +2540,13 @@
       }
     }
 
+    canvas.querySelectorAll("[data-mchid]").forEach((tr) => {
+      tr.addEventListener("click", () => {
+        selectedModelChannelId = tr.dataset.mchid;
+        renderTradeTab(canvas, comp);
+      });
+    });
+
     canvas.querySelectorAll("[data-tamode]").forEach((b) => {
       b.addEventListener("click", () => {
         tradeAlignChartMode = b.dataset.tamode;
@@ -2350,9 +2555,14 @@
     });
 
     $("jumpBestAlignBtn")?.addEventListener("click", () => {
-      selectedHsCode = ta.best_hs_code;
-      tradeScope = ta.best_scope || "national";
-      selectedRegionLabel = ta.best_scope === "regional" ? ta.best_region_label || "" : "";
+      if (ta.best_scope === "model" && ta.best_channel_id) {
+        tradeScope = "model";
+        selectedModelChannelId = ta.best_channel_id;
+      } else {
+        selectedHsCode = ta.best_hs_code;
+        tradeScope = ta.best_scope || "national";
+        selectedRegionLabel = ta.best_scope === "regional" ? ta.best_region_label || "" : "";
+      }
       renderTradeTab(canvas, comp);
     });
 
@@ -3517,16 +3727,17 @@
       const ta = comp?.trade_audit || {};
       const ep = ta.export_profile || sp.export_profile || {};
       const ls = ta.leading_signal || null;
+      const reg = ta.regression || null;
       const isOk = ta.status === "ok";
       const statusBadge =
         ta.status === "ok"
-          ? `<span class="align-badge align-badge-high">✓ 정상 (${ta.months_count || 24}M)</span>`
+          ? `<span class="align-badge align-badge-high">✓ ${ta.channel_count ? `${ta.channel_count}채널` : "정상"} (${ta.months_count || 24}M)</span>`
           : ta.status === "non_trade"
             ? `<span class="align-badge align-badge-ref">비대상</span>`
             : `<span class="align-badge align-badge-ref">점검필요</span>`;
 
       return `
-        <tr data-auditcode="${esc(code)}" data-audiths="${esc(ta.best_hs_code || "")}" data-auditscope="${esc(ta.best_scope || "national")}" data-auditreg="${esc(ta.best_region_label || "")}" style="cursor:pointer;">
+        <tr data-auditcode="${esc(code)}" data-audiths="${esc(ta.best_hs_code || "")}" data-auditscope="${esc(ta.best_scope || "national")}" data-auditreg="${esc(ta.best_region_label || "")}" data-auditch="${esc(ta.best_channel_id || "")}" style="cursor:pointer;">
           <td class="col-left" style="font-weight:700;">
             ${esc(comp.company.name)} <span style="font-size:11px;color:var(--text-muted);font-weight:500;">${esc(code)}</span>
           </td>
@@ -3539,15 +3750,19 @@
           <td class="col-left">
             ${
               isOk
-                ? `<strong>HS ${esc(ta.best_hs_code)}</strong> <span style="font-size:11px;color:var(--text-muted);">(${esc(ta.best_region_label)})</span>`
+                ? `<div><strong>${esc(ta.best_region_label || "전국")}</strong></div>
+                   <div style="font-size:10.5px;color:var(--text-muted);">HS ${esc(ta.best_hs_code)}${ta.channel_count ? ` · 총 ${ta.channel_count}개 세부 채널 분해` : ""}</div>`
                 : `<span style="font-size:11.5px;color:var(--text-muted);">${esc(ep.export_type_label || "—")}</span>`
             }
           </td>
           <td style="font-weight:700;" class="${ta.qoq_corr_r >= 0.45 ? "val-up" : ""}">
             ${ta.qoq_corr_r !== null && ta.qoq_corr_r !== undefined ? Number(ta.qoq_corr_r).toFixed(3) : "—"}
           </td>
-          <td style="font-weight:700;" class="${ta.pearson_r >= 0.5 ? "val-up" : ""}">
-            ${ta.pearson_r !== null && ta.pearson_r !== undefined ? Number(ta.pearson_r).toFixed(3) : "—"}
+          <td>
+            <div style="font-weight:700;" class="${ta.pearson_r >= 0.5 ? "val-up" : ""}">
+              ${ta.pearson_r !== null && ta.pearson_r !== undefined ? Number(ta.pearson_r).toFixed(3) : "—"}
+            </div>
+            ${reg ? `<div style="font-size:10px;color:var(--accent);font-weight:700;">R² ${Number(reg.r2).toFixed(2)}</div>` : ""}
           </td>
           <td>${ta.qoq_total ? `<strong>${ta.qoq_match_count}/${ta.qoq_total}</strong> (${Number(ta.qoq_match_pct).toFixed(0)}%)` : "—"}</td>
           <td>${isOk ? renderAlignGradeBadge(ta.grade, null) : "—"}</td>
@@ -3555,7 +3770,8 @@
           <td>
             ${
               ls && ls.exp_qoq !== null && ls.exp_qoq !== undefined
-                ? `${fmtPctCell(ls.exp_qoq)} <span style="font-size:10.5px;color:var(--text-muted);">(${esc(ls.months_label)} 월평균)</span>`
+                ? `<div>${fmtPctCell(ls.exp_qoq)} <span style="font-size:10.5px;color:var(--text-muted);">(${esc(ls.months_label)})</span></div>
+                   ${reg && reg.est_rev_eok ? `<div style="font-size:10.5px;color:var(--accent);font-weight:700;">회귀 추정 ${Number(reg.est_rev_eok).toLocaleString("ko-KR")}억</div>` : ""}`
                 : "—"
             }
           </td>
@@ -3566,9 +3782,9 @@
     box.innerHTML = `
       <div class="b-card-head" style="padding:12px 14px;border-bottom:1px solid var(--border-soft);margin-bottom:0;">
         <div>
-          <div class="b-card-title">🌐 관심기업 수출입동향 반영 점검 & 분기 매출 QoQ 정합성 시트</div>
+          <div class="b-card-title">🌐 관심기업 수출입동향 세부 분해 점검 & 분기 매출 QoQ 정합성 시트</div>
           <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">
-            DART 공식 수출 비중, 관세청 HS·공장 지역 수집 상태, 직전분기 대비(QoQ) 증감률 상관계수·방향 일치율 및 미공시 분기 QoQ 선행 시그널을 한눈에 점검합니다. (행 클릭 시 수출입동향 탭 이동)
+            기업별 공장·고객사·수출국 단위로 쪼갠 세부 채널 분해 상태, 직전분기 대비(QoQ) 상관계수·방향 일치율 및 미공시 분기 선행 시그널을 점검합니다. (행 클릭 시 세부 분해 탭 이동)
           </div>
         </div>
       </div>
@@ -3579,8 +3795,8 @@
               <th class="col-left">기업명</th>
               <th class="col-left">업종</th>
               <th class="col-left">DART 수출 비중</th>
-              <th>수집 상태</th>
-              <th class="col-left">최적 정합 HS · 기준</th>
+              <th>분해 · 수집</th>
+              <th class="col-left">최적 분해 모델 · 기준</th>
               <th>QoQ 상관(r)</th>
               <th>레벨 상관(r)</th>
               <th>QoQ 방향 일치</th>
@@ -3601,7 +3817,8 @@
         const cd = tr.dataset.auditcode;
         activeTab = "trade";
         selectedHsCode = tr.dataset.audiths || "";
-        tradeScope = tr.dataset.auditscope || "national";
+        tradeScope = tr.dataset.auditscope || "model";
+        selectedModelChannelId = tr.dataset.auditch || "";
         selectedRegionLabel = tr.dataset.auditscope === "regional" ? tr.dataset.auditreg || "" : "";
         selectCompany(cd, true);
       });
