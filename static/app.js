@@ -109,6 +109,7 @@
   let tradeScope = "regional"; // regional | national
   let selectedRegionLabel = "";
   let tradeRangeMonths = 24; // 12 | 24
+  let tradeAlignChartMode = "qoq"; // qoq | amount
   let activeTab = "summary";
   let activeSubTab = "";
   let aggMode = "ttm"; // ttm | q | y
@@ -1819,8 +1820,8 @@
       const cardData = reg0 ? (reg0.monthly || []).slice(-12) : (td0.monthly || []).slice(-12);
       const cardAlign = reg0 ? reg0.alignment || {} : td0.alignment || {};
       const alignTag =
-        cardAlign.pearson_r !== null && cardAlign.pearson_r !== undefined
-          ? ` · 매출 상관 r=${Number(cardAlign.pearson_r).toFixed(2)}${cardAlign.yoy_total ? ` (YoY ${cardAlign.yoy_match_count}/${cardAlign.yoy_total})` : ""}`
+        cardAlign.qoq_corr_r !== null && cardAlign.qoq_corr_r !== undefined
+          ? ` · QoQ 상관 r=${Number(cardAlign.qoq_corr_r).toFixed(2)}${cardAlign.qoq_total ? ` (QoQ ${cardAlign.qoq_match_count}/${cardAlign.qoq_total})` : ""}`
           : "";
       const cardHeadTitle = $("sumChartTrade").closest(".b-card")?.querySelector(".b-card-title");
       if (cardHeadTitle) {
@@ -1861,7 +1862,7 @@
     return "—";
   }
 
-  function renderAlignGradeBadge(grade, rVal) {
+  function renderAlignGradeBadge(grade, rVal, rPrefix = "QoQ r") {
     if (!grade) return `<span class="align-badge align-badge-ref">—</span>`;
     const cls =
       grade === "높음"
@@ -1869,11 +1870,11 @@
         : grade === "보통"
           ? "align-badge-mid"
           : "align-badge-ref";
-    const rTxt = rVal !== null && rVal !== undefined ? ` · r=${Number(rVal).toFixed(2)}` : "";
-    return `<span class="align-badge ${cls}">정합성 ${esc(grade)}${rTxt}</span>`;
+    const rTxt = rVal !== null && rVal !== undefined ? ` · ${rPrefix}=${Number(rVal).toFixed(2)}` : "";
+    return `<span class="align-badge ${cls}">QoQ 정합성 ${esc(grade)}${rTxt}</span>`;
   }
 
-  /* ---- TAB 4.5: 수출입동향 (Factory-Region Sigungu + National Korea Customs Service + Revenue Alignment) ---- */
+  /* ---- TAB 4.5: 수출입동향 (Factory-Region Sigungu + National Korea Customs Service + QoQ Revenue Alignment) ---- */
   function renderTradeTab(canvas, comp) {
     const tradeList = comp.trade_data || [];
     const sp = comp.sector_profile || {};
@@ -1945,9 +1946,12 @@
     const canJumpBest =
       Boolean(ta.best_hs_code) &&
       !isViewingBest &&
-      ta.pearson_r !== null &&
-      ta.pearson_r !== undefined &&
-      (align.pearson_r === null || align.pearson_r === undefined || ta.pearson_r > align.pearson_r + 0.05);
+      ((ta.qoq_corr_r !== null &&
+        ta.qoq_corr_r !== undefined &&
+        (align.qoq_corr_r === null || align.qoq_corr_r === undefined || ta.qoq_corr_r > align.qoq_corr_r + 0.05)) ||
+        (ta.qoq_match_pct !== null &&
+          ta.qoq_match_pct !== undefined &&
+          (align.qoq_match_pct === null || ta.qoq_match_pct > align.qoq_match_pct + 5)));
 
     const fmtYoySpan = (v) => {
       if (v === null || v === undefined || Number.isNaN(v)) return `<span class="val-flat">—</span>`;
@@ -2026,7 +2030,7 @@
                   <span class="kpi-strip-badge" style="color:var(--accent);border-color:var(--accent);">${esc(ep.export_type_label || "")}</span>
                   <span>수출 비중 <strong>${esc(fmtExportShareText(ep))}</strong></span>
                 </div>
-                ${renderAlignGradeBadge(align.grade, align.pearson_r)}
+                ${renderAlignGradeBadge(align.grade, align.qoq_corr_r, "QoQ r")}
               </div>
               <div style="font-size:11.5px;color:var(--text-sec);">${esc(ep.basis || "")}${ep.note ? ` — ${esc(ep.note)}` : ""}</div>
             </div>`
@@ -2076,16 +2080,20 @@
           ? `<div class="b-card">
               <div class="b-card-head">
                 <div>
-                  <div class="b-card-title">📊 수출입동향 ↔ 분기 매출 실적 정합성 점검 <span class="b-card-unit">(관세청 분기 합계 USD vs OpenDART 분기 매출 KRW)</span></div>
+                  <div class="b-card-title">📊 수출입동향 ↔ 분기 매출 QoQ 정합성 점검 <span class="b-card-unit">(직전분기 대비 QoQ 기준 · 최근 ${align.qoq_total || 0}개 분기 전환)</span></div>
                   <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">
-                    최근 ${align.quarters_count || 0}개 완결 분기 기준 동행·1개월 선행 상관계수 및 방향성 일치율
+                    관세청 분기 수출 증감률(QoQ)과 OpenDART 실제 분기 매출 증감률(QoQ)의 동행성·방향 일치율
                   </div>
                 </div>
                 <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-                  ${renderAlignGradeBadge(align.grade, align.pearson_r)}
+                  <div class="seg-group" id="tradeAlignModeBtns">
+                    <button type="button" class="seg-btn ${tradeAlignChartMode === "qoq" ? "active" : ""}" data-tamode="qoq">QoQ 증감률(%)</button>
+                    <button type="button" class="seg-btn ${tradeAlignChartMode === "amount" ? "active" : ""}" data-tamode="amount">분기 금액</button>
+                  </div>
+                  ${renderAlignGradeBadge(align.grade, align.qoq_corr_r, "QoQ r")}
                   ${
                     canJumpBest
-                      ? `<button type="button" class="primary-sm-btn" id="jumpBestAlignBtn" style="height:26px;font-size:11.5px;">🎯 최적 정합 기준 (${esc(ta.best_region_label)} HS ${esc(ta.best_hs_code)} · r=${Number(ta.pearson_r).toFixed(2)})</button>`
+                      ? `<button type="button" class="primary-sm-btn" id="jumpBestAlignBtn" style="height:26px;font-size:11.5px;">🎯 최적 QoQ 기준 (${esc(ta.best_region_label)} HS ${esc(ta.best_hs_code)} · r=${ta.qoq_corr_r !== null && ta.qoq_corr_r !== undefined ? Number(ta.qoq_corr_r).toFixed(2) : "—"})</button>`
                       : ""
                   }
                 </div>
@@ -2093,21 +2101,21 @@
 
               <div class="pf-kpi-row" style="margin-bottom:12px;">
                 <div class="pf-kpi-card">
-                  <div class="pf-kpi-label">분기 매출 상관계수 (동행 r)</div>
-                  <div class="pf-kpi-val ${align.pearson_r !== null && align.pearson_r >= 0.5 ? "val-up" : ""}">
-                    ${align.pearson_r !== null && align.pearson_r !== undefined ? Number(align.pearson_r).toFixed(3) : "—"}
+                  <div class="pf-kpi-label">QoQ 증감률 상관계수 (r)</div>
+                  <div class="pf-kpi-val ${align.qoq_corr_r !== null && align.qoq_corr_r >= 0.45 ? "val-up" : ""}">
+                    ${align.qoq_corr_r !== null && align.qoq_corr_r !== undefined ? Number(align.qoq_corr_r).toFixed(3) : "—"}
                   </div>
                   <div class="pf-kpi-sub">
-                    1개월 선행 상관 r = <strong>${align.pearson_r_lead1 !== null && align.pearson_r_lead1 !== undefined ? Number(align.pearson_r_lead1).toFixed(3) : "—"}</strong>
+                    레벨 r = <strong>${align.pearson_r !== null && align.pearson_r !== undefined ? Number(align.pearson_r).toFixed(2) : "—"}</strong> · 1M선행 r = <strong>${align.pearson_r_lead1 !== null && align.pearson_r_lead1 !== undefined ? Number(align.pearson_r_lead1).toFixed(2) : "—"}</strong>
                   </div>
                 </div>
                 <div class="pf-kpi-card">
-                  <div class="pf-kpi-label">전년동기(YoY) 방향 일치율</div>
-                  <div class="pf-kpi-val ${align.yoy_match_pct >= 66 ? "val-up" : ""}">
-                    ${align.yoy_total ? `${align.yoy_match_count}/${align.yoy_total} (${Number(align.yoy_match_pct).toFixed(0)}%)` : "—"}
+                  <div class="pf-kpi-label">직전분기(QoQ) 방향 일치율</div>
+                  <div class="pf-kpi-val ${align.qoq_match_pct >= 66 ? "val-up" : ""}">
+                    ${align.qoq_total ? `${align.qoq_match_count}/${align.qoq_total} (${Number(align.qoq_match_pct).toFixed(0)}%)` : "—"}
                   </div>
                   <div class="pf-kpi-sub">
-                    전분기대비(QoQ) 일치 ${align.qoq_total ? `${align.qoq_match_count}/${align.qoq_total} (${Number(align.qoq_match_pct).toFixed(0)}%)` : "—"}
+                    최근 ${align.quarters_count || 0}개 완결 분기 (${align.qoq_total || 0}회 전환)
                   </div>
                 </div>
                 <div class="pf-kpi-card">
@@ -2116,12 +2124,12 @@
                   <div class="pf-kpi-sub">${esc(ep.export_type_label || "일반 제조")}</div>
                 </div>
                 <div class="pf-kpi-card">
-                  <div class="pf-kpi-label">미공시 분기 선행 시그널</div>
+                  <div class="pf-kpi-label">미공시 분기 선행 (QoQ)</div>
                   <div class="pf-kpi-val">
-                    ${leadSig ? fmtYoySpan(leadSig.exp_yoy) : "—"}
+                    ${leadSig ? fmtYoySpan(leadSig.exp_qoq) : "—"}
                   </div>
                   <div class="pf-kpi-sub">
-                    ${leadSig ? `${esc(leadSig.period)} · ${esc(leadSig.months_label)} 누적 ${C.fmtUsd(leadSig.exp_dlr)}` : "최신 분기 공시 완료"}
+                    ${leadSig ? `${esc(leadSig.period)} ${esc(leadSig.months_label)} 월평균 vs ${esc(leadSig.prev_q_period || "직전분기")}` : "최신 분기 공시 완료"}
                   </div>
                 </div>
               </div>
@@ -2134,11 +2142,10 @@
                     <tr>
                       <th class="col-left">분기</th>
                       <th>관세청 분기 수출(USD)</th>
-                      <th>수출 YoY</th>
+                      <th>수출 QoQ</th>
                       <th>실제 분기 매출(DART)</th>
-                      <th>매출 YoY</th>
-                      <th>YoY 방향</th>
-                      <th>QoQ 방향</th>
+                      <th>매출 QoQ</th>
+                      <th>QoQ 방향 일치</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -2149,14 +2156,13 @@
                         (r) => `
                       <tr ${r.is_partial ? `style="background:var(--bg-active-pill);"` : ""}>
                         <td class="col-left" style="font-weight:700;">
-                          ${esc(r.period)}${r.is_partial ? ` <span class="feed-badge cat-trade">${esc(r.months_label || "잠정")}</span>` : ""}
+                          ${esc(r.period)}${r.is_partial ? ` <span class="feed-badge cat-trade">${esc(r.months_label || "잠정")} · 월평균</span>` : ""}
                         </td>
                         <td style="font-weight:700;">${C.fmtUsd(r.exp_dlr)}</td>
-                        <td>${fmtYoySpan(r.exp_yoy)}</td>
+                        <td>${fmtYoySpan(r.exp_qoq)}</td>
                         <td style="font-weight:700;">${r.is_partial ? `<span style="color:var(--accent);font-size:11.5px;">실적 미공시 (선행)</span>` : fmtTM(r.revenue)}</td>
-                        <td>${r.is_partial ? "—" : fmtYoySpan(r.rev_yoy)}</td>
-                        <td>${r.is_partial ? `<span class="align-badge align-badge-mid">선행지표</span>` : fmtMatchBadge(r.yoy_match)}</td>
-                        <td>${r.is_partial ? "—" : fmtMatchBadge(r.qoq_match)}</td>
+                        <td>${r.is_partial ? "—" : fmtYoySpan(r.rev_qoq)}</td>
+                        <td>${r.is_partial ? `<span class="align-badge align-badge-mid">선행 QoQ</span>` : fmtMatchBadge(r.qoq_match)}</td>
                       </tr>
                     `
                       )
@@ -2182,8 +2188,8 @@
                       <th class="col-left">구분(DART)</th>
                       <th>12개월 누적 수출</th>
                       <th class="col-left">전국 비중</th>
-                      <th>12M YoY</th>
-                      <th>매출 상관(r)</th>
+                      <th>QoQ 상관(r)</th>
+                      <th>QoQ 일치</th>
                       <th>최근월(${esc(latest.label || "")}) 수출</th>
                     </tr>
                   </thead>
@@ -2201,8 +2207,8 @@
                             <span class="share-bar-track"><span class="share-bar-fill" style="width:${Math.min(100, (r.share_kr_12m_pct || 0) * 5)}%;"></span></span>
                             <strong>${r.share_kr_12m_pct ?? 0}%</strong>
                           </td>
-                          <td>${fmtYoySpan(r.rec12_exp_yoy)}</td>
-                          <td>${ra.pearson_r !== null && ra.pearson_r !== undefined ? Number(ra.pearson_r).toFixed(2) : "—"}</td>
+                          <td>${ra.qoq_corr_r !== null && ra.qoq_corr_r !== undefined ? Number(ra.qoq_corr_r).toFixed(2) : "—"}</td>
+                          <td>${ra.qoq_total ? `${ra.qoq_match_count}/${ra.qoq_total}` : "—"}</td>
                           <td>${C.fmtUsd(rLat.exp_dlr)}</td>
                         </tr>`;
                       })
@@ -2317,14 +2323,31 @@
     });
 
     if (alignRows.length && $("tradeAlignChart")) {
-      C.renderComboChart($("tradeAlignChart"), {
-        data: alignRows,
-        bars: [{ key: "exp_dlr", label: "관세청 분기 수출(USD, 좌)", color: "#93c5fd", axis: "left", kind: "usd" }],
-        lines: [{ key: "revenue", label: "실제 분기 매출(원, 우)", color: "#e12d39", axis: "right", kind: "money", width: 2.4 }],
-        leftKind: "usd",
-        rightKind: "money",
-      });
+      if (tradeAlignChartMode === "qoq") {
+        const qoqSeries = alignRows.filter((r) => r.exp_qoq !== null && r.exp_qoq !== undefined);
+        C.renderComboChart($("tradeAlignChart"), {
+          data: qoqSeries,
+          bars: [{ key: "exp_qoq", label: "관세청 수출 QoQ(%)", color: "#6898f3", axis: "left", kind: "pct", colorBySign: true }],
+          lines: [{ key: "rev_qoq", label: "실제 매출 QoQ(%)", color: "#e12d39", axis: "left", kind: "pct", width: 2.4 }],
+          leftKind: "pct",
+        });
+      } else {
+        C.renderComboChart($("tradeAlignChart"), {
+          data: alignRows,
+          bars: [{ key: "exp_dlr", label: "관세청 분기 수출(USD, 좌)", color: "#93c5fd", axis: "left", kind: "usd" }],
+          lines: [{ key: "revenue", label: "실제 분기 매출(원, 우)", color: "#e12d39", axis: "right", kind: "money", width: 2.4 }],
+          leftKind: "usd",
+          rightKind: "money",
+        });
+      }
     }
+
+    canvas.querySelectorAll("[data-tamode]").forEach((b) => {
+      b.addEventListener("click", () => {
+        tradeAlignChartMode = b.dataset.tamode;
+        renderTradeTab(canvas, comp);
+      });
+    });
 
     $("jumpBestAlignBtn")?.addEventListener("click", () => {
       selectedHsCode = ta.best_hs_code;
@@ -3482,7 +3505,7 @@
     const box = $("watchTradeAuditSection");
     if (!box) return;
     const codes = getOrderedCodes();
-    const fmtYoyCell = (v) => {
+    const fmtPctCell = (v) => {
       if (v === null || v === undefined || Number.isNaN(v)) return `<span class="val-flat">—</span>`;
       const arrow = v > 0 ? "▲" : v < 0 ? "▼" : "";
       return `<span class="${chgClass(v)}" style="font-weight:700;">${arrow} ${Math.abs(v).toFixed(1)}%</span>`;
@@ -3520,19 +3543,19 @@
                 : `<span style="font-size:11.5px;color:var(--text-muted);">${esc(ep.export_type_label || "—")}</span>`
             }
           </td>
+          <td style="font-weight:700;" class="${ta.qoq_corr_r >= 0.45 ? "val-up" : ""}">
+            ${ta.qoq_corr_r !== null && ta.qoq_corr_r !== undefined ? Number(ta.qoq_corr_r).toFixed(3) : "—"}
+          </td>
           <td style="font-weight:700;" class="${ta.pearson_r >= 0.5 ? "val-up" : ""}">
             ${ta.pearson_r !== null && ta.pearson_r !== undefined ? Number(ta.pearson_r).toFixed(3) : "—"}
           </td>
-          <td style="font-weight:700;" class="${ta.pearson_r_lead1 >= 0.5 ? "val-up" : ""}">
-            ${ta.pearson_r_lead1 !== null && ta.pearson_r_lead1 !== undefined ? Number(ta.pearson_r_lead1).toFixed(3) : "—"}
-          </td>
-          <td>${ta.yoy_total ? `<strong>${ta.yoy_match_count}/${ta.yoy_total}</strong> (${Number(ta.yoy_match_pct).toFixed(0)}%)` : "—"}</td>
+          <td>${ta.qoq_total ? `<strong>${ta.qoq_match_count}/${ta.qoq_total}</strong> (${Number(ta.qoq_match_pct).toFixed(0)}%)` : "—"}</td>
           <td>${isOk ? renderAlignGradeBadge(ta.grade, null) : "—"}</td>
-          <td>${fmtYoyCell(ta.rec12_exp_yoy)}</td>
+          <td>${fmtPctCell(ta.rec12_exp_yoy)}</td>
           <td>
             ${
-              ls
-                ? `${fmtYoyCell(ls.exp_yoy)} <span style="font-size:10.5px;color:var(--text-muted);">(${esc(ls.months_label)})</span>`
+              ls && ls.exp_qoq !== null && ls.exp_qoq !== undefined
+                ? `${fmtPctCell(ls.exp_qoq)} <span style="font-size:10.5px;color:var(--text-muted);">(${esc(ls.months_label)} 월평균)</span>`
                 : "—"
             }
           </td>
@@ -3543,9 +3566,9 @@
     box.innerHTML = `
       <div class="b-card-head" style="padding:12px 14px;border-bottom:1px solid var(--border-soft);margin-bottom:0;">
         <div>
-          <div class="b-card-title">🌐 관심기업 수출입동향 반영 점검 & 매출 정합성 시트</div>
+          <div class="b-card-title">🌐 관심기업 수출입동향 반영 점검 & 분기 매출 QoQ 정합성 시트</div>
           <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">
-            DART 공식 수출 비중, 관세청 HS·공장 지역 수집 상태, 분기 매출 상관계수(동행·1M 선행) 및 미공시 분기 선행 시그널을 한눈에 점검합니다. (행 클릭 시 수출입동향 탭 이동)
+            DART 공식 수출 비중, 관세청 HS·공장 지역 수집 상태, 직전분기 대비(QoQ) 증감률 상관계수·방향 일치율 및 미공시 분기 QoQ 선행 시그널을 한눈에 점검합니다. (행 클릭 시 수출입동향 탭 이동)
           </div>
         </div>
       </div>
@@ -3558,12 +3581,12 @@
               <th class="col-left">DART 수출 비중</th>
               <th>수집 상태</th>
               <th class="col-left">최적 정합 HS · 기준</th>
-              <th>동행 상관(r)</th>
-              <th>1M 선행(r)</th>
-              <th>YoY 방향 일치</th>
-              <th>정합성</th>
+              <th>QoQ 상관(r)</th>
+              <th>레벨 상관(r)</th>
+              <th>QoQ 방향 일치</th>
+              <th>QoQ 정합성</th>
               <th>12M 수출 YoY</th>
-              <th>미공시 분기 선행</th>
+              <th>미공시 분기 선행 (QoQ)</th>
             </tr>
           </thead>
           <tbody>

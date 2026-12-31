@@ -946,7 +946,7 @@ def compute_trade_revenue_alignment(
             }
         )
 
-    # 미공시 최신 분기 (예: 2026Q4 10~11월 2개월 잠정) 선행 시그널 계산
+    # 미공시 최신 분기 (예: 2026Q4 10~11월 2개월 잠정) 선행 시그널 계산 (직전 분기 월평균 대비 QoQ 기준)
     leading_signal: dict[str, Any] | None = None
     last_reported_p = matched_qs[-1] if matched_qs else (max(q_rev.keys()) if q_rev else "")
     future_qs = sorted(p for p in q_months if p > last_reported_p)
@@ -961,6 +961,13 @@ def compute_trade_revenue_alignment(
             else None
         )
         f_yoy = _yoy(f_exp, prev_exp) if prev_exp is not None else None
+        # 직전 완결 분기 월평균 대비 당분기 잠정 월평균 QoQ (%)
+        prev_q_exp = full_q_exp.get(last_reported_p) if last_reported_p else None
+        f_qoq: float | None = None
+        if prev_q_exp and prev_q_exp > 0 and fmlist:
+            cur_m_avg = f_exp / len(fmlist)
+            prev_m_avg = prev_q_exp / 3.0
+            f_qoq = round((cur_m_avg - prev_m_avg) / prev_m_avg * 100.0, 1)
         first_m_lbl = fmlist[0]["label"]
         last_m_lbl = fmlist[-1]["label"]
         m_range_lbl = first_m_lbl if len(fmlist) == 1 else f"{first_m_lbl}~{last_m_lbl[-2:]}"
@@ -973,18 +980,20 @@ def compute_trade_revenue_alignment(
             "exp_dlr": f_exp,
             "prev_exp_dlr": prev_exp,
             "exp_yoy": f_yoy,
+            "exp_qoq": f_qoq,
+            "prev_q_period": last_reported_p,
         }
         rows.append(
             {
                 "period": fp,
                 "label": f"{str(fy)[2:]}.Q{fqn}*",
-                "fullLabel": f"{fy}년 {fqn}분기 잠정 ({m_range_lbl} 누적)",
+                "fullLabel": f"{fy}년 {fqn}분기 잠정 ({m_range_lbl} 월평균 QoQ)",
                 "months_count": len(fmlist),
                 "months_label": f"{m_range_lbl} ({len(fmlist)}개월)",
                 "is_partial": True,
                 "exp_dlr": f_exp,
                 "exp_yoy": f_yoy,
-                "exp_qoq": None,
+                "exp_qoq": f_qoq,
                 "revenue": None,
                 "rev_yoy": None,
                 "rev_qoq": None,
@@ -993,18 +1002,23 @@ def compute_trade_revenue_alignment(
             }
         )
 
+    qoq_xs = [float(r["exp_qoq"]) for r in rows if not r["is_partial"] and r.get("exp_qoq") is not None and r.get("rev_qoq") is not None]
+    qoq_ys = [float(r["rev_qoq"]) for r in rows if not r["is_partial"] and r.get("exp_qoq") is not None and r.get("rev_qoq") is not None]
+    qoq_corr_r = _pearson_corr(qoq_xs, qoq_ys)
+
     yoy_match_pct = round(yoy_match / yoy_total * 100.0, 1) if yoy_total > 0 else None
     qoq_match_pct = round(qoq_match / qoq_total * 100.0, 1) if qoq_total > 0 else None
 
-    eff_r = max(
-        [v for v in (pearson_r, pearson_r_lead1) if v is not None],
-        default=None,
-    )
-    if (pearson_r is not None and pearson_r >= 0.65) or (
-        pearson_r is not None and pearson_r >= 0.50 and (yoy_match_pct or 0) >= 66.0
+    if (
+        ((qoq_match_pct or 0) >= 66.0 and ((qoq_corr_r is not None and qoq_corr_r >= 0.45) or (pearson_r is not None and pearson_r >= 0.65)))
+        or ((qoq_match_pct or 0) >= 80.0 and (qoq_corr_r is not None and qoq_corr_r >= 0.25))
     ):
         grade = "높음"
-    elif (eff_r is not None and eff_r >= 0.35) or (yoy_total >= 2 and (yoy_match_pct or 0) >= 66.0):
+    elif (
+        (qoq_match_pct or 0) >= 60.0
+        or (qoq_corr_r is not None and qoq_corr_r >= 0.30)
+        or (pearson_r is not None and pearson_r >= 0.50)
+    ):
         grade = "보통"
     else:
         grade = "참고"
@@ -1013,6 +1027,7 @@ def compute_trade_revenue_alignment(
         "quarters_count": len(matched_qs),
         "pearson_r": pearson_r,
         "pearson_r_lead1": pearson_r_lead1,
+        "qoq_corr_r": qoq_corr_r,
         "yoy_match_count": yoy_match,
         "yoy_total": yoy_total,
         "yoy_match_pct": yoy_match_pct,
@@ -1179,9 +1194,17 @@ def enrich_dashboard(dashboard: dict[str, Any], fetch_trade: bool = True) -> dic
             nat_align = compute_trade_revenue_alignment(entry.get("monthly") or [], quarters)
             entry["alignment"] = nat_align
 
-            nat_score = (nat_align.get("pearson_r") if nat_align.get("pearson_r") is not None else -2.0) + (
-                0.15 if (nat_align.get("yoy_match_pct") or 0) >= 66.0 else 0.0
-            )
+            def _qoq_score(al: dict[str, Any]) -> float:
+                qr = al.get("qoq_corr_r")
+                qp = al.get("qoq_match_pct")
+                pr = al.get("pearson_r")
+                return (
+                    (0.55 * float(qr) if qr is not None else -0.5)
+                    + (0.55 * (float(qp) / 100.0) if qp is not None else 0.0)
+                    + (0.30 * float(pr) if pr is not None else 0.0)
+                )
+
+            nat_score = _qoq_score(nat_align)
             cand_nat = {
                 "hs_code": hc,
                 "hs_label": entry["label"],
@@ -1256,9 +1279,7 @@ def enrich_dashboard(dashboard: dict[str, Any], fetch_trade: bool = True) -> dic
                     ra = reg.get("alignment") or {}
                     # 전국 비중이 0.5% 이상인 유의미한 지역만 최적 후보로 고려
                     if (reg.get("share_kr_12m_pct") or 0) >= 0.5:
-                        reg_score = (ra.get("pearson_r") if ra.get("pearson_r") is not None else -2.0) + (
-                            0.15 if (ra.get("yoy_match_pct") or 0) >= 66.0 else 0.0
-                        )
+                        reg_score = _qoq_score(ra)
                         if best_candidate is None or reg_score > best_candidate[0]:
                             best_candidate = (
                                 reg_score,
@@ -1278,7 +1299,7 @@ def enrich_dashboard(dashboard: dict[str, Any], fetch_trade: bool = True) -> dic
 
         c_obj["trade_data"] = t_items
 
-        # 기업별 수출입동향 점검 요약 (trade_audit)
+        # 기업별 수출입동향 점검 요약 (trade_audit — QoQ 중심)
         ep = sp.get("export_profile") or {}
         if not (sp.get("hs_codes") or []):
             c_obj["trade_audit"] = {
@@ -1311,11 +1332,13 @@ def enrich_dashboard(dashboard: dict[str, Any], fetch_trade: bool = True) -> dic
                 "rec12_exp_yoy": best.get("rec12_exp_yoy"),
                 "pearson_r": ba.get("pearson_r"),
                 "pearson_r_lead1": ba.get("pearson_r_lead1"),
+                "qoq_corr_r": ba.get("qoq_corr_r"),
                 "yoy_match_count": ba.get("yoy_match_count"),
                 "yoy_total": ba.get("yoy_total"),
                 "yoy_match_pct": ba.get("yoy_match_pct"),
                 "qoq_match_count": ba.get("qoq_match_count"),
                 "qoq_total": ba.get("qoq_total"),
+                "qoq_match_pct": ba.get("qoq_match_pct"),
                 "grade": ba.get("grade", "참고"),
                 "leading_signal": ba.get("leading_signal"),
                 "export_profile": ep,
