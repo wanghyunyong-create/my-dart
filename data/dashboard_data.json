@@ -1,7 +1,7 @@
 {
   "app_name": "나만의 DART",
   "brand_label": "MY DART",
-  "updated_at": "2027-01-01T12:00:58",
+  "updated_at": "2027-01-02T02:41:20",
   "has_dart_data": true,
   "indices": [
     {
@@ -47,7 +47,7 @@
       "category": "기타",
       "broker": "현대차증권",
       "date": "2026-12-31",
-      "views": 1196,
+      "views": 1749,
       "url": "https://m.stock.naver.com/research/industry/47711"
     },
     {
@@ -56,7 +56,7 @@
       "category": "기타",
       "broker": "현대차증권",
       "date": "2026-12-31",
-      "views": 1281,
+      "views": 1823,
       "url": "https://m.stock.naver.com/research/industry/47710"
     },
     {
@@ -65,7 +65,7 @@
       "category": "기타",
       "broker": "한화투자증권",
       "date": "2026-12-31",
-      "views": 1136,
+      "views": 1589,
       "url": "https://m.stock.naver.com/research/industry/47709"
     },
     {
@@ -74,7 +74,7 @@
       "category": "기타",
       "broker": "유진투자증권",
       "date": "2026-12-31",
-      "views": 1237,
+      "views": 1726,
       "url": "https://m.stock.naver.com/research/industry/47708"
     },
     {
@@ -83,7 +83,7 @@
       "category": "기타",
       "broker": "한화투자증권",
       "date": "2026-12-31",
-      "views": 1197,
+      "views": 1623,
       "url": "https://m.stock.naver.com/research/industry/47707"
     },
     {
@@ -92,7 +92,7 @@
       "category": "기타",
       "broker": "하나증권",
       "date": "2026-12-31",
-      "views": 1669,
+      "views": 2057,
       "url": "https://m.stock.naver.com/research/industry/47706"
     },
     {
@@ -101,7 +101,7 @@
       "category": "기타",
       "broker": "유안타증권",
       "date": "2026-12-31",
-      "views": 1883,
+      "views": 2382,
       "url": "https://m.stock.naver.com/research/industry/47705"
     },
     {
@@ -110,7 +110,7 @@
       "category": "게임",
       "broker": "IBK투자증권",
       "date": "2026-12-31",
-      "views": 1505,
+      "views": 1921,
       "url": "https://m.stock.naver.com/research/industry/47704"
     },
     {
@@ -119,7 +119,7 @@
       "category": "기타",
       "broker": "유진투자증권",
       "date": "2026-12-31",
-      "views": 1723,
+      "views": 2137,
       "url": "https://m.stock.naver.com/research/industry/47703"
     },
     {
@@ -128,7 +128,7 @@
       "category": "기타",
       "broker": "유진투자증권",
       "date": "2026-12-30",
-      "views": 4042,
+      "views": 4389,
       "url": "https://m.stock.naver.com/research/industry/47702"
     },
     {
@@ -137,7 +137,7 @@
       "category": "기타",
       "broker": "대신증권",
       "date": "2026-12-30",
-      "views": 3360,
+      "views": 3658,
       "url": "https://m.stock.naver.com/research/industry/47701"
     },
     {
@@ -146,7 +146,7 @@
       "category": "보험",
       "broker": "대신증권",
       "date": "2026-12-30",
-      "views": 2035,
+      "views": 2279,
       "url": "https://m.stock.naver.com/research/industry/47700"
     },
     {
@@ -155,7 +155,7 @@
       "category": "기타",
       "broker": "한화투자증권",
       "date": "2026-12-30",
-      "views": 3518,
+      "views": 3824,
       "url": "https://m.stock.naver.com/research/industry/47699"
     },
     {
@@ -164,7 +164,7 @@
       "category": "기타",
       "broker": "한화투자증권",
       "date": "2026-12-30",
-      "views": 3683,
+      "views": 3986,
       "url": "https://m.stock.naver.com/research/industry/47698"
     },
     {
@@ -173,7 +173,7 @@
       "category": "은행",
       "broker": "한화투자증권",
       "date": "2026-12-30",
-      "views": 3035,
+      "views": 3316,
       "url": "https://m.stock.naver.com/research/industry/47697"
     },
     {
@@ -182,7 +182,7 @@
       "category": "전기전자",
       "broker": "iM증권",
       "date": "2026-12-30",
-      "views": 2485,
+      "views": 2757,
       "url": "https://m.stock.naver.com/research/industry/47696"
     },
     {
@@ -191,7 +191,7 @@
       "category": "해운",
       "broker": "유진투자증권",
       "date": "2026-12-30",
-      "views": 2148,
+      "views": 2361,
       "url": "https://m.stock.naver.com/research/industry/47695"
     },
     {
@@ -200,7 +200,7 @@
       "category": "인터넷포탈",
       "broker": "IBK투자증권",
       "date": "2026-12-30",
-      "views": 2905,
+      "views": 3135,
       "url": "https://m.stock.naver.com/research/industry/47694"
     },
     {
@@ -209,7 +209,7 @@
       "category": "기타",
       "broker": "유안타증권",
       "date": "2026-12-29",
-      "views": 4757,
+      "views": 4985,
       "url": "https://m.stock.naver.com/research/industry/47693"
     },
     {
@@ -218,7 +218,7 @@
       "category": "보험",
       "broker": "하나증권",
       "date": "2026-12-29",
-      "views": 2592,
+      "views": 2773,
       "url": "https://m.stock.naver.com/research/industry/47692"
     },
     {
@@ -227,7 +227,7 @@
       "category": "기타",
       "broker": "한화투자증권",
       "date": "2026-12-29",
-      "views": 5841,
+      "views": 6033,
       "url": "https://m.stock.naver.com/research/industry/47691"
     },
     {
@@ -236,7 +236,7 @@
       "category": "보험",
       "broker": "한화투자증권",
       "date": "2026-12-29",
-      "views": 4750,
+      "views": 4936,
       "url": "https://m.stock.naver.com/research/industry/47690"
     },
     {
@@ -245,7 +245,7 @@
       "category": "기타",
       "broker": "한화투자증권",
       "date": "2026-12-29",
-      "views": 2186,
+      "views": 2313,
       "url": "https://m.stock.naver.com/research/industry/47689"
     },
     {
@@ -254,7 +254,7 @@
       "category": "기타",
       "broker": "한화투자증권",
       "date": "2026-12-29",
-      "views": 4542,
+      "views": 4719,
       "url": "https://m.stock.naver.com/research/industry/47688"
     },
     {
@@ -263,7 +263,7 @@
       "category": "기타",
       "broker": "신한투자증권",
       "date": "2026-12-29",
-      "views": 2310,
+      "views": 2446,
       "url": "https://m.stock.naver.com/research/industry/47687"
     },
     {
@@ -272,7 +272,7 @@
       "category": "기타",
       "broker": "유진투자증권",
       "date": "2026-12-29",
-      "views": 4934,
+      "views": 5115,
       "url": "https://m.stock.naver.com/research/industry/47686"
     },
     {
@@ -281,7 +281,7 @@
       "category": "전기전자",
       "broker": "iM증권",
       "date": "2026-12-29",
-      "views": 2786,
+      "views": 2941,
       "url": "https://m.stock.naver.com/research/industry/47685"
     },
     {
@@ -290,7 +290,7 @@
       "category": "게임",
       "broker": "IBK투자증권",
       "date": "2026-12-29",
-      "views": 4664,
+      "views": 4836,
       "url": "https://m.stock.naver.com/research/industry/47684"
     },
     {
@@ -299,7 +299,7 @@
       "category": "기타",
       "broker": "신한투자증권",
       "date": "2026-12-29",
-      "views": 2660,
+      "views": 2797,
       "url": "https://m.stock.naver.com/research/industry/47683"
     },
     {
@@ -308,7 +308,7 @@
       "category": "에너지",
       "broker": "교보증권",
       "date": "2026-12-28",
-      "views": 2974,
+      "views": 3094,
       "url": "https://m.stock.naver.com/research/industry/47682"
     },
     {
@@ -317,7 +317,7 @@
       "category": "건설",
       "broker": "대신증권",
       "date": "2026-12-28",
-      "views": 2817,
+      "views": 2867,
       "url": "https://m.stock.naver.com/research/industry/47681"
     },
     {
@@ -326,7 +326,7 @@
       "category": "유틸리티",
       "broker": "대신증권",
       "date": "2026-12-28",
-      "views": 3396,
+      "views": 3470,
       "url": "https://m.stock.naver.com/research/industry/47680"
     },
     {
@@ -335,7 +335,7 @@
       "category": "기타",
       "broker": "유안타증권",
       "date": "2026-12-28",
-      "views": 6212,
+      "views": 6252,
       "url": "https://m.stock.naver.com/research/industry/47679"
     },
     {
@@ -344,7 +344,7 @@
       "category": "항공운송",
       "broker": "신한투자증권",
       "date": "2026-12-28",
-      "views": 2567,
+      "views": 2610,
       "url": "https://m.stock.naver.com/research/industry/47678"
     },
     {
@@ -353,7 +353,7 @@
       "category": "기타",
       "broker": "유진투자증권",
       "date": "2026-12-28",
-      "views": 6614,
+      "views": 6666,
       "url": "https://m.stock.naver.com/research/industry/47677"
     },
     {
@@ -362,7 +362,7 @@
       "category": "자동차",
       "broker": "한화투자증권",
       "date": "2026-12-28",
-      "views": 6665,
+      "views": 6722,
       "url": "https://m.stock.naver.com/research/industry/47676"
     },
     {
@@ -371,7 +371,7 @@
       "category": "기타",
       "broker": "한화투자증권",
       "date": "2026-12-28",
-      "views": 6726,
+      "views": 6778,
       "url": "https://m.stock.naver.com/research/industry/47675"
     },
     {
@@ -380,7 +380,7 @@
       "category": "인터넷포탈",
       "broker": "유진투자증권",
       "date": "2026-12-28",
-      "views": 6691,
+      "views": 6745,
       "url": "https://m.stock.naver.com/research/industry/47674"
     },
     {
@@ -389,7 +389,7 @@
       "category": "기타",
       "broker": "한화투자증권",
       "date": "2026-12-28",
-      "views": 5777,
+      "views": 5817,
       "url": "https://m.stock.naver.com/research/industry/47673"
     },
     {
@@ -398,7 +398,7 @@
       "category": "미디어",
       "broker": "신한투자증권",
       "date": "2026-12-28",
-      "views": 2113,
+      "views": 2158,
       "url": "https://m.stock.naver.com/research/industry/47672"
     },
     {
@@ -407,7 +407,7 @@
       "category": "반도체",
       "broker": "하나증권",
       "date": "2026-12-28",
-      "views": 2993,
+      "views": 3096,
       "url": "https://m.stock.naver.com/research/industry/47671"
     },
     {
@@ -416,7 +416,7 @@
       "category": "기타",
       "broker": "유진투자증권",
       "date": "2026-12-28",
-      "views": 5291,
+      "views": 5346,
       "url": "https://m.stock.naver.com/research/industry/47670"
     },
     {
@@ -425,7 +425,7 @@
       "category": "철강금속",
       "broker": "하나증권",
       "date": "2026-12-28",
-      "views": 2140,
+      "views": 2186,
       "url": "https://m.stock.naver.com/research/industry/47669"
     },
     {
@@ -434,7 +434,7 @@
       "category": "에너지",
       "broker": "하나증권",
       "date": "2026-12-28",
-      "views": 2313,
+      "views": 2367,
       "url": "https://m.stock.naver.com/research/industry/47668"
     },
     {
@@ -443,7 +443,7 @@
       "category": "자동차",
       "broker": "iM증권",
       "date": "2026-12-28",
-      "views": 2593,
+      "views": 2655,
       "url": "https://m.stock.naver.com/research/industry/47667"
     },
     {
@@ -452,7 +452,7 @@
       "category": "화장품",
       "broker": "하나증권",
       "date": "2026-12-28",
-      "views": 5163,
+      "views": 5229,
       "url": "https://m.stock.naver.com/research/industry/47666"
     },
     {
@@ -461,7 +461,7 @@
       "category": "유틸리티",
       "broker": "신한투자증권",
       "date": "2026-12-28",
-      "views": 2192,
+      "views": 2243,
       "url": "https://m.stock.naver.com/research/industry/47665"
     },
     {
@@ -470,7 +470,7 @@
       "category": "기타",
       "broker": "하나증권",
       "date": "2026-12-28",
-      "views": 2091,
+      "views": 2133,
       "url": "https://m.stock.naver.com/research/industry/47664"
     },
     {
@@ -479,7 +479,7 @@
       "category": "기타",
       "broker": "유진투자증권",
       "date": "2026-12-28",
-      "views": 3705,
+      "views": 3763,
       "url": "https://m.stock.naver.com/research/industry/47663"
     },
     {
@@ -488,7 +488,7 @@
       "category": "건설",
       "broker": "유진투자증권",
       "date": "2026-12-28",
-      "views": 3347,
+      "views": 3393,
       "url": "https://m.stock.naver.com/research/industry/47662"
     },
     {
@@ -497,7 +497,7 @@
       "category": "게임",
       "broker": "IBK투자증권",
       "date": "2026-12-28",
-      "views": 3042,
+      "views": 3081,
       "url": "https://m.stock.naver.com/research/industry/47661"
     },
     {
@@ -506,7 +506,7 @@
       "category": "음식료",
       "broker": "키움증권",
       "date": "2026-12-28",
-      "views": 3441,
+      "views": 3484,
       "url": "https://m.stock.naver.com/research/industry/47660"
     },
     {
@@ -515,7 +515,7 @@
       "category": "조선",
       "broker": "SK증권",
       "date": "2026-12-28",
-      "views": 2430,
+      "views": 2503,
       "url": "https://m.stock.naver.com/research/industry/47659"
     },
     {
@@ -524,7 +524,7 @@
       "category": "기타",
       "broker": "IBK투자증권",
       "date": "2026-12-28",
-      "views": 3361,
+      "views": 3412,
       "url": "https://m.stock.naver.com/research/industry/47658"
     },
     {
@@ -533,7 +533,7 @@
       "category": "철강금속",
       "broker": "신한투자증권",
       "date": "2026-12-28",
-      "views": 1786,
+      "views": 1830,
       "url": "https://m.stock.naver.com/research/industry/47657"
     },
     {
@@ -542,7 +542,7 @@
       "category": "기타",
       "broker": "대신증권",
       "date": "2026-12-24",
-      "views": 8543,
+      "views": 8566,
       "url": "https://m.stock.naver.com/research/industry/47656"
     },
     {
@@ -551,7 +551,7 @@
       "category": "인터넷포탈",
       "broker": "IBK투자증권",
       "date": "2026-12-24",
-      "views": 8471,
+      "views": 8486,
       "url": "https://m.stock.naver.com/research/industry/47655"
     },
     {
@@ -560,7 +560,7 @@
       "category": "보험",
       "broker": "하나증권",
       "date": "2026-12-24",
-      "views": 3614,
+      "views": 3629,
       "url": "https://m.stock.naver.com/research/industry/47654"
     },
     {
@@ -569,7 +569,7 @@
       "category": "유틸리티",
       "broker": "하나증권",
       "date": "2026-12-24",
-      "views": 3607,
+      "views": 3622,
       "url": "https://m.stock.naver.com/research/industry/47653"
     },
     {
@@ -578,7 +578,7 @@
       "category": "기타",
       "broker": "유진투자증권",
       "date": "2026-12-24",
-      "views": 7895,
+      "views": 7911,
       "url": "https://m.stock.naver.com/research/industry/47652"
     },
     {
@@ -587,7 +587,7 @@
       "category": "기타",
       "broker": "유진투자증권",
       "date": "2026-12-24",
-      "views": 3452,
+      "views": 3462,
       "url": "https://m.stock.naver.com/research/industry/47651"
     },
     {
@@ -596,7 +596,7 @@
       "category": "기타",
       "broker": "유진투자증권",
       "date": "2026-12-24",
-      "views": 3674,
+      "views": 3683,
       "url": "https://m.stock.naver.com/research/industry/47650"
     },
     {
@@ -605,7 +605,7 @@
       "category": "자동차",
       "broker": "IBK투자증권",
       "date": "2026-12-24",
-      "views": 7181,
+      "views": 7194,
       "url": "https://m.stock.naver.com/research/industry/47649"
     },
     {
@@ -614,7 +614,7 @@
       "category": "자동차",
       "broker": "IBK투자증권",
       "date": "2026-12-24",
-      "views": 3157,
+      "views": 3169,
       "url": "https://m.stock.naver.com/research/industry/47648"
     },
     {
@@ -623,7 +623,7 @@
       "category": "철강금속",
       "broker": "한화투자증권",
       "date": "2026-12-23",
-      "views": 8477,
+      "views": 8494,
       "url": "https://m.stock.naver.com/research/industry/47647"
     },
     {
@@ -632,7 +632,7 @@
       "category": "자동차",
       "broker": "한화투자증권",
       "date": "2026-12-23",
-      "views": 4937,
+      "views": 4958,
       "url": "https://m.stock.naver.com/research/industry/47646"
     },
     {
@@ -641,7 +641,7 @@
       "category": "기타",
       "broker": "한화투자증권",
       "date": "2026-12-23",
-      "views": 8724,
+      "views": 8737,
       "url": "https://m.stock.naver.com/research/industry/47645"
     },
     {
@@ -650,7 +650,7 @@
       "category": "기타",
       "broker": "유안타증권",
       "date": "2026-12-23",
-      "views": 8004,
+      "views": 8009,
       "url": "https://m.stock.naver.com/research/industry/47644"
     },
     {
@@ -659,7 +659,7 @@
       "category": "통신",
       "broker": "유안타증권",
       "date": "2026-12-23",
-      "views": 8585,
+      "views": 8602,
       "url": "https://m.stock.naver.com/research/industry/47643"
     },
     {
@@ -668,7 +668,7 @@
       "category": "화장품",
       "broker": "SK증권",
       "date": "2026-12-23",
-      "views": 8459,
+      "views": 8474,
       "url": "https://m.stock.naver.com/research/industry/47642"
     },
     {
@@ -677,7 +677,7 @@
       "category": "기타",
       "broker": "유진투자증권",
       "date": "2026-12-23",
-      "views": 8460,
+      "views": 8468,
       "url": "https://m.stock.naver.com/research/industry/47641"
     },
     {
@@ -686,7 +686,7 @@
       "category": "인터넷포탈",
       "broker": "IBK투자증권",
       "date": "2026-12-23",
-      "views": 8009,
+      "views": 8015,
       "url": "https://m.stock.naver.com/research/industry/47640"
     },
     {
@@ -695,7 +695,7 @@
       "category": "은행",
       "broker": "SK증권",
       "date": "2026-12-23",
-      "views": 3323,
+      "views": 3332,
       "url": "https://m.stock.naver.com/research/industry/47639"
     },
     {
@@ -704,7 +704,7 @@
       "category": "화장품",
       "broker": "신한투자증권",
       "date": "2026-12-23",
-      "views": 3554,
+      "views": 3571,
       "url": "https://m.stock.naver.com/research/industry/47638"
     },
     {
@@ -713,7 +713,7 @@
       "category": "철강금속",
       "broker": "유진투자증권",
       "date": "2026-12-23",
-      "views": 8663,
+      "views": 8674,
       "url": "https://m.stock.naver.com/research/industry/47637"
     },
     {
@@ -722,7 +722,7 @@
       "category": "기타",
       "broker": "유안타증권",
       "date": "2026-12-22",
-      "views": 9275,
+      "views": 9282,
       "url": "https://m.stock.naver.com/research/industry/47635"
     },
     {
@@ -731,7 +731,7 @@
       "category": "증권",
       "broker": "유안타증권",
       "date": "2026-12-22",
-      "views": 10223,
+      "views": 10240,
       "url": "https://m.stock.naver.com/research/industry/47634"
     },
     {
@@ -740,7 +740,7 @@
       "category": "기타",
       "broker": "한화투자증권",
       "date": "2026-12-22",
-      "views": 9372,
+      "views": 9380,
       "url": "https://m.stock.naver.com/research/industry/47633"
     },
     {
@@ -749,7 +749,7 @@
       "category": "타이어",
       "broker": "하나증권",
       "date": "2026-12-22",
-      "views": 9621,
+      "views": 9630,
       "url": "https://m.stock.naver.com/research/industry/47632"
     },
     {
@@ -758,7 +758,7 @@
       "category": "건설",
       "broker": "하나증권",
       "date": "2026-12-22",
-      "views": 3593,
+      "views": 3612,
       "url": "https://m.stock.naver.com/research/industry/47631"
     },
     {
@@ -767,7 +767,7 @@
       "category": "기타",
       "broker": "유진투자증권",
       "date": "2026-12-22",
-      "views": 9988,
+      "views": 9998,
       "url": "https://m.stock.naver.com/research/industry/47630"
     },
     {
@@ -776,7 +776,7 @@
       "category": "조선",
       "broker": "DS투자증권",
       "date": "2026-12-22",
-      "views": 10166,
+      "views": 10189,
       "url": "https://m.stock.naver.com/research/industry/47629"
     },
     {
@@ -785,7 +785,7 @@
       "category": "인터넷포탈",
       "broker": "신한투자증권",
       "date": "2026-12-22",
-      "views": 3713,
+      "views": 3728,
       "url": "https://m.stock.naver.com/research/industry/47628"
     },
     {
@@ -794,7 +794,7 @@
       "category": "석유화학",
       "broker": "유진투자증권",
       "date": "2026-12-22",
-      "views": 3195,
+      "views": 3210,
       "url": "https://m.stock.naver.com/research/industry/47627"
     },
     {
@@ -803,7 +803,7 @@
       "category": "기타",
       "broker": "신한투자증권",
       "date": "2026-12-22",
-      "views": 3289,
+      "views": 3298,
       "url": "https://m.stock.naver.com/research/industry/47626"
     },
     {
@@ -812,7 +812,7 @@
       "category": "철강금속",
       "broker": "유진투자증권",
       "date": "2026-12-22",
-      "views": 2360,
+      "views": 2371,
       "url": "https://m.stock.naver.com/research/industry/47625"
     },
     {
@@ -821,7 +821,7 @@
       "category": "인터넷포탈",
       "broker": "IBK투자증권",
       "date": "2026-12-22",
-      "views": 5226,
+      "views": 5234,
       "url": "https://m.stock.naver.com/research/industry/47624"
     },
     {
@@ -830,7 +830,7 @@
       "category": "기타",
       "broker": "IBK투자증권",
       "date": "2026-12-22",
-      "views": 6046,
+      "views": 6059,
       "url": "https://m.stock.naver.com/research/industry/47623"
     },
     {
@@ -839,7 +839,7 @@
       "category": "반도체",
       "broker": "iM증권",
       "date": "2026-12-21",
-      "views": 4990,
+      "views": 5081,
       "url": "https://m.stock.naver.com/research/industry/47622"
     },
     {
@@ -848,7 +848,7 @@
       "category": "기타",
       "broker": "한화투자증권",
       "date": "2026-12-21",
-      "views": 7264,
+      "views": 7311,
       "url": "https://m.stock.naver.com/research/industry/47621"
     },
     {
@@ -857,7 +857,7 @@
       "category": "기타",
       "broker": "한화투자증권",
       "date": "2026-12-21",
-      "views": 7452,
+      "views": 7502,
       "url": "https://m.stock.naver.com/research/industry/47620"
     },
     {
@@ -866,7 +866,7 @@
       "category": "기타",
       "broker": "한화투자증권",
       "date": "2026-12-21",
-      "views": 6798,
+      "views": 6845,
       "url": "https://m.stock.naver.com/research/industry/47619"
     },
     {
@@ -875,7 +875,7 @@
       "category": "은행",
       "broker": "한화투자증권",
       "date": "2026-12-21",
-      "views": 7028,
+      "views": 7078,
       "url": "https://m.stock.naver.com/research/industry/47618"
     },
     {
@@ -884,7 +884,7 @@
       "category": "반도체",
       "broker": "하나증권",
       "date": "2026-12-21",
-      "views": 3645,
+      "views": 3724,
       "url": "https://m.stock.naver.com/research/industry/47617"
     },
     {
@@ -893,7 +893,7 @@
       "category": "철강금속",
       "broker": "하나증권",
       "date": "2026-12-21",
-      "views": 2623,
+      "views": 2680,
       "url": "https://m.stock.naver.com/research/industry/47616"
     },
     {
@@ -902,7 +902,7 @@
       "category": "에너지",
       "broker": "하나증권",
       "date": "2026-12-21",
-      "views": 2705,
+      "views": 2754,
       "url": "https://m.stock.naver.com/research/industry/47615"
     },
     {
@@ -911,7 +911,7 @@
       "category": "바이오",
       "broker": "하나증권",
       "date": "2026-12-21",
-      "views": 2764,
+      "views": 2820,
       "url": "https://m.stock.naver.com/research/industry/47614"
     },
     {
@@ -920,7 +920,7 @@
       "category": "반도체",
       "broker": "유안타증권",
       "date": "2026-12-21",
-      "views": 6993,
+      "views": 7075,
       "url": "https://m.stock.naver.com/research/industry/47613"
     },
     {
@@ -929,7 +929,7 @@
       "category": "은행",
       "broker": "하나증권",
       "date": "2026-12-21",
-      "views": 2482,
+      "views": 2535,
       "url": "https://m.stock.naver.com/research/industry/47612"
     },
     {
@@ -938,7 +938,7 @@
       "category": "기타",
       "broker": "하나증권",
       "date": "2026-12-21",
-      "views": 2516,
+      "views": 2562,
       "url": "https://m.stock.naver.com/research/industry/47611"
     },
     {
@@ -947,7 +947,7 @@
       "category": "미디어",
       "broker": "신한투자증권",
       "date": "2026-12-21",
-      "views": 5226,
+      "views": 5236,
       "url": "https://m.stock.naver.com/research/industry/47610"
     },
     {
@@ -956,7 +956,7 @@
       "category": "기타",
       "broker": "유진투자증권",
       "date": "2026-12-21",
-      "views": 5892,
+      "views": 5909,
       "url": "https://m.stock.naver.com/research/industry/47609"
     },
     {
@@ -965,7 +965,7 @@
       "category": "기타",
       "broker": "유진투자증권",
       "date": "2026-12-21",
-      "views": 5483,
+      "views": 5495,
       "url": "https://m.stock.naver.com/research/industry/47608"
     },
     {
@@ -974,7 +974,7 @@
       "category": "에너지",
       "broker": "DS투자증권",
       "date": "2026-12-21",
-      "views": 5564,
+      "views": 5575,
       "url": "https://m.stock.naver.com/research/industry/47607"
     },
     {
@@ -983,7 +983,7 @@
       "category": "지주회사",
       "broker": "DS투자증권",
       "date": "2026-12-21",
-      "views": 5654,
+      "views": 5663,
       "url": "https://m.stock.naver.com/research/industry/47606"
     },
     {
@@ -992,7 +992,7 @@
       "category": "에너지",
       "broker": "교보증권",
       "date": "2026-12-21",
-      "views": 2097,
+      "views": 2103,
       "url": "https://m.stock.naver.com/research/industry/47605"
     },
     {
@@ -1001,7 +1001,7 @@
       "category": "자동차",
       "broker": "iM증권",
       "date": "2026-12-21",
-      "views": 2776,
+      "views": 2785,
       "url": "https://m.stock.naver.com/research/industry/47604"
     },
     {
@@ -1010,7 +1010,7 @@
       "category": "건설",
       "broker": "유진투자증권",
       "date": "2026-12-21",
-      "views": 2303,
+      "views": 2312,
       "url": "https://m.stock.naver.com/research/industry/47603"
     },
     {
@@ -1019,7 +1019,7 @@
       "category": "에너지",
       "broker": "유진투자증권",
       "date": "2026-12-21",
-      "views": 3757,
+      "views": 3769,
       "url": "https://m.stock.naver.com/research/industry/47602"
     },
     {
@@ -1028,7 +1028,7 @@
       "category": "게임",
       "broker": "IBK투자증권",
       "date": "2026-12-21",
-      "views": 3401,
+      "views": 3405,
       "url": "https://m.stock.naver.com/research/industry/47601"
     },
     {
@@ -1037,7 +1037,7 @@
       "category": "보험",
       "broker": "신한투자증권",
       "date": "2026-12-21",
-      "views": 2135,
+      "views": 2142,
       "url": "https://m.stock.naver.com/research/industry/47600"
     },
     {
@@ -1046,7 +1046,7 @@
       "category": "유틸리티",
       "broker": "신한투자증권",
       "date": "2026-12-21",
-      "views": 3603,
+      "views": 3612,
       "url": "https://m.stock.naver.com/research/industry/47599"
     },
     {
@@ -1055,7 +1055,7 @@
       "category": "항공운송",
       "broker": "신한투자증권",
       "date": "2026-12-21",
-      "views": 1991,
+      "views": 1998,
       "url": "https://m.stock.naver.com/research/industry/47598"
     },
     {
@@ -1064,7 +1064,7 @@
       "category": "음식료",
       "broker": "키움증권",
       "date": "2026-12-21",
-      "views": 3457,
+      "views": 3461,
       "url": "https://m.stock.naver.com/research/industry/47597"
     },
     {
@@ -1073,7 +1073,7 @@
       "category": "조선",
       "broker": "SK증권",
       "date": "2026-12-21",
-      "views": 2546,
+      "views": 2558,
       "url": "https://m.stock.naver.com/research/industry/47596"
     },
     {
@@ -1082,7 +1082,7 @@
       "category": "석유화학",
       "broker": "iM증권",
       "date": "2026-12-21",
-      "views": 2039,
+      "views": 2047,
       "url": "https://m.stock.naver.com/research/industry/47595"
     },
     {
@@ -1091,7 +1091,7 @@
       "category": "철강금속",
       "broker": "신한투자증권",
       "date": "2026-12-18",
-      "views": 8788,
+      "views": 8796,
       "url": "https://m.stock.naver.com/research/industry/47594"
     },
     {
@@ -1100,7 +1100,7 @@
       "category": "보험",
       "broker": "한화투자증권",
       "date": "2026-12-18",
-      "views": 9194,
+      "views": 9202,
       "url": "https://m.stock.naver.com/research/industry/47593"
     },
     {
@@ -1109,7 +1109,7 @@
       "category": "기타",
       "broker": "유안타증권",
       "date": "2026-12-18",
-      "views": 7083,
+      "views": 7088,
       "url": "https://m.stock.naver.com/research/industry/47592"
     },
     {
@@ -1118,7 +1118,7 @@
       "category": "음식료",
       "broker": "하나증권",
       "date": "2026-12-18",
-      "views": 2894,
+      "views": 2901,
       "url": "https://m.stock.naver.com/research/industry/47591"
     },
     {
@@ -1127,7 +1127,7 @@
       "category": "유틸리티",
       "broker": "하나증권",
       "date": "2026-12-18",
-      "views": 3040,
+      "views": 3057,
       "url": "https://m.stock.naver.com/research/industry/47590"
     },
     {
@@ -1136,7 +1136,7 @@
       "category": "통신",
       "broker": "하나증권",
       "date": "2026-12-18",
-      "views": 3840,
+      "views": 3863,
       "url": "https://m.stock.naver.com/research/industry/47589"
     },
     {
@@ -1145,7 +1145,7 @@
       "category": "기타",
       "broker": "하나증권",
       "date": "2026-12-18",
-      "views": 3086,
+      "views": 3099,
       "url": "https://m.stock.naver.com/research/industry/47588"
     },
     {
@@ -1154,7 +1154,7 @@
       "category": "건설",
       "broker": "유안타증권",
       "date": "2026-12-18",
-      "views": 7511,
+      "views": 7526,
       "url": "https://m.stock.naver.com/research/industry/47587"
     },
     {
@@ -1163,7 +1163,7 @@
       "category": "반도체",
       "broker": "SK증권",
       "date": "2026-12-18",
-      "views": 8384,
+      "views": 8416,
       "url": "https://m.stock.naver.com/research/industry/47586"
     },
     {
@@ -1172,7 +1172,7 @@
       "category": "IT",
       "broker": "IBK투자증권",
       "date": "2026-12-18",
-      "views": 3134,
+      "views": 3145,
       "url": "https://m.stock.naver.com/research/industry/47585"
     },
     {
@@ -1181,7 +1181,7 @@
       "category": "기타",
       "broker": "유진투자증권",
       "date": "2026-12-18",
-      "views": 3031,
+      "views": 3038,
       "url": "https://m.stock.naver.com/research/industry/47584"
     },
     {
@@ -1190,7 +1190,7 @@
       "category": "기타",
       "broker": "유진투자증권",
       "date": "2026-12-18",
-      "views": 7192,
+      "views": 7199,
       "url": "https://m.stock.naver.com/research/industry/47583"
     },
     {
@@ -1199,7 +1199,7 @@
       "category": "인터넷포탈",
       "broker": "IBK투자증권",
       "date": "2026-12-18",
-      "views": 6766,
+      "views": 6771,
       "url": "https://m.stock.naver.com/research/industry/47582"
     },
     {
@@ -1208,7 +1208,7 @@
       "category": "기타",
       "broker": "유안타증권",
       "date": "2026-12-17",
-      "views": 8520,
+      "views": 8525,
       "url": "https://m.stock.naver.com/research/industry/47581"
     },
     {
@@ -1217,7 +1217,7 @@
       "category": "자동차",
       "broker": "하나증권",
       "date": "2026-12-17",
-      "views": 9872,
+      "views": 9878,
       "url": "https://m.stock.naver.com/research/industry/47580"
     },
     {
@@ -1226,7 +1226,7 @@
       "category": "기타",
       "broker": "SK증권",
       "date": "2026-12-17",
-      "views": 4221,
+      "views": 4231,
       "url": "https://m.stock.naver.com/research/industry/47579"
     },
     {
@@ -1235,7 +1235,7 @@
       "category": "기타",
       "broker": "유진투자증권",
       "date": "2026-12-17",
-      "views": 8937,
+      "views": 8945,
       "url": "https://m.stock.naver.com/research/industry/47578"
     },
     {
@@ -1244,7 +1244,7 @@
       "category": "자동차",
       "broker": "SK증권",
       "date": "2026-12-17",
-      "views": 3592,
+      "views": 3602,
       "url": "https://m.stock.naver.com/research/industry/47577"
     },
     {
@@ -1253,7 +1253,7 @@
       "category": "인터넷포탈",
       "broker": "IBK투자증권",
       "date": "2026-12-17",
-      "views": 8358,
+      "views": 8363,
       "url": "https://m.stock.naver.com/research/industry/47576"
     },
     {
@@ -1262,7 +1262,7 @@
       "category": "자동차",
       "broker": "iM증권",
       "date": "2026-12-17",
-      "views": 3104,
+      "views": 3110,
       "url": "https://m.stock.naver.com/research/industry/47575"
     },
     {
@@ -1271,7 +1271,7 @@
       "category": "자동차",
       "broker": "신한투자증권",
       "date": "2026-12-16",
-      "views": 3379,
+      "views": 3384,
       "url": "https://m.stock.naver.com/research/industry/47574"
     },
     {
@@ -1280,7 +1280,7 @@
       "category": "기타",
       "broker": "한화투자증권",
       "date": "2026-12-16",
-      "views": 10786,
+      "views": 10791,
       "url": "https://m.stock.naver.com/research/industry/47573"
     },
     {
@@ -1289,7 +1289,7 @@
       "category": "기타",
       "broker": "유안타증권",
       "date": "2026-12-16",
-      "views": 9919,
+      "views": 9923,
       "url": "https://m.stock.naver.com/research/industry/47572"
     },
     {
@@ -1298,7 +1298,7 @@
       "category": "기타",
       "broker": "한화투자증권",
       "date": "2026-12-16",
-      "views": 9997,
+      "views": 10003,
       "url": "https://m.stock.naver.com/research/industry/47571"
     },
     {
@@ -1307,7 +1307,7 @@
       "category": "은행",
       "broker": "한화투자증권",
       "date": "2026-12-16",
-      "views": 10362,
+      "views": 10371,
       "url": "https://m.stock.naver.com/research/industry/47570"
     },
     {
@@ -1316,7 +1316,7 @@
       "category": "유통",
       "broker": "대신증권",
       "date": "2026-12-16",
-      "views": 2985,
+      "views": 2996,
       "url": "https://m.stock.naver.com/research/industry/47569"
     },
     {
@@ -1325,7 +1325,7 @@
       "category": "유통",
       "broker": "한화투자증권",
       "date": "2026-12-16",
-      "views": 10137,
+      "views": 10146,
       "url": "https://m.stock.naver.com/research/industry/47568"
     },
     {
@@ -1334,7 +1334,7 @@
       "category": "화장품",
       "broker": "SK증권",
       "date": "2026-12-16",
-      "views": 10351,
+      "views": 10361,
       "url": "https://m.stock.naver.com/research/industry/47567"
     },
     {
@@ -1343,7 +1343,7 @@
       "category": "기타",
       "broker": "유진투자증권",
       "date": "2026-12-16",
-      "views": 10285,
+      "views": 10291,
       "url": "https://m.stock.naver.com/research/industry/47566"
     },
     {
@@ -1352,7 +1352,7 @@
       "category": "에너지",
       "broker": "DS투자증권",
       "date": "2026-12-16",
-      "views": 10736,
+      "views": 10750,
       "url": "https://m.stock.naver.com/research/industry/47565"
     },
     {
@@ -1361,7 +1361,7 @@
       "category": "IT",
       "broker": "신한투자증권",
       "date": "2026-12-16",
-      "views": 3158,
+      "views": 3171,
       "url": "https://m.stock.naver.com/research/industry/47564"
     },
     {
@@ -1370,7 +1370,7 @@
       "category": "전기전자",
       "broker": "iM증권",
       "date": "2026-12-16",
-      "views": 3064,
+      "views": 3078,
       "url": "https://m.stock.naver.com/research/industry/47563"
     },
     {
@@ -1379,7 +1379,7 @@
       "category": "인터넷포탈",
       "broker": "IBK투자증권",
       "date": "2026-12-16",
-      "views": 5380,
+      "views": 5384,
       "url": "https://m.stock.naver.com/research/industry/47562"
     },
     {
@@ -1388,7 +1388,7 @@
       "category": "제약",
       "broker": "키움증권",
       "date": "2026-12-16",
-      "views": 6147,
+      "views": 6164,
       "url": "https://m.stock.naver.com/research/industry/47561"
     }
   ],
@@ -1397,7 +1397,7 @@
       "hs_code": "903082",
       "label": "반도체 웨이퍼·디바이스 검사기기",
       "hs_desc": "반도체 웨이퍼나 소자(집적회로를 포함한다)의 측정용이나 검사용",
-      "updated_at": "2027-01-01T12:01:09",
+      "updated_at": "2027-01-02T02:41:34",
       "latest_ym": "202611",
       "rec12_exp": 420211780,
       "rec12_imp": 2455890828,
@@ -2318,7 +2318,7 @@
       "hs_code": "853710",
       "label": "1,000V 이하 전기제어·배전반 (정션박스·BDU)",
       "hs_desc": "터치감응식 자료입력장치('터치스크린'이라 불림)[영상 디스플레이 장치가 있는 기기에 결합되어 디스플레이 영역 내의 접촉여부와 위치를 감지하는 기능을 하며, 제시된 상태에서 디스플레이를 갖추지 않은 것으로 한정함]",
-      "updated_at": "2027-01-01T12:01:15",
+      "updated_at": "2027-01-02T02:41:40",
       "latest_ym": "202611",
       "rec12_exp": 2231332544,
       "rec12_imp": 2260982307,
@@ -2815,7 +2815,7 @@
       "hs_code": "852349",
       "label": "기록된 광학매체 (CD·실물 음반)",
       "hs_desc": "비디오 녹화된 것",
-      "updated_at": "2027-01-01T12:01:17",
+      "updated_at": "2027-01-02T02:41:42",
       "latest_ym": "202611",
       "rec12_exp": 624591973,
       "rec12_imp": 254039883,
@@ -3312,7 +3312,7 @@
       "hs_code": "850440",
       "label": "정지형 전력변환기·컨버터 (OBC·PDU)",
       "hs_desc": "자동자료처리기계와 그 단위기기(제8471호, 제8443.31호, 제8443.32호, 제8528.42호, 제8528.52호, 제8528.62호)의 것 및 전기통신용 기기의 것",
-      "updated_at": "2027-01-01T12:01:17",
+      "updated_at": "2027-01-02T02:41:41",
       "latest_ym": "202611",
       "rec12_exp": 1045513561,
       "rec12_imp": 2851887042,
@@ -4166,7 +4166,7 @@
       "hs_code": "190590",
       "label": "비스킷·스낵·과자류 (주력 제과)",
       "hs_desc": "빵",
-      "updated_at": "2027-01-01T12:01:24",
+      "updated_at": "2027-01-02T02:41:50",
       "latest_ym": "202611",
       "rec12_exp": 482465202,
       "rec12_imp": 504408335,
@@ -5725,7 +5725,7 @@
       "hs_code": "180690",
       "label": "초콜릿과자·파이류 (초코파이 업황)",
       "hs_desc": "초콜릿과 초콜릿 과자",
-      "updated_at": "2027-01-01T12:01:21",
+      "updated_at": "2027-01-02T02:41:46",
       "latest_ym": "202611",
       "rec12_exp": 30128967,
       "rec12_imp": 185221666,
@@ -10722,7 +10722,7 @@
           "volume": 80737
         }
       ],
-      "updated_at": "2027-01-01T12:00:16",
+      "updated_at": "2027-01-02T02:40:24",
       "sector_profile": {
         "industry_label": "반도체·검사장비",
         "categories": [
@@ -10826,7 +10826,7 @@
           "category": "반도체",
           "broker": "유안타증권",
           "date": "2026-12-21",
-          "views": 6993,
+          "views": 7075,
           "url": "https://m.stock.naver.com/research/industry/47613"
         },
         {
@@ -10835,7 +10835,7 @@
           "category": "반도체",
           "broker": "메리츠증권",
           "date": "2026-12-08",
-          "views": 4029,
+          "views": 4056,
           "url": "https://m.stock.naver.com/research/industry/47470"
         },
         {
@@ -10844,7 +10844,7 @@
           "category": "반도체",
           "broker": "한화투자증권",
           "date": "2026-11-25",
-          "views": 5983,
+          "views": 6001,
           "url": "https://m.stock.naver.com/research/industry/47225"
         },
         {
@@ -10853,7 +10853,7 @@
           "category": "반도체",
           "broker": "유안타증권",
           "date": "2026-11-25",
-          "views": 5035,
+          "views": 5048,
           "url": "https://m.stock.naver.com/research/industry/47221"
         },
         {
@@ -10862,7 +10862,7 @@
           "category": "반도체",
           "broker": "한화투자증권",
           "date": "2026-11-23",
-          "views": 5615,
+          "views": 5632,
           "url": "https://m.stock.naver.com/research/industry/47170"
         },
         {
@@ -10871,7 +10871,7 @@
           "category": "반도체",
           "broker": "SK증권",
           "date": "2026-11-23",
-          "views": 1438,
+          "views": 1451,
           "url": "https://m.stock.naver.com/research/industry/47126"
         },
         {
@@ -10880,7 +10880,7 @@
           "category": "반도체",
           "broker": "SK증권",
           "date": "2026-11-23",
-          "views": 1337,
+          "views": 1354,
           "url": "https://m.stock.naver.com/research/industry/47125"
         },
         {
@@ -10889,7 +10889,7 @@
           "category": "반도체",
           "broker": "하나증권",
           "date": "2026-12-28",
-          "views": 2993,
+          "views": 3096,
           "url": "https://m.stock.naver.com/research/industry/47671"
         },
         {
@@ -10898,7 +10898,7 @@
           "category": "반도체",
           "broker": "iM증권",
           "date": "2026-12-21",
-          "views": 4990,
+          "views": 5081,
           "url": "https://m.stock.naver.com/research/industry/47622"
         },
         {
@@ -10907,7 +10907,7 @@
           "category": "반도체",
           "broker": "하나증권",
           "date": "2026-12-21",
-          "views": 3645,
+          "views": 3724,
           "url": "https://m.stock.naver.com/research/industry/47617"
         },
         {
@@ -10916,7 +10916,7 @@
           "category": "반도체",
           "broker": "SK증권",
           "date": "2026-12-18",
-          "views": 8384,
+          "views": 8416,
           "url": "https://m.stock.naver.com/research/industry/47586"
         },
         {
@@ -10925,7 +10925,7 @@
           "category": "반도체",
           "broker": "하나증권",
           "date": "2026-12-14",
-          "views": 3654,
+          "views": 3674,
           "url": "https://m.stock.naver.com/research/industry/47541"
         },
         {
@@ -10934,7 +10934,7 @@
           "category": "반도체",
           "broker": "한화투자증권",
           "date": "2026-12-14",
-          "views": 5947,
+          "views": 5965,
           "url": "https://m.stock.naver.com/research/industry/47537"
         },
         {
@@ -10943,7 +10943,7 @@
           "category": "반도체",
           "broker": "하나증권",
           "date": "2026-12-07",
-          "views": 2761,
+          "views": 2772,
           "url": "https://m.stock.naver.com/research/industry/47431"
         },
         {
@@ -10952,7 +10952,7 @@
           "category": "반도체",
           "broker": "DS투자증권",
           "date": "2026-12-07",
-          "views": 3970,
+          "views": 3984,
           "url": "https://m.stock.naver.com/research/industry/47417"
         },
         {
@@ -10961,7 +10961,7 @@
           "category": "반도체",
           "broker": "유안타증권",
           "date": "2026-12-01",
-          "views": 4240,
+          "views": 4253,
           "url": "https://m.stock.naver.com/research/industry/47336"
         },
         {
@@ -10970,7 +10970,7 @@
           "category": "반도체",
           "broker": "하나증권",
           "date": "2026-11-30",
-          "views": 2307,
+          "views": 2319,
           "url": "https://m.stock.naver.com/research/industry/47304"
         },
         {
@@ -10979,7 +10979,7 @@
           "category": "반도체",
           "broker": "유진투자증권",
           "date": "2026-11-26",
-          "views": 8341,
+          "views": 8354,
           "url": "https://m.stock.naver.com/research/industry/47238"
         },
         {
@@ -10988,7 +10988,7 @@
           "category": "반도체",
           "broker": "iM증권",
           "date": "2026-11-24",
-          "views": 1968,
+          "views": 1981,
           "url": "https://m.stock.naver.com/research/industry/47187"
         },
         {
@@ -10997,7 +10997,7 @@
           "category": "반도체",
           "broker": "하나증권",
           "date": "2026-11-23",
-          "views": 2039,
+          "views": 2049,
           "url": "https://m.stock.naver.com/research/industry/47161"
         }
       ],
@@ -11006,7 +11006,7 @@
           "hs_code": "903082",
           "label": "반도체 웨이퍼·디바이스 검사기기",
           "hs_desc": "반도체 웨이퍼나 소자(집적회로를 포함한다)의 측정용이나 검사용",
-          "updated_at": "2027-01-01T12:01:09",
+          "updated_at": "2027-01-02T02:41:34",
           "latest_ym": "202611",
           "rec12_exp": 420211780,
           "rec12_imp": 2455890828,
@@ -17439,7 +17439,7 @@
           "volume": 65568
         }
       ],
-      "updated_at": "2027-01-01T12:00:20",
+      "updated_at": "2027-01-02T02:40:29",
       "sector_profile": {
         "industry_label": "자동차부품·전장",
         "categories": [
@@ -17567,7 +17567,7 @@
           "category": "자동차",
           "broker": "iM증권",
           "date": "2026-12-28",
-          "views": 2593,
+          "views": 2655,
           "url": "https://m.stock.naver.com/research/industry/47667"
         },
         {
@@ -17576,7 +17576,7 @@
           "category": "자동차",
           "broker": "IBK투자증권",
           "date": "2026-12-24",
-          "views": 3157,
+          "views": 3169,
           "url": "https://m.stock.naver.com/research/industry/47648"
         },
         {
@@ -17585,7 +17585,7 @@
           "category": "자동차",
           "broker": "하나증권",
           "date": "2026-12-17",
-          "views": 9872,
+          "views": 9878,
           "url": "https://m.stock.naver.com/research/industry/47580"
         },
         {
@@ -17594,7 +17594,7 @@
           "category": "자동차",
           "broker": "신한투자증권",
           "date": "2026-12-16",
-          "views": 3379,
+          "views": 3384,
           "url": "https://m.stock.naver.com/research/industry/47574"
         },
         {
@@ -17603,7 +17603,7 @@
           "category": "자동차",
           "broker": "iM증권",
           "date": "2026-12-14",
-          "views": 2058,
+          "views": 2062,
           "url": "https://m.stock.naver.com/research/industry/47526"
         },
         {
@@ -17612,7 +17612,7 @@
           "category": "자동차",
           "broker": "하나증권",
           "date": "2026-12-11",
-          "views": 7120,
+          "views": 7125,
           "url": "https://m.stock.naver.com/research/industry/47503"
         },
         {
@@ -17621,7 +17621,7 @@
           "category": "자동차",
           "broker": "iM증권",
           "date": "2026-12-07",
-          "views": 1727,
+          "views": 1733,
           "url": "https://m.stock.naver.com/research/industry/47410"
         },
         {
@@ -17630,7 +17630,7 @@
           "category": "자동차",
           "broker": "하나증권",
           "date": "2026-12-04",
-          "views": 2522,
+          "views": 2527,
           "url": "https://m.stock.naver.com/research/industry/47391"
         },
         {
@@ -17639,7 +17639,7 @@
           "category": "자동차",
           "broker": "하나증권",
           "date": "2026-12-03",
-          "views": 8408,
+          "views": 8412,
           "url": "https://m.stock.naver.com/research/industry/47379"
         },
         {
@@ -17648,7 +17648,7 @@
           "category": "자동차",
           "broker": "유진투자증권",
           "date": "2026-12-03",
-          "views": 7880,
+          "views": 7883,
           "url": "https://m.stock.naver.com/research/industry/47376"
         },
         {
@@ -17657,7 +17657,7 @@
           "category": "자동차",
           "broker": "하나증권",
           "date": "2026-12-02",
-          "views": 4822,
+          "views": 4825,
           "url": "https://m.stock.naver.com/research/industry/47361"
         },
         {
@@ -17666,7 +17666,7 @@
           "category": "자동차",
           "broker": "신한투자증권",
           "date": "2026-12-02",
-          "views": 1386,
+          "views": 1388,
           "url": "https://m.stock.naver.com/research/industry/47346"
         },
         {
@@ -17675,7 +17675,7 @@
           "category": "자동차",
           "broker": "IBK투자증권",
           "date": "2026-12-02",
-          "views": 2772,
+          "views": 2779,
           "url": "https://m.stock.naver.com/research/industry/47342"
         },
         {
@@ -17684,7 +17684,7 @@
           "category": "자동차",
           "broker": "키움증권",
           "date": "2026-12-02",
-          "views": 2778,
+          "views": 2781,
           "url": "https://m.stock.naver.com/research/industry/47341"
         },
         {
@@ -17693,7 +17693,7 @@
           "category": "자동차",
           "broker": "현대차증권",
           "date": "2026-11-30",
-          "views": 1193,
+          "views": 1197,
           "url": "https://m.stock.naver.com/research/industry/47269"
         },
         {
@@ -17702,7 +17702,7 @@
           "category": "자동차",
           "broker": "IBK투자증권",
           "date": "2026-11-26",
-          "views": 2851,
+          "views": 2854,
           "url": "https://m.stock.naver.com/research/industry/47232"
         },
         {
@@ -17711,7 +17711,7 @@
           "category": "자동차",
           "broker": "한화투자증권",
           "date": "2026-11-25",
-          "views": 4880,
+          "views": 4884,
           "url": "https://m.stock.naver.com/research/industry/47227"
         },
         {
@@ -17720,7 +17720,7 @@
           "category": "자동차",
           "broker": "SK증권",
           "date": "2026-11-25",
-          "views": 1399,
+          "views": 1401,
           "url": "https://m.stock.naver.com/research/industry/47207"
         },
         {
@@ -17729,7 +17729,7 @@
           "category": "자동차",
           "broker": "한화투자증권",
           "date": "2026-12-28",
-          "views": 6665,
+          "views": 6722,
           "url": "https://m.stock.naver.com/research/industry/47676"
         },
         {
@@ -17738,7 +17738,7 @@
           "category": "자동차",
           "broker": "IBK투자증권",
           "date": "2026-12-24",
-          "views": 7181,
+          "views": 7194,
           "url": "https://m.stock.naver.com/research/industry/47649"
         }
       ],
@@ -17747,7 +17747,7 @@
           "hs_code": "853710",
           "label": "1,000V 이하 전기제어·배전반 (정션박스·BDU)",
           "hs_desc": "터치감응식 자료입력장치('터치스크린'이라 불림)[영상 디스플레이 장치가 있는 기기에 결합되어 디스플레이 영역 내의 접촉여부와 위치를 감지하는 기능을 하며, 제시된 상태에서 디스플레이를 갖추지 않은 것으로 한정함]",
-          "updated_at": "2027-01-01T12:01:15",
+          "updated_at": "2027-01-02T02:41:40",
           "latest_ym": "202611",
           "rec12_exp": 2231332544,
           "rec12_imp": 2260982307,
@@ -18250,7 +18250,7 @@
           "hs_code": "850440",
           "label": "정지형 전력변환기·컨버터 (OBC·PDU)",
           "hs_desc": "자동자료처리기계와 그 단위기기(제8471호, 제8443.31호, 제8443.32호, 제8528.42호, 제8528.52호, 제8528.62호)의 것 및 전기통신용 기기의 것",
-          "updated_at": "2027-01-01T12:01:17",
+          "updated_at": "2027-01-02T02:41:41",
           "latest_ym": "202611",
           "rec12_exp": 1045513561,
           "rec12_imp": 2851887042,
@@ -21015,7 +21015,7 @@
           "title": "out of the blue",
           "broker": "한화투자증권",
           "date": "2026-11-26",
-          "views": 10754,
+          "views": 10868,
           "url": "https://m.stock.naver.com/investment/research/company/98505"
         },
         {
@@ -21023,7 +21023,7 @@
           "title": "재차 확인된 스트레이키즈의 높은 서구권 팬덤",
           "broker": "하나증권",
           "date": "2026-11-12",
-          "views": 10173,
+          "views": 10267,
           "url": "https://m.stock.naver.com/investment/research/company/98109"
         },
         {
@@ -21031,7 +21031,7 @@
           "title": "RUN IT, 아직 끝나지 않은 질주",
           "broker": "SK증권",
           "date": "2026-11-12",
-          "views": 9132,
+          "views": 9225,
           "url": "https://m.stock.naver.com/investment/research/company/98067"
         },
         {
@@ -21039,7 +21039,7 @@
           "title": "온 세상이 스트레이키즈",
           "broker": "유진투자증권",
           "date": "2026-11-12",
-          "views": 8328,
+          "views": 8411,
           "url": "https://m.stock.naver.com/investment/research/company/98062"
         },
         {
@@ -21047,7 +21047,7 @@
           "title": "역대 최대 실적, 그래도 남아 있는 과제들",
           "broker": "키움증권",
           "date": "2026-11-12",
-          "views": 8939,
+          "views": 9018,
           "url": "https://m.stock.naver.com/investment/research/company/98042"
         }
       ],
@@ -25190,7 +25190,7 @@
           "volume": 1203963
         }
       ],
-      "updated_at": "2027-01-01T12:00:26",
+      "updated_at": "2027-01-02T02:40:35",
       "sector_profile": {
         "industry_label": "엔터테인먼트·미디어",
         "categories": [
@@ -25282,7 +25282,7 @@
           "category": "미디어",
           "broker": "DS투자증권",
           "date": "2026-12-03",
-          "views": 8032,
+          "views": 8037,
           "url": "https://m.stock.naver.com/research/industry/47375"
         },
         {
@@ -25291,7 +25291,7 @@
           "category": "미디어",
           "broker": "신한투자증권",
           "date": "2026-12-28",
-          "views": 2113,
+          "views": 2158,
           "url": "https://m.stock.naver.com/research/industry/47672"
         },
         {
@@ -25300,7 +25300,7 @@
           "category": "미디어",
           "broker": "신한투자증권",
           "date": "2026-12-21",
-          "views": 5226,
+          "views": 5236,
           "url": "https://m.stock.naver.com/research/industry/47610"
         },
         {
@@ -25309,7 +25309,7 @@
           "category": "미디어",
           "broker": "신한투자증권",
           "date": "2026-12-14",
-          "views": 1731,
+          "views": 1737,
           "url": "https://m.stock.naver.com/research/industry/47528"
         },
         {
@@ -25318,7 +25318,7 @@
           "category": "미디어",
           "broker": "신한투자증권",
           "date": "2026-12-07",
-          "views": 2898,
+          "views": 2903,
           "url": "https://m.stock.naver.com/research/industry/47430"
         },
         {
@@ -25327,7 +25327,7 @@
           "category": "미디어",
           "broker": "신한투자증권",
           "date": "2026-12-02",
-          "views": 1348,
+          "views": 1352,
           "url": "https://m.stock.naver.com/research/industry/47345"
         },
         {
@@ -25336,7 +25336,7 @@
           "category": "미디어",
           "broker": "신한투자증권",
           "date": "2026-11-30",
-          "views": 1269,
+          "views": 1275,
           "url": "https://m.stock.naver.com/research/industry/47298"
         },
         {
@@ -25345,7 +25345,7 @@
           "category": "미디어",
           "broker": "신한투자증권",
           "date": "2026-11-26",
-          "views": 1469,
+          "views": 1474,
           "url": "https://m.stock.naver.com/research/industry/47228"
         },
         {
@@ -25354,7 +25354,7 @@
           "category": "미디어",
           "broker": "신한투자증권",
           "date": "2026-11-23",
-          "views": 777,
+          "views": 781,
           "url": "https://m.stock.naver.com/research/industry/47124"
         },
         {
@@ -25363,7 +25363,7 @@
           "category": "기타",
           "broker": "DS투자증권",
           "date": "2026-12-15",
-          "views": 5490,
+          "views": 5495,
           "url": "https://m.stock.naver.com/research/industry/47551"
         },
         {
@@ -25372,7 +25372,7 @@
           "category": "기타",
           "broker": "키움증권",
           "date": "2026-12-14",
-          "views": 2994,
+          "views": 2998,
           "url": "https://m.stock.naver.com/research/industry/47515"
         },
         {
@@ -25381,7 +25381,7 @@
           "category": "기타",
           "broker": "키움증권",
           "date": "2026-12-07",
-          "views": 1292,
+          "views": 1296,
           "url": "https://m.stock.naver.com/research/industry/47411"
         },
         {
@@ -25390,7 +25390,7 @@
           "category": "항공운송",
           "broker": "신한투자증권",
           "date": "2026-11-30",
-          "views": 1300,
+          "views": 1306,
           "url": "https://m.stock.naver.com/research/industry/47297"
         },
         {
@@ -25399,7 +25399,7 @@
           "category": "자동차",
           "broker": "한화투자증권",
           "date": "2026-11-25",
-          "views": 4880,
+          "views": 4884,
           "url": "https://m.stock.naver.com/research/industry/47227"
         },
         {
@@ -25408,7 +25408,7 @@
           "category": "기타",
           "broker": "키움증권",
           "date": "2026-11-23",
-          "views": 775,
+          "views": 778,
           "url": "https://m.stock.naver.com/research/industry/47111"
         }
       ],
@@ -25417,7 +25417,7 @@
           "hs_code": "852349",
           "label": "기록된 광학매체 (CD·실물 음반)",
           "hs_desc": "비디오 녹화된 것",
-          "updated_at": "2027-01-01T12:01:17",
+          "updated_at": "2027-01-02T02:41:42",
           "latest_ym": "202611",
           "rec12_exp": 624591973,
           "rec12_imp": 254039883,
@@ -27450,7 +27450,7 @@
           "title": "[AI] 기능성식품소재 개발·제조 전문기업",
           "broker": "한국IR협의회",
           "date": "2026-09-22",
-          "views": 13723,
+          "views": 13736,
           "url": "https://m.stock.naver.com/investment/research/company/96269"
         }
       ],
@@ -31515,7 +31515,7 @@
           "volume": 19820
         }
       ],
-      "updated_at": "2027-01-01T12:00:33",
+      "updated_at": "2027-01-02T02:40:43",
       "sector_profile": {
         "industry_label": "음식료·식품소재",
         "categories": [
@@ -31650,7 +31650,7 @@
           "category": "음식료",
           "broker": "키움증권",
           "date": "2026-12-28",
-          "views": 3441,
+          "views": 3484,
           "url": "https://m.stock.naver.com/research/industry/47660"
         },
         {
@@ -31659,7 +31659,7 @@
           "category": "음식료",
           "broker": "키움증권",
           "date": "2026-12-21",
-          "views": 3457,
+          "views": 3461,
           "url": "https://m.stock.naver.com/research/industry/47597"
         },
         {
@@ -31668,7 +31668,7 @@
           "category": "음식료",
           "broker": "하나증권",
           "date": "2026-12-18",
-          "views": 2894,
+          "views": 2901,
           "url": "https://m.stock.naver.com/research/industry/47591"
         },
         {
@@ -31677,7 +31677,7 @@
           "category": "음식료",
           "broker": "키움증권",
           "date": "2026-12-14",
-          "views": 1500,
+          "views": 1505,
           "url": "https://m.stock.naver.com/research/industry/47510"
         },
         {
@@ -31686,7 +31686,7 @@
           "category": "음식료",
           "broker": "메리츠증권",
           "date": "2026-12-08",
-          "views": 2511,
+          "views": 2523,
           "url": "https://m.stock.naver.com/research/industry/47467"
         },
         {
@@ -31695,7 +31695,7 @@
           "category": "음식료",
           "broker": "한화투자증권",
           "date": "2026-12-07",
-          "views": 3745,
+          "views": 3749,
           "url": "https://m.stock.naver.com/research/industry/47437"
         },
         {
@@ -31704,7 +31704,7 @@
           "category": "음식료",
           "broker": "키움증권",
           "date": "2026-12-07",
-          "views": 2806,
+          "views": 2810,
           "url": "https://m.stock.naver.com/research/industry/47419"
         },
         {
@@ -31713,7 +31713,7 @@
           "category": "음식료",
           "broker": "키움증권",
           "date": "2026-11-30",
-          "views": 1023,
+          "views": 1026,
           "url": "https://m.stock.naver.com/research/industry/47278"
         },
         {
@@ -31722,7 +31722,7 @@
           "category": "음식료",
           "broker": "키움증권",
           "date": "2026-11-24",
-          "views": 1314,
+          "views": 1318,
           "url": "https://m.stock.naver.com/research/industry/47179"
         },
         {
@@ -31731,7 +31731,7 @@
           "category": "음식료",
           "broker": "하나증권",
           "date": "2026-12-14",
-          "views": 1904,
+          "views": 1912,
           "url": "https://m.stock.naver.com/research/industry/47531"
         },
         {
@@ -31740,7 +31740,7 @@
           "category": "음식료",
           "broker": "하나증권",
           "date": "2026-12-07",
-          "views": 1821,
+          "views": 1828,
           "url": "https://m.stock.naver.com/research/industry/47425"
         },
         {
@@ -31749,7 +31749,7 @@
           "category": "음식료",
           "broker": "하나증권",
           "date": "2026-12-04",
-          "views": 2236,
+          "views": 2243,
           "url": "https://m.stock.naver.com/research/industry/47396"
         },
         {
@@ -31758,7 +31758,7 @@
           "category": "음식료",
           "broker": "하나증권",
           "date": "2026-11-23",
-          "views": 1085,
+          "views": 1089,
           "url": "https://m.stock.naver.com/research/industry/47137"
         },
         {
@@ -31767,7 +31767,7 @@
           "category": "음식료",
           "broker": "하나증권",
           "date": "2026-11-23",
-          "views": 1034,
+          "views": 1039,
           "url": "https://m.stock.naver.com/research/industry/47135"
         },
         {
@@ -31776,7 +31776,7 @@
           "category": "석유화학",
           "broker": "iM증권",
           "date": "2026-12-14",
-          "views": 1737,
+          "views": 1749,
           "url": "https://m.stock.naver.com/research/industry/47509"
         },
         {
@@ -31785,7 +31785,7 @@
           "category": "IT",
           "broker": "메리츠증권",
           "date": "2026-12-08",
-          "views": 2731,
+          "views": 2747,
           "url": "https://m.stock.naver.com/research/industry/47469"
         },
         {
@@ -31794,7 +31794,7 @@
           "category": "항공운송",
           "broker": "하나증권",
           "date": "2026-12-08",
-          "views": 2253,
+          "views": 2261,
           "url": "https://m.stock.naver.com/research/industry/47453"
         }
       ],
@@ -32303,304 +32303,304 @@
           },
           "regional": [
             {
-              "label": "경남 밀양시",
-              "role": "삼양 밀양 1·2공장 (라면)",
-              "sgg_nm": "경상남도 밀양시",
+              "label": "전북 익산시",
+              "role": "삼양 익산공장 (라면)",
+              "sgg_nm": "전북특별자치도 익산시",
               "latest_ym": "202611",
-              "rec12_exp": 614553000,
-              "rec12_imp": 34000,
-              "rec12_bal": 614519000,
-              "rec12_cnt": 9327,
-              "rec12_exp_yoy": 68.1,
-              "share_kr_12m_pct": 30.38,
+              "rec12_exp": 121338000,
+              "rec12_imp": 328000,
+              "rec12_bal": 121010000,
+              "rec12_cnt": 1573,
+              "rec12_exp_yoy": 3.5,
+              "share_kr_12m_pct": 6.0,
               "monthly": [
                 {
                   "ym": "202501",
                   "label": "25.01",
-                  "exp_dlr": 25472000,
-                  "imp_dlr": 2000,
-                  "bal_dlr": 25470000,
-                  "exp_cnt": 406,
-                  "imp_cnt": 77,
+                  "exp_dlr": 9934000,
+                  "imp_dlr": 5000,
+                  "bal_dlr": 9929000,
+                  "exp_cnt": 144,
+                  "imp_cnt": 144,
                   "exp_yoy": null,
                   "imp_yoy": null,
-                  "share_kr_pct": 22.24
+                  "share_kr_pct": 8.67
                 },
                 {
                   "ym": "202502",
                   "label": "25.02",
-                  "exp_dlr": 28467000,
-                  "imp_dlr": 2000,
-                  "bal_dlr": 28465000,
-                  "exp_cnt": 333,
-                  "imp_cnt": 61,
+                  "exp_dlr": 10667000,
+                  "imp_dlr": 4000,
+                  "bal_dlr": 10663000,
+                  "exp_cnt": 188,
+                  "imp_cnt": 148,
                   "exp_yoy": null,
                   "imp_yoy": null,
-                  "share_kr_pct": 22.0
+                  "share_kr_pct": 8.24
                 },
                 {
                   "ym": "202503",
                   "label": "25.03",
-                  "exp_dlr": 27734000,
-                  "imp_dlr": 2000,
-                  "bal_dlr": 27732000,
-                  "exp_cnt": 346,
-                  "imp_cnt": 77,
+                  "exp_dlr": 9878000,
+                  "imp_dlr": 5000,
+                  "bal_dlr": 9872000,
+                  "exp_cnt": 177,
+                  "imp_cnt": 192,
                   "exp_yoy": null,
                   "imp_yoy": null,
-                  "share_kr_pct": 21.92
+                  "share_kr_pct": 7.81
                 },
                 {
                   "ym": "202504",
                   "label": "25.04",
-                  "exp_dlr": 34147000,
+                  "exp_dlr": 11287000,
                   "imp_dlr": 5000,
-                  "bal_dlr": 34142000,
-                  "exp_cnt": 477,
-                  "imp_cnt": 63,
+                  "bal_dlr": 11282000,
+                  "exp_cnt": 202,
+                  "imp_cnt": 194,
                   "exp_yoy": null,
                   "imp_yoy": null,
-                  "share_kr_pct": 23.15
+                  "share_kr_pct": 7.65
                 },
                 {
                   "ym": "202505",
                   "label": "25.05",
-                  "exp_dlr": 32451000,
-                  "imp_dlr": 5000,
-                  "bal_dlr": 32446000,
-                  "exp_cnt": 424,
-                  "imp_cnt": 65,
+                  "exp_dlr": 13017000,
+                  "imp_dlr": 4000,
+                  "bal_dlr": 13013000,
+                  "exp_cnt": 230,
+                  "imp_cnt": 182,
                   "exp_yoy": null,
                   "imp_yoy": null,
-                  "share_kr_pct": 23.49
+                  "share_kr_pct": 9.42
                 },
                 {
                   "ym": "202506",
                   "label": "25.06",
-                  "exp_dlr": 34701000,
-                  "imp_dlr": 1000,
-                  "bal_dlr": 34700000,
-                  "exp_cnt": 569,
-                  "imp_cnt": 60,
+                  "exp_dlr": 11172000,
+                  "imp_dlr": 3000,
+                  "bal_dlr": 11169000,
+                  "exp_cnt": 183,
+                  "imp_cnt": 127,
                   "exp_yoy": null,
                   "imp_yoy": null,
-                  "share_kr_pct": 25.54
+                  "share_kr_pct": 8.22
                 },
                 {
                   "ym": "202507",
                   "label": "25.07",
-                  "exp_dlr": 34997000,
-                  "imp_dlr": 1000,
-                  "bal_dlr": 34995000,
-                  "exp_cnt": 392,
-                  "imp_cnt": 54,
+                  "exp_dlr": 13415000,
+                  "imp_dlr": 5000,
+                  "bal_dlr": 13410000,
+                  "exp_cnt": 179,
+                  "imp_cnt": 194,
                   "exp_yoy": null,
                   "imp_yoy": null,
-                  "share_kr_pct": 25.02
+                  "share_kr_pct": 9.59
                 },
                 {
                   "ym": "202508",
                   "label": "25.08",
-                  "exp_dlr": 35071000,
-                  "imp_dlr": 2000,
-                  "bal_dlr": 35070000,
-                  "exp_cnt": 404,
-                  "imp_cnt": 58,
+                  "exp_dlr": 9547000,
+                  "imp_dlr": 4000,
+                  "bal_dlr": 9542000,
+                  "exp_cnt": 135,
+                  "imp_cnt": 158,
                   "exp_yoy": null,
                   "imp_yoy": null,
-                  "share_kr_pct": 28.58
+                  "share_kr_pct": 7.78
                 },
                 {
                   "ym": "202509",
                   "label": "25.09",
-                  "exp_dlr": 41578000,
-                  "imp_dlr": 8000,
-                  "bal_dlr": 41571000,
-                  "exp_cnt": 578,
-                  "imp_cnt": 67,
+                  "exp_dlr": 12466000,
+                  "imp_dlr": 5000,
+                  "bal_dlr": 12461000,
+                  "exp_cnt": 150,
+                  "imp_cnt": 185,
                   "exp_yoy": null,
                   "imp_yoy": null,
-                  "share_kr_pct": 26.64
+                  "share_kr_pct": 7.99
                 },
                 {
                   "ym": "202510",
                   "label": "25.10",
-                  "exp_dlr": 36513000,
-                  "imp_dlr": 3000,
-                  "bal_dlr": 36510000,
-                  "exp_cnt": 460,
-                  "imp_cnt": 80,
+                  "exp_dlr": 8431000,
+                  "imp_dlr": 4000,
+                  "bal_dlr": 8427000,
+                  "exp_cnt": 118,
+                  "imp_cnt": 166,
                   "exp_yoy": null,
                   "imp_yoy": null,
-                  "share_kr_pct": 26.59
+                  "share_kr_pct": 6.14
                 },
                 {
                   "ym": "202511",
                   "label": "25.11",
-                  "exp_dlr": 34548000,
-                  "imp_dlr": 2000,
-                  "bal_dlr": 34546000,
-                  "exp_cnt": 458,
-                  "imp_cnt": 74,
+                  "exp_dlr": 7464000,
+                  "imp_dlr": 39000,
+                  "bal_dlr": 7425000,
+                  "exp_cnt": 101,
+                  "imp_cnt": 178,
                   "exp_yoy": null,
                   "imp_yoy": null,
-                  "share_kr_pct": 25.83
+                  "share_kr_pct": 5.58
                 },
                 {
                   "ym": "202512",
                   "label": "25.12",
-                  "exp_dlr": 43011000,
-                  "imp_dlr": 2000,
-                  "bal_dlr": 43009000,
-                  "exp_cnt": 654,
-                  "imp_cnt": 79,
+                  "exp_dlr": 7680000,
+                  "imp_dlr": 38000,
+                  "bal_dlr": 7642000,
+                  "exp_cnt": 126,
+                  "imp_cnt": 163,
                   "exp_yoy": null,
                   "imp_yoy": null,
-                  "share_kr_pct": 28.56
+                  "share_kr_pct": 5.1
                 },
                 {
                   "ym": "202601",
                   "label": "26.01",
-                  "exp_dlr": 40918000,
-                  "imp_dlr": 5000,
-                  "bal_dlr": 40913000,
-                  "exp_cnt": 727,
-                  "imp_cnt": 92,
-                  "exp_yoy": 60.6,
-                  "imp_yoy": 150.0,
-                  "share_kr_pct": 29.39
+                  "exp_dlr": 7172000,
+                  "imp_dlr": 6000,
+                  "bal_dlr": 7165000,
+                  "exp_cnt": 63,
+                  "imp_cnt": 208,
+                  "exp_yoy": -27.8,
+                  "imp_yoy": 20.0,
+                  "share_kr_pct": 5.15
                 },
                 {
                   "ym": "202602",
                   "label": "26.02",
-                  "exp_dlr": 43347000,
-                  "imp_dlr": 1000,
-                  "bal_dlr": 43345000,
-                  "exp_cnt": 766,
-                  "imp_cnt": 69,
-                  "exp_yoy": 52.3,
-                  "imp_yoy": -50.0,
-                  "share_kr_pct": 28.83
+                  "exp_dlr": 7412000,
+                  "imp_dlr": 50000,
+                  "bal_dlr": 7362000,
+                  "exp_cnt": 81,
+                  "imp_cnt": 172,
+                  "exp_yoy": -30.5,
+                  "imp_yoy": 1150.0,
+                  "share_kr_pct": 4.93
                 },
                 {
                   "ym": "202603",
                   "label": "26.03",
-                  "exp_dlr": 51506000,
-                  "imp_dlr": 3000,
-                  "bal_dlr": 51503000,
-                  "exp_cnt": 819,
-                  "imp_cnt": 86,
-                  "exp_yoy": 85.7,
-                  "imp_yoy": 50.0,
-                  "share_kr_pct": 29.19
+                  "exp_dlr": 11760000,
+                  "imp_dlr": 79000,
+                  "bal_dlr": 11681000,
+                  "exp_cnt": 156,
+                  "imp_cnt": 225,
+                  "exp_yoy": 19.1,
+                  "imp_yoy": 1480.0,
+                  "share_kr_pct": 6.67
                 },
                 {
                   "ym": "202604",
                   "label": "26.04",
-                  "exp_dlr": 54143000,
-                  "imp_dlr": 5000,
-                  "bal_dlr": 54138000,
-                  "exp_cnt": 774,
-                  "imp_cnt": 86,
-                  "exp_yoy": 58.6,
-                  "imp_yoy": 0.0,
-                  "share_kr_pct": 27.28
+                  "exp_dlr": 12199000,
+                  "imp_dlr": 6000,
+                  "bal_dlr": 12193000,
+                  "exp_cnt": 174,
+                  "imp_cnt": 228,
+                  "exp_yoy": 8.1,
+                  "imp_yoy": 20.0,
+                  "share_kr_pct": 6.15
                 },
                 {
                   "ym": "202605",
                   "label": "26.05",
-                  "exp_dlr": 50580000,
-                  "imp_dlr": 2000,
-                  "bal_dlr": 50578000,
-                  "exp_cnt": 740,
-                  "imp_cnt": 81,
-                  "exp_yoy": 55.9,
-                  "imp_yoy": -60.0,
-                  "share_kr_pct": 30.92
+                  "exp_dlr": 11106000,
+                  "imp_dlr": 5000,
+                  "bal_dlr": 11101000,
+                  "exp_cnt": 144,
+                  "imp_cnt": 217,
+                  "exp_yoy": -14.7,
+                  "imp_yoy": 25.0,
+                  "share_kr_pct": 6.79
                 },
                 {
                   "ym": "202606",
                   "label": "26.06",
-                  "exp_dlr": 53794000,
-                  "imp_dlr": 1000,
-                  "bal_dlr": 53793000,
-                  "exp_cnt": 846,
-                  "imp_cnt": 67,
-                  "exp_yoy": 55.0,
-                  "imp_yoy": 0.0,
-                  "share_kr_pct": 30.76
+                  "exp_dlr": 12768000,
+                  "imp_dlr": 42000,
+                  "bal_dlr": 12726000,
+                  "exp_cnt": 133,
+                  "imp_cnt": 171,
+                  "exp_yoy": 14.3,
+                  "imp_yoy": 1300.0,
+                  "share_kr_pct": 7.3
                 },
                 {
                   "ym": "202607",
                   "label": "26.07",
-                  "exp_dlr": 39375000,
-                  "imp_dlr": 5000,
-                  "bal_dlr": 39370000,
-                  "exp_cnt": 668,
-                  "imp_cnt": 78,
-                  "exp_yoy": 12.5,
-                  "imp_yoy": 400.0,
-                  "share_kr_pct": 24.43
+                  "exp_dlr": 7516000,
+                  "imp_dlr": 43000,
+                  "bal_dlr": 7474000,
+                  "exp_cnt": 128,
+                  "imp_cnt": 185,
+                  "exp_yoy": -44.0,
+                  "imp_yoy": 760.0,
+                  "share_kr_pct": 4.66
                 },
                 {
                   "ym": "202608",
                   "label": "26.08",
-                  "exp_dlr": 53174000,
-                  "imp_dlr": 2000,
-                  "bal_dlr": 53171000,
-                  "exp_cnt": 697,
-                  "imp_cnt": 95,
-                  "exp_yoy": 51.6,
-                  "imp_yoy": 0.0,
-                  "share_kr_pct": 31.79
+                  "exp_dlr": 10336000,
+                  "imp_dlr": 41000,
+                  "bal_dlr": 10295000,
+                  "exp_cnt": 159,
+                  "imp_cnt": 173,
+                  "exp_yoy": 8.3,
+                  "imp_yoy": 925.0,
+                  "share_kr_pct": 6.18
                 },
                 {
                   "ym": "202609",
                   "label": "26.09",
-                  "exp_dlr": 64023000,
-                  "imp_dlr": 2000,
-                  "bal_dlr": 64021000,
-                  "exp_cnt": 942,
-                  "imp_cnt": 88,
-                  "exp_yoy": 54.0,
-                  "imp_yoy": -75.0,
-                  "share_kr_pct": 35.34
+                  "exp_dlr": 10667000,
+                  "imp_dlr": 5000,
+                  "bal_dlr": 10661000,
+                  "exp_cnt": 133,
+                  "imp_cnt": 216,
+                  "exp_yoy": -14.4,
+                  "imp_yoy": 0.0,
+                  "share_kr_pct": 5.89
                 },
                 {
                   "ym": "202610",
                   "label": "26.10",
-                  "exp_dlr": 63771000,
-                  "imp_dlr": 4000,
-                  "bal_dlr": 63767000,
-                  "exp_cnt": 852,
-                  "imp_cnt": 93,
-                  "exp_yoy": 74.7,
-                  "imp_yoy": 33.3,
-                  "share_kr_pct": 34.68
+                  "exp_dlr": 12083000,
+                  "imp_dlr": 6000,
+                  "bal_dlr": 12077000,
+                  "exp_cnt": 159,
+                  "imp_cnt": 242,
+                  "exp_yoy": 43.3,
+                  "imp_yoy": 50.0,
+                  "share_kr_pct": 6.57
                 },
                 {
                   "ym": "202611",
                   "label": "26.11",
-                  "exp_dlr": 56911000,
-                  "imp_dlr": 2000,
-                  "bal_dlr": 56910000,
-                  "exp_cnt": 842,
-                  "imp_cnt": 92,
-                  "exp_yoy": 64.7,
-                  "imp_yoy": 0.0,
-                  "share_kr_pct": 32.37
+                  "exp_dlr": 10639000,
+                  "imp_dlr": 7000,
+                  "bal_dlr": 10633000,
+                  "exp_cnt": 117,
+                  "imp_cnt": 331,
+                  "exp_yoy": 42.5,
+                  "imp_yoy": -82.1,
+                  "share_kr_pct": 6.05
                 }
               ],
               "alignment": {
                 "quarters_count": 7,
-                "pearson_r": 0.918,
-                "r2": 0.843,
-                "pearson_r_lead1": 0.905,
-                "qoq_corr_r": 0.839,
-                "qoq_r2": 0.704,
-                "yoy_match_count": 3,
+                "pearson_r": 0.134,
+                "r2": 0.018,
+                "pearson_r_lead1": -0.081,
+                "qoq_corr_r": 0.718,
+                "qoq_r2": 0.516,
+                "yoy_match_count": 1,
                 "yoy_total": 3,
-                "yoy_match_pct": 100.0,
+                "yoy_match_pct": 33.3,
                 "qoq_match_count": 5,
                 "qoq_total": 6,
                 "qoq_match_pct": 83.3,
@@ -32610,21 +32610,13 @@
                   "label": "26.Q4*",
                   "months_count": 2,
                   "months_label": "26.10~11 (2개월)",
-                  "exp_dlr": 120682000,
-                  "prev_exp_dlr": 71061000,
-                  "exp_yoy": 69.8,
-                  "exp_qoq": 15.6,
+                  "exp_dlr": 22722000,
+                  "prev_exp_dlr": 15895000,
+                  "exp_yoy": 43.0,
+                  "exp_qoq": 19.5,
                   "prev_q_period": "2026Q3"
                 },
-                "regression": {
-                  "slope": 1.631,
-                  "intercept": 214.5,
-                  "r2": 0.843,
-                  "mape_pct": 3.72,
-                  "est_q_exp_musd": 181.0,
-                  "est_rev_eok": 509.7,
-                  "est_rev_qoq": 15.8
-                },
+                "regression": null,
                 "quarterly_rows": [
                   {
                     "period": "2025Q1",
@@ -32632,7 +32624,7 @@
                     "fullLabel": "2025년 1분기",
                     "months_count": 3,
                     "is_partial": false,
-                    "exp_dlr": 81673000,
+                    "exp_dlr": 30479000,
                     "exp_yoy": null,
                     "exp_qoq": null,
                     "revenue": 35713624590,
@@ -32647,9 +32639,9 @@
                     "fullLabel": "2025년 2분기",
                     "months_count": 3,
                     "is_partial": false,
-                    "exp_dlr": 101299000,
+                    "exp_dlr": 35476000,
                     "exp_yoy": null,
-                    "exp_qoq": 24.0,
+                    "exp_qoq": 16.4,
                     "revenue": 38133542260,
                     "rev_yoy": 32.3,
                     "rev_qoq": 6.8,
@@ -32662,14 +32654,14 @@
                     "fullLabel": "2025년 3분기",
                     "months_count": 3,
                     "is_partial": false,
-                    "exp_dlr": 111646000,
+                    "exp_dlr": 35428000,
                     "exp_yoy": null,
-                    "exp_qoq": 10.2,
+                    "exp_qoq": -0.1,
                     "revenue": 39023139940,
                     "rev_yoy": 35.2,
                     "rev_qoq": 2.3,
                     "yoy_match": null,
-                    "qoq_match": true
+                    "qoq_match": false
                   },
                   {
                     "period": "2025Q4",
@@ -32677,14 +32669,14 @@
                     "fullLabel": "2025년 4분기",
                     "months_count": 3,
                     "is_partial": false,
-                    "exp_dlr": 114072000,
+                    "exp_dlr": 23575000,
                     "exp_yoy": null,
-                    "exp_qoq": 2.2,
+                    "exp_qoq": -33.5,
                     "revenue": 38066974340,
                     "rev_yoy": 9.9,
                     "rev_qoq": -2.5,
                     "yoy_match": null,
-                    "qoq_match": false
+                    "qoq_match": true
                   },
                   {
                     "period": "2026Q1",
@@ -32692,13 +32684,13 @@
                     "fullLabel": "2026년 1분기",
                     "months_count": 3,
                     "is_partial": false,
-                    "exp_dlr": 135771000,
-                    "exp_yoy": 66.2,
-                    "exp_qoq": 19.0,
+                    "exp_dlr": 26344000,
+                    "exp_yoy": -13.6,
+                    "exp_qoq": 11.7,
                     "revenue": 45470713840,
                     "rev_yoy": 27.3,
                     "rev_qoq": 19.4,
-                    "yoy_match": true,
+                    "yoy_match": false,
                     "qoq_match": true
                   },
                   {
@@ -32707,9 +32699,9 @@
                     "fullLabel": "2026년 2분기",
                     "months_count": 3,
                     "is_partial": false,
-                    "exp_dlr": 158517000,
-                    "exp_yoy": 56.5,
-                    "exp_qoq": 16.8,
+                    "exp_dlr": 36073000,
+                    "exp_yoy": 1.7,
+                    "exp_qoq": 36.9,
                     "revenue": 49922511694,
                     "rev_yoy": 30.9,
                     "rev_qoq": 9.8,
@@ -32722,13 +32714,13 @@
                     "fullLabel": "2026년 3분기",
                     "months_count": 3,
                     "is_partial": false,
-                    "exp_dlr": 156572000,
-                    "exp_yoy": 40.2,
-                    "exp_qoq": -1.2,
+                    "exp_dlr": 28519000,
+                    "exp_yoy": -19.5,
+                    "exp_qoq": -20.9,
                     "revenue": 44022634569,
                     "rev_yoy": 12.8,
                     "rev_qoq": -11.8,
-                    "yoy_match": true,
+                    "yoy_match": false,
                     "qoq_match": true
                   },
                   {
@@ -32738,9 +32730,9 @@
                     "months_count": 2,
                     "months_label": "26.10~11 (2개월)",
                     "is_partial": true,
-                    "exp_dlr": 120682000,
-                    "exp_yoy": 69.8,
-                    "exp_qoq": 15.6,
+                    "exp_dlr": 22722000,
+                    "exp_yoy": 43.0,
+                    "exp_qoq": 19.5,
                     "revenue": null,
                     "rev_yoy": null,
                     "rev_qoq": null,
@@ -32773,233 +32765,233 @@
           ],
           "latest_ym": "202611",
           "latest_label": "26.11",
-          "latest_exp": 56911000,
-          "latest_yoy": 64.7,
-          "latest_cnt": 842,
-          "rec12_exp": 614553000,
-          "rec12_imp": 34000,
-          "rec12_bal": 614519000,
-          "rec12_cnt": 9327,
-          "rec12_exp_yoy": 68.1,
+          "latest_exp": 10639000,
+          "latest_yoy": 42.5,
+          "latest_cnt": 117,
+          "rec12_exp": 121338000,
+          "rec12_imp": 328000,
+          "rec12_bal": 121010000,
+          "rec12_cnt": 1573,
+          "rec12_exp_yoy": 3.5,
           "monthly": [
             {
               "ym": "202501",
               "label": "25.01",
-              "exp_dlr": 25472000,
-              "imp_dlr": 2000,
-              "bal_dlr": 25470000,
+              "exp_dlr": 9934000,
+              "imp_dlr": 5000,
+              "bal_dlr": 9929000,
               "exp_yoy": null,
-              "exp_cnt": 406
+              "exp_cnt": 144
             },
             {
               "ym": "202502",
               "label": "25.02",
-              "exp_dlr": 28467000,
-              "imp_dlr": 2000,
-              "bal_dlr": 28465000,
+              "exp_dlr": 10667000,
+              "imp_dlr": 4000,
+              "bal_dlr": 10663000,
               "exp_yoy": null,
-              "exp_cnt": 333
+              "exp_cnt": 188
             },
             {
               "ym": "202503",
               "label": "25.03",
-              "exp_dlr": 27734000,
-              "imp_dlr": 2000,
-              "bal_dlr": 27732000,
+              "exp_dlr": 9878000,
+              "imp_dlr": 5000,
+              "bal_dlr": 9872000,
               "exp_yoy": null,
-              "exp_cnt": 346
+              "exp_cnt": 177
             },
             {
               "ym": "202504",
               "label": "25.04",
-              "exp_dlr": 34147000,
+              "exp_dlr": 11287000,
               "imp_dlr": 5000,
-              "bal_dlr": 34142000,
+              "bal_dlr": 11282000,
               "exp_yoy": null,
-              "exp_cnt": 477
+              "exp_cnt": 202
             },
             {
               "ym": "202505",
               "label": "25.05",
-              "exp_dlr": 32451000,
-              "imp_dlr": 5000,
-              "bal_dlr": 32446000,
+              "exp_dlr": 13017000,
+              "imp_dlr": 4000,
+              "bal_dlr": 13013000,
               "exp_yoy": null,
-              "exp_cnt": 424
+              "exp_cnt": 230
             },
             {
               "ym": "202506",
               "label": "25.06",
-              "exp_dlr": 34701000,
-              "imp_dlr": 1000,
-              "bal_dlr": 34700000,
+              "exp_dlr": 11172000,
+              "imp_dlr": 3000,
+              "bal_dlr": 11169000,
               "exp_yoy": null,
-              "exp_cnt": 569
+              "exp_cnt": 183
             },
             {
               "ym": "202507",
               "label": "25.07",
-              "exp_dlr": 34997000,
-              "imp_dlr": 1000,
-              "bal_dlr": 34995000,
+              "exp_dlr": 13415000,
+              "imp_dlr": 5000,
+              "bal_dlr": 13410000,
               "exp_yoy": null,
-              "exp_cnt": 392
+              "exp_cnt": 179
             },
             {
               "ym": "202508",
               "label": "25.08",
-              "exp_dlr": 35071000,
-              "imp_dlr": 2000,
-              "bal_dlr": 35070000,
+              "exp_dlr": 9547000,
+              "imp_dlr": 4000,
+              "bal_dlr": 9542000,
               "exp_yoy": null,
-              "exp_cnt": 404
+              "exp_cnt": 135
             },
             {
               "ym": "202509",
               "label": "25.09",
-              "exp_dlr": 41578000,
-              "imp_dlr": 8000,
-              "bal_dlr": 41571000,
+              "exp_dlr": 12466000,
+              "imp_dlr": 5000,
+              "bal_dlr": 12461000,
               "exp_yoy": null,
-              "exp_cnt": 578
+              "exp_cnt": 150
             },
             {
               "ym": "202510",
               "label": "25.10",
-              "exp_dlr": 36513000,
-              "imp_dlr": 3000,
-              "bal_dlr": 36510000,
+              "exp_dlr": 8431000,
+              "imp_dlr": 4000,
+              "bal_dlr": 8427000,
               "exp_yoy": null,
-              "exp_cnt": 460
+              "exp_cnt": 118
             },
             {
               "ym": "202511",
               "label": "25.11",
-              "exp_dlr": 34548000,
-              "imp_dlr": 2000,
-              "bal_dlr": 34546000,
+              "exp_dlr": 7464000,
+              "imp_dlr": 39000,
+              "bal_dlr": 7425000,
               "exp_yoy": null,
-              "exp_cnt": 458
+              "exp_cnt": 101
             },
             {
               "ym": "202512",
               "label": "25.12",
-              "exp_dlr": 43011000,
-              "imp_dlr": 2000,
-              "bal_dlr": 43009000,
+              "exp_dlr": 7680000,
+              "imp_dlr": 38000,
+              "bal_dlr": 7642000,
               "exp_yoy": null,
-              "exp_cnt": 654
+              "exp_cnt": 126
             },
             {
               "ym": "202601",
               "label": "26.01",
-              "exp_dlr": 40918000,
-              "imp_dlr": 5000,
-              "bal_dlr": 40913000,
-              "exp_yoy": 60.6,
-              "exp_cnt": 727
+              "exp_dlr": 7172000,
+              "imp_dlr": 6000,
+              "bal_dlr": 7165000,
+              "exp_yoy": -27.8,
+              "exp_cnt": 63
             },
             {
               "ym": "202602",
               "label": "26.02",
-              "exp_dlr": 43347000,
-              "imp_dlr": 1000,
-              "bal_dlr": 43345000,
-              "exp_yoy": 52.3,
-              "exp_cnt": 766
+              "exp_dlr": 7412000,
+              "imp_dlr": 50000,
+              "bal_dlr": 7362000,
+              "exp_yoy": -30.5,
+              "exp_cnt": 81
             },
             {
               "ym": "202603",
               "label": "26.03",
-              "exp_dlr": 51506000,
-              "imp_dlr": 3000,
-              "bal_dlr": 51503000,
-              "exp_yoy": 85.7,
-              "exp_cnt": 819
+              "exp_dlr": 11760000,
+              "imp_dlr": 79000,
+              "bal_dlr": 11681000,
+              "exp_yoy": 19.1,
+              "exp_cnt": 156
             },
             {
               "ym": "202604",
               "label": "26.04",
-              "exp_dlr": 54143000,
-              "imp_dlr": 5000,
-              "bal_dlr": 54138000,
-              "exp_yoy": 58.6,
-              "exp_cnt": 774
+              "exp_dlr": 12199000,
+              "imp_dlr": 6000,
+              "bal_dlr": 12193000,
+              "exp_yoy": 8.1,
+              "exp_cnt": 174
             },
             {
               "ym": "202605",
               "label": "26.05",
-              "exp_dlr": 50580000,
-              "imp_dlr": 2000,
-              "bal_dlr": 50578000,
-              "exp_yoy": 55.9,
-              "exp_cnt": 740
+              "exp_dlr": 11106000,
+              "imp_dlr": 5000,
+              "bal_dlr": 11101000,
+              "exp_yoy": -14.7,
+              "exp_cnt": 144
             },
             {
               "ym": "202606",
               "label": "26.06",
-              "exp_dlr": 53794000,
-              "imp_dlr": 1000,
-              "bal_dlr": 53793000,
-              "exp_yoy": 55.0,
-              "exp_cnt": 846
+              "exp_dlr": 12768000,
+              "imp_dlr": 42000,
+              "bal_dlr": 12726000,
+              "exp_yoy": 14.3,
+              "exp_cnt": 133
             },
             {
               "ym": "202607",
               "label": "26.07",
-              "exp_dlr": 39375000,
-              "imp_dlr": 5000,
-              "bal_dlr": 39370000,
-              "exp_yoy": 12.5,
-              "exp_cnt": 668
+              "exp_dlr": 7516000,
+              "imp_dlr": 43000,
+              "bal_dlr": 7474000,
+              "exp_yoy": -44.0,
+              "exp_cnt": 128
             },
             {
               "ym": "202608",
               "label": "26.08",
-              "exp_dlr": 53174000,
-              "imp_dlr": 2000,
-              "bal_dlr": 53171000,
-              "exp_yoy": 51.6,
-              "exp_cnt": 697
+              "exp_dlr": 10336000,
+              "imp_dlr": 41000,
+              "bal_dlr": 10295000,
+              "exp_yoy": 8.3,
+              "exp_cnt": 159
             },
             {
               "ym": "202609",
               "label": "26.09",
-              "exp_dlr": 64023000,
-              "imp_dlr": 2000,
-              "bal_dlr": 64021000,
-              "exp_yoy": 54.0,
-              "exp_cnt": 942
+              "exp_dlr": 10667000,
+              "imp_dlr": 5000,
+              "bal_dlr": 10661000,
+              "exp_yoy": -14.4,
+              "exp_cnt": 133
             },
             {
               "ym": "202610",
               "label": "26.10",
-              "exp_dlr": 63771000,
-              "imp_dlr": 4000,
-              "bal_dlr": 63767000,
-              "exp_yoy": 74.7,
-              "exp_cnt": 852
+              "exp_dlr": 12083000,
+              "imp_dlr": 6000,
+              "bal_dlr": 12077000,
+              "exp_yoy": 43.3,
+              "exp_cnt": 159
             },
             {
               "ym": "202611",
               "label": "26.11",
-              "exp_dlr": 56911000,
-              "imp_dlr": 2000,
-              "bal_dlr": 56910000,
-              "exp_yoy": 64.7,
-              "exp_cnt": 842
+              "exp_dlr": 10639000,
+              "imp_dlr": 7000,
+              "bal_dlr": 10633000,
+              "exp_yoy": 42.5,
+              "exp_cnt": 117
             }
           ],
           "alignment": {
             "quarters_count": 7,
-            "pearson_r": 0.918,
-            "r2": 0.843,
-            "pearson_r_lead1": 0.905,
-            "qoq_corr_r": 0.839,
-            "qoq_r2": 0.704,
-            "yoy_match_count": 3,
+            "pearson_r": 0.134,
+            "r2": 0.018,
+            "pearson_r_lead1": -0.081,
+            "qoq_corr_r": 0.718,
+            "qoq_r2": 0.516,
+            "yoy_match_count": 1,
             "yoy_total": 3,
-            "yoy_match_pct": 100.0,
+            "yoy_match_pct": 33.3,
             "qoq_match_count": 5,
             "qoq_total": 6,
             "qoq_match_pct": 83.3,
@@ -33009,21 +33001,13 @@
               "label": "26.Q4*",
               "months_count": 2,
               "months_label": "26.10~11 (2개월)",
-              "exp_dlr": 120682000,
-              "prev_exp_dlr": 71061000,
-              "exp_yoy": 69.8,
-              "exp_qoq": 15.6,
+              "exp_dlr": 22722000,
+              "prev_exp_dlr": 15895000,
+              "exp_yoy": 43.0,
+              "exp_qoq": 19.5,
               "prev_q_period": "2026Q3"
             },
-            "regression": {
-              "slope": 1.631,
-              "intercept": 214.5,
-              "r2": 0.843,
-              "mape_pct": 3.72,
-              "est_q_exp_musd": 181.0,
-              "est_rev_eok": 509.7,
-              "est_rev_qoq": 15.8
-            },
+            "regression": null,
             "quarterly_rows": [
               {
                 "period": "2025Q1",
@@ -33031,7 +33015,7 @@
                 "fullLabel": "2025년 1분기",
                 "months_count": 3,
                 "is_partial": false,
-                "exp_dlr": 81673000,
+                "exp_dlr": 30479000,
                 "exp_yoy": null,
                 "exp_qoq": null,
                 "revenue": 35713624590,
@@ -33046,9 +33030,9 @@
                 "fullLabel": "2025년 2분기",
                 "months_count": 3,
                 "is_partial": false,
-                "exp_dlr": 101299000,
+                "exp_dlr": 35476000,
                 "exp_yoy": null,
-                "exp_qoq": 24.0,
+                "exp_qoq": 16.4,
                 "revenue": 38133542260,
                 "rev_yoy": 32.3,
                 "rev_qoq": 6.8,
@@ -33061,14 +33045,14 @@
                 "fullLabel": "2025년 3분기",
                 "months_count": 3,
                 "is_partial": false,
-                "exp_dlr": 111646000,
+                "exp_dlr": 35428000,
                 "exp_yoy": null,
-                "exp_qoq": 10.2,
+                "exp_qoq": -0.1,
                 "revenue": 39023139940,
                 "rev_yoy": 35.2,
                 "rev_qoq": 2.3,
                 "yoy_match": null,
-                "qoq_match": true
+                "qoq_match": false
               },
               {
                 "period": "2025Q4",
@@ -33076,14 +33060,14 @@
                 "fullLabel": "2025년 4분기",
                 "months_count": 3,
                 "is_partial": false,
-                "exp_dlr": 114072000,
+                "exp_dlr": 23575000,
                 "exp_yoy": null,
-                "exp_qoq": 2.2,
+                "exp_qoq": -33.5,
                 "revenue": 38066974340,
                 "rev_yoy": 9.9,
                 "rev_qoq": -2.5,
                 "yoy_match": null,
-                "qoq_match": false
+                "qoq_match": true
               },
               {
                 "period": "2026Q1",
@@ -33091,13 +33075,13 @@
                 "fullLabel": "2026년 1분기",
                 "months_count": 3,
                 "is_partial": false,
-                "exp_dlr": 135771000,
-                "exp_yoy": 66.2,
-                "exp_qoq": 19.0,
+                "exp_dlr": 26344000,
+                "exp_yoy": -13.6,
+                "exp_qoq": 11.7,
                 "revenue": 45470713840,
                 "rev_yoy": 27.3,
                 "rev_qoq": 19.4,
-                "yoy_match": true,
+                "yoy_match": false,
                 "qoq_match": true
               },
               {
@@ -33106,9 +33090,9 @@
                 "fullLabel": "2026년 2분기",
                 "months_count": 3,
                 "is_partial": false,
-                "exp_dlr": 158517000,
-                "exp_yoy": 56.5,
-                "exp_qoq": 16.8,
+                "exp_dlr": 36073000,
+                "exp_yoy": 1.7,
+                "exp_qoq": 36.9,
                 "revenue": 49922511694,
                 "rev_yoy": 30.9,
                 "rev_qoq": 9.8,
@@ -33121,13 +33105,13 @@
                 "fullLabel": "2026년 3분기",
                 "months_count": 3,
                 "is_partial": false,
-                "exp_dlr": 156572000,
-                "exp_yoy": 40.2,
-                "exp_qoq": -1.2,
+                "exp_dlr": 28519000,
+                "exp_yoy": -19.5,
+                "exp_qoq": -20.9,
                 "revenue": 44022634569,
                 "rev_yoy": 12.8,
                 "rev_qoq": -11.8,
-                "yoy_match": true,
+                "yoy_match": false,
                 "qoq_match": true
               },
               {
@@ -33137,9 +33121,9 @@
                 "months_count": 2,
                 "months_label": "26.10~11 (2개월)",
                 "is_partial": true,
-                "exp_dlr": 120682000,
-                "exp_yoy": 69.8,
-                "exp_qoq": 15.6,
+                "exp_dlr": 22722000,
+                "exp_yoy": 43.0,
+                "exp_qoq": 19.5,
                 "revenue": null,
                 "rev_yoy": null,
                 "rev_qoq": null,
@@ -33165,233 +33149,233 @@
             ],
             "latest_ym": "202611",
             "latest_label": "26.11",
-            "latest_exp": 56911000,
-            "latest_yoy": 64.7,
-            "latest_cnt": 842,
-            "rec12_exp": 614553000,
-            "rec12_imp": 34000,
-            "rec12_bal": 614519000,
-            "rec12_cnt": 9327,
-            "rec12_exp_yoy": 68.1,
+            "latest_exp": 10639000,
+            "latest_yoy": 42.5,
+            "latest_cnt": 117,
+            "rec12_exp": 121338000,
+            "rec12_imp": 328000,
+            "rec12_bal": 121010000,
+            "rec12_cnt": 1573,
+            "rec12_exp_yoy": 3.5,
             "monthly": [
               {
                 "ym": "202501",
                 "label": "25.01",
-                "exp_dlr": 25472000,
-                "imp_dlr": 2000,
-                "bal_dlr": 25470000,
+                "exp_dlr": 9934000,
+                "imp_dlr": 5000,
+                "bal_dlr": 9929000,
                 "exp_yoy": null,
-                "exp_cnt": 406
+                "exp_cnt": 144
               },
               {
                 "ym": "202502",
                 "label": "25.02",
-                "exp_dlr": 28467000,
-                "imp_dlr": 2000,
-                "bal_dlr": 28465000,
+                "exp_dlr": 10667000,
+                "imp_dlr": 4000,
+                "bal_dlr": 10663000,
                 "exp_yoy": null,
-                "exp_cnt": 333
+                "exp_cnt": 188
               },
               {
                 "ym": "202503",
                 "label": "25.03",
-                "exp_dlr": 27734000,
-                "imp_dlr": 2000,
-                "bal_dlr": 27732000,
+                "exp_dlr": 9878000,
+                "imp_dlr": 5000,
+                "bal_dlr": 9872000,
                 "exp_yoy": null,
-                "exp_cnt": 346
+                "exp_cnt": 177
               },
               {
                 "ym": "202504",
                 "label": "25.04",
-                "exp_dlr": 34147000,
+                "exp_dlr": 11287000,
                 "imp_dlr": 5000,
-                "bal_dlr": 34142000,
+                "bal_dlr": 11282000,
                 "exp_yoy": null,
-                "exp_cnt": 477
+                "exp_cnt": 202
               },
               {
                 "ym": "202505",
                 "label": "25.05",
-                "exp_dlr": 32451000,
-                "imp_dlr": 5000,
-                "bal_dlr": 32446000,
+                "exp_dlr": 13017000,
+                "imp_dlr": 4000,
+                "bal_dlr": 13013000,
                 "exp_yoy": null,
-                "exp_cnt": 424
+                "exp_cnt": 230
               },
               {
                 "ym": "202506",
                 "label": "25.06",
-                "exp_dlr": 34701000,
-                "imp_dlr": 1000,
-                "bal_dlr": 34700000,
+                "exp_dlr": 11172000,
+                "imp_dlr": 3000,
+                "bal_dlr": 11169000,
                 "exp_yoy": null,
-                "exp_cnt": 569
+                "exp_cnt": 183
               },
               {
                 "ym": "202507",
                 "label": "25.07",
-                "exp_dlr": 34997000,
-                "imp_dlr": 1000,
-                "bal_dlr": 34995000,
+                "exp_dlr": 13415000,
+                "imp_dlr": 5000,
+                "bal_dlr": 13410000,
                 "exp_yoy": null,
-                "exp_cnt": 392
+                "exp_cnt": 179
               },
               {
                 "ym": "202508",
                 "label": "25.08",
-                "exp_dlr": 35071000,
-                "imp_dlr": 2000,
-                "bal_dlr": 35070000,
+                "exp_dlr": 9547000,
+                "imp_dlr": 4000,
+                "bal_dlr": 9542000,
                 "exp_yoy": null,
-                "exp_cnt": 404
+                "exp_cnt": 135
               },
               {
                 "ym": "202509",
                 "label": "25.09",
-                "exp_dlr": 41578000,
-                "imp_dlr": 8000,
-                "bal_dlr": 41571000,
+                "exp_dlr": 12466000,
+                "imp_dlr": 5000,
+                "bal_dlr": 12461000,
                 "exp_yoy": null,
-                "exp_cnt": 578
+                "exp_cnt": 150
               },
               {
                 "ym": "202510",
                 "label": "25.10",
-                "exp_dlr": 36513000,
-                "imp_dlr": 3000,
-                "bal_dlr": 36510000,
+                "exp_dlr": 8431000,
+                "imp_dlr": 4000,
+                "bal_dlr": 8427000,
                 "exp_yoy": null,
-                "exp_cnt": 460
+                "exp_cnt": 118
               },
               {
                 "ym": "202511",
                 "label": "25.11",
-                "exp_dlr": 34548000,
-                "imp_dlr": 2000,
-                "bal_dlr": 34546000,
+                "exp_dlr": 7464000,
+                "imp_dlr": 39000,
+                "bal_dlr": 7425000,
                 "exp_yoy": null,
-                "exp_cnt": 458
+                "exp_cnt": 101
               },
               {
                 "ym": "202512",
                 "label": "25.12",
-                "exp_dlr": 43011000,
-                "imp_dlr": 2000,
-                "bal_dlr": 43009000,
+                "exp_dlr": 7680000,
+                "imp_dlr": 38000,
+                "bal_dlr": 7642000,
                 "exp_yoy": null,
-                "exp_cnt": 654
+                "exp_cnt": 126
               },
               {
                 "ym": "202601",
                 "label": "26.01",
-                "exp_dlr": 40918000,
-                "imp_dlr": 5000,
-                "bal_dlr": 40913000,
-                "exp_yoy": 60.6,
-                "exp_cnt": 727
+                "exp_dlr": 7172000,
+                "imp_dlr": 6000,
+                "bal_dlr": 7165000,
+                "exp_yoy": -27.8,
+                "exp_cnt": 63
               },
               {
                 "ym": "202602",
                 "label": "26.02",
-                "exp_dlr": 43347000,
-                "imp_dlr": 1000,
-                "bal_dlr": 43345000,
-                "exp_yoy": 52.3,
-                "exp_cnt": 766
+                "exp_dlr": 7412000,
+                "imp_dlr": 50000,
+                "bal_dlr": 7362000,
+                "exp_yoy": -30.5,
+                "exp_cnt": 81
               },
               {
                 "ym": "202603",
                 "label": "26.03",
-                "exp_dlr": 51506000,
-                "imp_dlr": 3000,
-                "bal_dlr": 51503000,
-                "exp_yoy": 85.7,
-                "exp_cnt": 819
+                "exp_dlr": 11760000,
+                "imp_dlr": 79000,
+                "bal_dlr": 11681000,
+                "exp_yoy": 19.1,
+                "exp_cnt": 156
               },
               {
                 "ym": "202604",
                 "label": "26.04",
-                "exp_dlr": 54143000,
-                "imp_dlr": 5000,
-                "bal_dlr": 54138000,
-                "exp_yoy": 58.6,
-                "exp_cnt": 774
+                "exp_dlr": 12199000,
+                "imp_dlr": 6000,
+                "bal_dlr": 12193000,
+                "exp_yoy": 8.1,
+                "exp_cnt": 174
               },
               {
                 "ym": "202605",
                 "label": "26.05",
-                "exp_dlr": 50580000,
-                "imp_dlr": 2000,
-                "bal_dlr": 50578000,
-                "exp_yoy": 55.9,
-                "exp_cnt": 740
+                "exp_dlr": 11106000,
+                "imp_dlr": 5000,
+                "bal_dlr": 11101000,
+                "exp_yoy": -14.7,
+                "exp_cnt": 144
               },
               {
                 "ym": "202606",
                 "label": "26.06",
-                "exp_dlr": 53794000,
-                "imp_dlr": 1000,
-                "bal_dlr": 53793000,
-                "exp_yoy": 55.0,
-                "exp_cnt": 846
+                "exp_dlr": 12768000,
+                "imp_dlr": 42000,
+                "bal_dlr": 12726000,
+                "exp_yoy": 14.3,
+                "exp_cnt": 133
               },
               {
                 "ym": "202607",
                 "label": "26.07",
-                "exp_dlr": 39375000,
-                "imp_dlr": 5000,
-                "bal_dlr": 39370000,
-                "exp_yoy": 12.5,
-                "exp_cnt": 668
+                "exp_dlr": 7516000,
+                "imp_dlr": 43000,
+                "bal_dlr": 7474000,
+                "exp_yoy": -44.0,
+                "exp_cnt": 128
               },
               {
                 "ym": "202608",
                 "label": "26.08",
-                "exp_dlr": 53174000,
-                "imp_dlr": 2000,
-                "bal_dlr": 53171000,
-                "exp_yoy": 51.6,
-                "exp_cnt": 697
+                "exp_dlr": 10336000,
+                "imp_dlr": 41000,
+                "bal_dlr": 10295000,
+                "exp_yoy": 8.3,
+                "exp_cnt": 159
               },
               {
                 "ym": "202609",
                 "label": "26.09",
-                "exp_dlr": 64023000,
-                "imp_dlr": 2000,
-                "bal_dlr": 64021000,
-                "exp_yoy": 54.0,
-                "exp_cnt": 942
+                "exp_dlr": 10667000,
+                "imp_dlr": 5000,
+                "bal_dlr": 10661000,
+                "exp_yoy": -14.4,
+                "exp_cnt": 133
               },
               {
                 "ym": "202610",
                 "label": "26.10",
-                "exp_dlr": 63771000,
-                "imp_dlr": 4000,
-                "bal_dlr": 63767000,
-                "exp_yoy": 74.7,
-                "exp_cnt": 852
+                "exp_dlr": 12083000,
+                "imp_dlr": 6000,
+                "bal_dlr": 12077000,
+                "exp_yoy": 43.3,
+                "exp_cnt": 159
               },
               {
                 "ym": "202611",
                 "label": "26.11",
-                "exp_dlr": 56911000,
-                "imp_dlr": 2000,
-                "bal_dlr": 56910000,
-                "exp_yoy": 64.7,
-                "exp_cnt": 842
+                "exp_dlr": 10639000,
+                "imp_dlr": 7000,
+                "bal_dlr": 10633000,
+                "exp_yoy": 42.5,
+                "exp_cnt": 117
               }
             ],
             "alignment": {
               "quarters_count": 7,
-              "pearson_r": 0.918,
-              "r2": 0.843,
-              "pearson_r_lead1": 0.905,
-              "qoq_corr_r": 0.839,
-              "qoq_r2": 0.704,
-              "yoy_match_count": 3,
+              "pearson_r": 0.134,
+              "r2": 0.018,
+              "pearson_r_lead1": -0.081,
+              "qoq_corr_r": 0.718,
+              "qoq_r2": 0.516,
+              "yoy_match_count": 1,
               "yoy_total": 3,
-              "yoy_match_pct": 100.0,
+              "yoy_match_pct": 33.3,
               "qoq_match_count": 5,
               "qoq_total": 6,
               "qoq_match_pct": 83.3,
@@ -33401,21 +33385,13 @@
                 "label": "26.Q4*",
                 "months_count": 2,
                 "months_label": "26.10~11 (2개월)",
-                "exp_dlr": 120682000,
-                "prev_exp_dlr": 71061000,
-                "exp_yoy": 69.8,
-                "exp_qoq": 15.6,
+                "exp_dlr": 22722000,
+                "prev_exp_dlr": 15895000,
+                "exp_yoy": 43.0,
+                "exp_qoq": 19.5,
                 "prev_q_period": "2026Q3"
               },
-              "regression": {
-                "slope": 1.631,
-                "intercept": 214.5,
-                "r2": 0.843,
-                "mape_pct": 3.72,
-                "est_q_exp_musd": 181.0,
-                "est_rev_eok": 509.7,
-                "est_rev_qoq": 15.8
-              },
+              "regression": null,
               "quarterly_rows": [
                 {
                   "period": "2025Q1",
@@ -33423,7 +33399,7 @@
                   "fullLabel": "2025년 1분기",
                   "months_count": 3,
                   "is_partial": false,
-                  "exp_dlr": 81673000,
+                  "exp_dlr": 30479000,
                   "exp_yoy": null,
                   "exp_qoq": null,
                   "revenue": 35713624590,
@@ -33438,9 +33414,9 @@
                   "fullLabel": "2025년 2분기",
                   "months_count": 3,
                   "is_partial": false,
-                  "exp_dlr": 101299000,
+                  "exp_dlr": 35476000,
                   "exp_yoy": null,
-                  "exp_qoq": 24.0,
+                  "exp_qoq": 16.4,
                   "revenue": 38133542260,
                   "rev_yoy": 32.3,
                   "rev_qoq": 6.8,
@@ -33453,14 +33429,14 @@
                   "fullLabel": "2025년 3분기",
                   "months_count": 3,
                   "is_partial": false,
-                  "exp_dlr": 111646000,
+                  "exp_dlr": 35428000,
                   "exp_yoy": null,
-                  "exp_qoq": 10.2,
+                  "exp_qoq": -0.1,
                   "revenue": 39023139940,
                   "rev_yoy": 35.2,
                   "rev_qoq": 2.3,
                   "yoy_match": null,
-                  "qoq_match": true
+                  "qoq_match": false
                 },
                 {
                   "period": "2025Q4",
@@ -33468,14 +33444,14 @@
                   "fullLabel": "2025년 4분기",
                   "months_count": 3,
                   "is_partial": false,
-                  "exp_dlr": 114072000,
+                  "exp_dlr": 23575000,
                   "exp_yoy": null,
-                  "exp_qoq": 2.2,
+                  "exp_qoq": -33.5,
                   "revenue": 38066974340,
                   "rev_yoy": 9.9,
                   "rev_qoq": -2.5,
                   "yoy_match": null,
-                  "qoq_match": false
+                  "qoq_match": true
                 },
                 {
                   "period": "2026Q1",
@@ -33483,13 +33459,13 @@
                   "fullLabel": "2026년 1분기",
                   "months_count": 3,
                   "is_partial": false,
-                  "exp_dlr": 135771000,
-                  "exp_yoy": 66.2,
-                  "exp_qoq": 19.0,
+                  "exp_dlr": 26344000,
+                  "exp_yoy": -13.6,
+                  "exp_qoq": 11.7,
                   "revenue": 45470713840,
                   "rev_yoy": 27.3,
                   "rev_qoq": 19.4,
-                  "yoy_match": true,
+                  "yoy_match": false,
                   "qoq_match": true
                 },
                 {
@@ -33498,9 +33474,9 @@
                   "fullLabel": "2026년 2분기",
                   "months_count": 3,
                   "is_partial": false,
-                  "exp_dlr": 158517000,
-                  "exp_yoy": 56.5,
-                  "exp_qoq": 16.8,
+                  "exp_dlr": 36073000,
+                  "exp_yoy": 1.7,
+                  "exp_qoq": 36.9,
                   "revenue": 49922511694,
                   "rev_yoy": 30.9,
                   "rev_qoq": 9.8,
@@ -33513,13 +33489,13 @@
                   "fullLabel": "2026년 3분기",
                   "months_count": 3,
                   "is_partial": false,
-                  "exp_dlr": 156572000,
-                  "exp_yoy": 40.2,
-                  "exp_qoq": -1.2,
+                  "exp_dlr": 28519000,
+                  "exp_yoy": -19.5,
+                  "exp_qoq": -20.9,
                   "revenue": 44022634569,
                   "rev_yoy": 12.8,
                   "rev_qoq": -11.8,
-                  "yoy_match": true,
+                  "yoy_match": false,
                   "qoq_match": true
                 },
                 {
@@ -33529,9 +33505,9 @@
                   "months_count": 2,
                   "months_label": "26.10~11 (2개월)",
                   "is_partial": true,
-                  "exp_dlr": 120682000,
-                  "exp_yoy": 69.8,
-                  "exp_qoq": 15.6,
+                  "exp_dlr": 22722000,
+                  "exp_yoy": 43.0,
+                  "exp_qoq": 19.5,
                   "revenue": null,
                   "rev_yoy": null,
                   "rev_qoq": null,
@@ -33545,244 +33521,244 @@
         ],
         "channels": [
           {
-            "id": "snd_miryang_1902",
+            "id": "snd_iksan_1902",
             "kind": "channel",
             "group": "국내 라면 납품 (삼양)",
-            "label": "경남 밀양시 · 라면",
-            "detail": "삼양 밀양 1·2공장 (불닭 글로벌 수출 핵심 거점)",
+            "label": "전북 익산시 · 라면",
+            "detail": "삼양 익산공장 면류 수출 (가동률 119%)",
             "hs_code": "190230",
             "source": "sigungu",
-            "role_badge": "수출 주력",
+            "role_badge": "국내 면류",
             "countries": [],
             "latest_ym": "202611",
             "latest_label": "26.11",
-            "latest_exp": 56911000,
-            "latest_yoy": 64.7,
-            "latest_cnt": 842,
-            "rec12_exp": 614553000,
-            "rec12_imp": 34000,
-            "rec12_bal": 614519000,
-            "rec12_cnt": 9327,
-            "rec12_exp_yoy": 68.1,
+            "latest_exp": 10639000,
+            "latest_yoy": 42.5,
+            "latest_cnt": 117,
+            "rec12_exp": 121338000,
+            "rec12_imp": 328000,
+            "rec12_bal": 121010000,
+            "rec12_cnt": 1573,
+            "rec12_exp_yoy": 3.5,
             "monthly": [
               {
                 "ym": "202501",
                 "label": "25.01",
-                "exp_dlr": 25472000,
-                "imp_dlr": 2000,
-                "bal_dlr": 25470000,
+                "exp_dlr": 9934000,
+                "imp_dlr": 5000,
+                "bal_dlr": 9929000,
                 "exp_yoy": null,
-                "exp_cnt": 406
+                "exp_cnt": 144
               },
               {
                 "ym": "202502",
                 "label": "25.02",
-                "exp_dlr": 28467000,
-                "imp_dlr": 2000,
-                "bal_dlr": 28465000,
+                "exp_dlr": 10667000,
+                "imp_dlr": 4000,
+                "bal_dlr": 10663000,
                 "exp_yoy": null,
-                "exp_cnt": 333
+                "exp_cnt": 188
               },
               {
                 "ym": "202503",
                 "label": "25.03",
-                "exp_dlr": 27734000,
-                "imp_dlr": 2000,
-                "bal_dlr": 27732000,
+                "exp_dlr": 9878000,
+                "imp_dlr": 5000,
+                "bal_dlr": 9872000,
                 "exp_yoy": null,
-                "exp_cnt": 346
+                "exp_cnt": 177
               },
               {
                 "ym": "202504",
                 "label": "25.04",
-                "exp_dlr": 34147000,
+                "exp_dlr": 11287000,
                 "imp_dlr": 5000,
-                "bal_dlr": 34142000,
+                "bal_dlr": 11282000,
                 "exp_yoy": null,
-                "exp_cnt": 477
+                "exp_cnt": 202
               },
               {
                 "ym": "202505",
                 "label": "25.05",
-                "exp_dlr": 32451000,
-                "imp_dlr": 5000,
-                "bal_dlr": 32446000,
+                "exp_dlr": 13017000,
+                "imp_dlr": 4000,
+                "bal_dlr": 13013000,
                 "exp_yoy": null,
-                "exp_cnt": 424
+                "exp_cnt": 230
               },
               {
                 "ym": "202506",
                 "label": "25.06",
-                "exp_dlr": 34701000,
-                "imp_dlr": 1000,
-                "bal_dlr": 34700000,
+                "exp_dlr": 11172000,
+                "imp_dlr": 3000,
+                "bal_dlr": 11169000,
                 "exp_yoy": null,
-                "exp_cnt": 569
+                "exp_cnt": 183
               },
               {
                 "ym": "202507",
                 "label": "25.07",
-                "exp_dlr": 34997000,
-                "imp_dlr": 1000,
-                "bal_dlr": 34995000,
+                "exp_dlr": 13415000,
+                "imp_dlr": 5000,
+                "bal_dlr": 13410000,
                 "exp_yoy": null,
-                "exp_cnt": 392
+                "exp_cnt": 179
               },
               {
                 "ym": "202508",
                 "label": "25.08",
-                "exp_dlr": 35071000,
-                "imp_dlr": 2000,
-                "bal_dlr": 35070000,
+                "exp_dlr": 9547000,
+                "imp_dlr": 4000,
+                "bal_dlr": 9542000,
                 "exp_yoy": null,
-                "exp_cnt": 404
+                "exp_cnt": 135
               },
               {
                 "ym": "202509",
                 "label": "25.09",
-                "exp_dlr": 41578000,
-                "imp_dlr": 8000,
-                "bal_dlr": 41571000,
+                "exp_dlr": 12466000,
+                "imp_dlr": 5000,
+                "bal_dlr": 12461000,
                 "exp_yoy": null,
-                "exp_cnt": 578
+                "exp_cnt": 150
               },
               {
                 "ym": "202510",
                 "label": "25.10",
-                "exp_dlr": 36513000,
-                "imp_dlr": 3000,
-                "bal_dlr": 36510000,
+                "exp_dlr": 8431000,
+                "imp_dlr": 4000,
+                "bal_dlr": 8427000,
                 "exp_yoy": null,
-                "exp_cnt": 460
+                "exp_cnt": 118
               },
               {
                 "ym": "202511",
                 "label": "25.11",
-                "exp_dlr": 34548000,
-                "imp_dlr": 2000,
-                "bal_dlr": 34546000,
+                "exp_dlr": 7464000,
+                "imp_dlr": 39000,
+                "bal_dlr": 7425000,
                 "exp_yoy": null,
-                "exp_cnt": 458
+                "exp_cnt": 101
               },
               {
                 "ym": "202512",
                 "label": "25.12",
-                "exp_dlr": 43011000,
-                "imp_dlr": 2000,
-                "bal_dlr": 43009000,
+                "exp_dlr": 7680000,
+                "imp_dlr": 38000,
+                "bal_dlr": 7642000,
                 "exp_yoy": null,
-                "exp_cnt": 654
+                "exp_cnt": 126
               },
               {
                 "ym": "202601",
                 "label": "26.01",
-                "exp_dlr": 40918000,
-                "imp_dlr": 5000,
-                "bal_dlr": 40913000,
-                "exp_yoy": 60.6,
-                "exp_cnt": 727
+                "exp_dlr": 7172000,
+                "imp_dlr": 6000,
+                "bal_dlr": 7165000,
+                "exp_yoy": -27.8,
+                "exp_cnt": 63
               },
               {
                 "ym": "202602",
                 "label": "26.02",
-                "exp_dlr": 43347000,
-                "imp_dlr": 1000,
-                "bal_dlr": 43345000,
-                "exp_yoy": 52.3,
-                "exp_cnt": 766
+                "exp_dlr": 7412000,
+                "imp_dlr": 50000,
+                "bal_dlr": 7362000,
+                "exp_yoy": -30.5,
+                "exp_cnt": 81
               },
               {
                 "ym": "202603",
                 "label": "26.03",
-                "exp_dlr": 51506000,
-                "imp_dlr": 3000,
-                "bal_dlr": 51503000,
-                "exp_yoy": 85.7,
-                "exp_cnt": 819
+                "exp_dlr": 11760000,
+                "imp_dlr": 79000,
+                "bal_dlr": 11681000,
+                "exp_yoy": 19.1,
+                "exp_cnt": 156
               },
               {
                 "ym": "202604",
                 "label": "26.04",
-                "exp_dlr": 54143000,
-                "imp_dlr": 5000,
-                "bal_dlr": 54138000,
-                "exp_yoy": 58.6,
-                "exp_cnt": 774
+                "exp_dlr": 12199000,
+                "imp_dlr": 6000,
+                "bal_dlr": 12193000,
+                "exp_yoy": 8.1,
+                "exp_cnt": 174
               },
               {
                 "ym": "202605",
                 "label": "26.05",
-                "exp_dlr": 50580000,
-                "imp_dlr": 2000,
-                "bal_dlr": 50578000,
-                "exp_yoy": 55.9,
-                "exp_cnt": 740
+                "exp_dlr": 11106000,
+                "imp_dlr": 5000,
+                "bal_dlr": 11101000,
+                "exp_yoy": -14.7,
+                "exp_cnt": 144
               },
               {
                 "ym": "202606",
                 "label": "26.06",
-                "exp_dlr": 53794000,
-                "imp_dlr": 1000,
-                "bal_dlr": 53793000,
-                "exp_yoy": 55.0,
-                "exp_cnt": 846
+                "exp_dlr": 12768000,
+                "imp_dlr": 42000,
+                "bal_dlr": 12726000,
+                "exp_yoy": 14.3,
+                "exp_cnt": 133
               },
               {
                 "ym": "202607",
                 "label": "26.07",
-                "exp_dlr": 39375000,
-                "imp_dlr": 5000,
-                "bal_dlr": 39370000,
-                "exp_yoy": 12.5,
-                "exp_cnt": 668
+                "exp_dlr": 7516000,
+                "imp_dlr": 43000,
+                "bal_dlr": 7474000,
+                "exp_yoy": -44.0,
+                "exp_cnt": 128
               },
               {
                 "ym": "202608",
                 "label": "26.08",
-                "exp_dlr": 53174000,
-                "imp_dlr": 2000,
-                "bal_dlr": 53171000,
-                "exp_yoy": 51.6,
-                "exp_cnt": 697
+                "exp_dlr": 10336000,
+                "imp_dlr": 41000,
+                "bal_dlr": 10295000,
+                "exp_yoy": 8.3,
+                "exp_cnt": 159
               },
               {
                 "ym": "202609",
                 "label": "26.09",
-                "exp_dlr": 64023000,
-                "imp_dlr": 2000,
-                "bal_dlr": 64021000,
-                "exp_yoy": 54.0,
-                "exp_cnt": 942
+                "exp_dlr": 10667000,
+                "imp_dlr": 5000,
+                "bal_dlr": 10661000,
+                "exp_yoy": -14.4,
+                "exp_cnt": 133
               },
               {
                 "ym": "202610",
                 "label": "26.10",
-                "exp_dlr": 63771000,
-                "imp_dlr": 4000,
-                "bal_dlr": 63767000,
-                "exp_yoy": 74.7,
-                "exp_cnt": 852
+                "exp_dlr": 12083000,
+                "imp_dlr": 6000,
+                "bal_dlr": 12077000,
+                "exp_yoy": 43.3,
+                "exp_cnt": 159
               },
               {
                 "ym": "202611",
                 "label": "26.11",
-                "exp_dlr": 56911000,
-                "imp_dlr": 2000,
-                "bal_dlr": 56910000,
-                "exp_yoy": 64.7,
-                "exp_cnt": 842
+                "exp_dlr": 10639000,
+                "imp_dlr": 7000,
+                "bal_dlr": 10633000,
+                "exp_yoy": 42.5,
+                "exp_cnt": 117
               }
             ],
             "alignment": {
               "quarters_count": 7,
-              "pearson_r": 0.918,
-              "r2": 0.843,
-              "pearson_r_lead1": 0.905,
-              "qoq_corr_r": 0.839,
-              "qoq_r2": 0.704,
-              "yoy_match_count": 3,
+              "pearson_r": 0.134,
+              "r2": 0.018,
+              "pearson_r_lead1": -0.081,
+              "qoq_corr_r": 0.718,
+              "qoq_r2": 0.516,
+              "yoy_match_count": 1,
               "yoy_total": 3,
-              "yoy_match_pct": 100.0,
+              "yoy_match_pct": 33.3,
               "qoq_match_count": 5,
               "qoq_total": 6,
               "qoq_match_pct": 83.3,
@@ -33792,21 +33768,13 @@
                 "label": "26.Q4*",
                 "months_count": 2,
                 "months_label": "26.10~11 (2개월)",
-                "exp_dlr": 120682000,
-                "prev_exp_dlr": 71061000,
-                "exp_yoy": 69.8,
-                "exp_qoq": 15.6,
+                "exp_dlr": 22722000,
+                "prev_exp_dlr": 15895000,
+                "exp_yoy": 43.0,
+                "exp_qoq": 19.5,
                 "prev_q_period": "2026Q3"
               },
-              "regression": {
-                "slope": 1.631,
-                "intercept": 214.5,
-                "r2": 0.843,
-                "mape_pct": 3.72,
-                "est_q_exp_musd": 181.0,
-                "est_rev_eok": 509.7,
-                "est_rev_qoq": 15.8
-              },
+              "regression": null,
               "quarterly_rows": [
                 {
                   "period": "2025Q1",
@@ -33814,7 +33782,7 @@
                   "fullLabel": "2025년 1분기",
                   "months_count": 3,
                   "is_partial": false,
-                  "exp_dlr": 81673000,
+                  "exp_dlr": 30479000,
                   "exp_yoy": null,
                   "exp_qoq": null,
                   "revenue": 35713624590,
@@ -33829,9 +33797,9 @@
                   "fullLabel": "2025년 2분기",
                   "months_count": 3,
                   "is_partial": false,
-                  "exp_dlr": 101299000,
+                  "exp_dlr": 35476000,
                   "exp_yoy": null,
-                  "exp_qoq": 24.0,
+                  "exp_qoq": 16.4,
                   "revenue": 38133542260,
                   "rev_yoy": 32.3,
                   "rev_qoq": 6.8,
@@ -33844,14 +33812,14 @@
                   "fullLabel": "2025년 3분기",
                   "months_count": 3,
                   "is_partial": false,
-                  "exp_dlr": 111646000,
+                  "exp_dlr": 35428000,
                   "exp_yoy": null,
-                  "exp_qoq": 10.2,
+                  "exp_qoq": -0.1,
                   "revenue": 39023139940,
                   "rev_yoy": 35.2,
                   "rev_qoq": 2.3,
                   "yoy_match": null,
-                  "qoq_match": true
+                  "qoq_match": false
                 },
                 {
                   "period": "2025Q4",
@@ -33859,14 +33827,14 @@
                   "fullLabel": "2025년 4분기",
                   "months_count": 3,
                   "is_partial": false,
-                  "exp_dlr": 114072000,
+                  "exp_dlr": 23575000,
                   "exp_yoy": null,
-                  "exp_qoq": 2.2,
+                  "exp_qoq": -33.5,
                   "revenue": 38066974340,
                   "rev_yoy": 9.9,
                   "rev_qoq": -2.5,
                   "yoy_match": null,
-                  "qoq_match": false
+                  "qoq_match": true
                 },
                 {
                   "period": "2026Q1",
@@ -33874,13 +33842,13 @@
                   "fullLabel": "2026년 1분기",
                   "months_count": 3,
                   "is_partial": false,
-                  "exp_dlr": 135771000,
-                  "exp_yoy": 66.2,
-                  "exp_qoq": 19.0,
+                  "exp_dlr": 26344000,
+                  "exp_yoy": -13.6,
+                  "exp_qoq": 11.7,
                   "revenue": 45470713840,
                   "rev_yoy": 27.3,
                   "rev_qoq": 19.4,
-                  "yoy_match": true,
+                  "yoy_match": false,
                   "qoq_match": true
                 },
                 {
@@ -33889,9 +33857,9 @@
                   "fullLabel": "2026년 2분기",
                   "months_count": 3,
                   "is_partial": false,
-                  "exp_dlr": 158517000,
-                  "exp_yoy": 56.5,
-                  "exp_qoq": 16.8,
+                  "exp_dlr": 36073000,
+                  "exp_yoy": 1.7,
+                  "exp_qoq": 36.9,
                   "revenue": 49922511694,
                   "rev_yoy": 30.9,
                   "rev_qoq": 9.8,
@@ -33904,13 +33872,13 @@
                   "fullLabel": "2026년 3분기",
                   "months_count": 3,
                   "is_partial": false,
-                  "exp_dlr": 156572000,
-                  "exp_yoy": 40.2,
-                  "exp_qoq": -1.2,
+                  "exp_dlr": 28519000,
+                  "exp_yoy": -19.5,
+                  "exp_qoq": -20.9,
                   "revenue": 44022634569,
                   "rev_yoy": 12.8,
                   "rev_qoq": -11.8,
-                  "yoy_match": true,
+                  "yoy_match": false,
                   "qoq_match": true
                 },
                 {
@@ -33920,9 +33888,9 @@
                   "months_count": 2,
                   "months_label": "26.10~11 (2개월)",
                   "is_partial": true,
-                  "exp_dlr": 120682000,
-                  "exp_yoy": 69.8,
-                  "exp_qoq": 15.6,
+                  "exp_dlr": 22722000,
+                  "exp_yoy": 43.0,
+                  "exp_qoq": 19.5,
                   "revenue": null,
                   "rev_yoy": null,
                   "rev_qoq": null,
@@ -33949,16 +33917,16 @@
         "best_channel_id": "snd_3hubs_ramen",
         "best_region_label": "★ 삼양 3개 거점 라면 합계 (밀양+원주+익산)",
         "months_count": 23,
-        "rec12_exp": 614553000,
-        "rec12_exp_yoy": 68.1,
-        "pearson_r": 0.918,
-        "r2": 0.843,
-        "pearson_r_lead1": 0.905,
-        "qoq_corr_r": 0.839,
-        "qoq_r2": 0.704,
-        "yoy_match_count": 3,
+        "rec12_exp": 121338000,
+        "rec12_exp_yoy": 3.5,
+        "pearson_r": 0.134,
+        "r2": 0.018,
+        "pearson_r_lead1": -0.081,
+        "qoq_corr_r": 0.718,
+        "qoq_r2": 0.516,
+        "yoy_match_count": 1,
         "yoy_total": 3,
-        "yoy_match_pct": 100.0,
+        "yoy_match_pct": 33.3,
         "qoq_match_count": 5,
         "qoq_total": 6,
         "qoq_match_pct": 83.3,
@@ -33968,21 +33936,13 @@
           "label": "26.Q4*",
           "months_count": 2,
           "months_label": "26.10~11 (2개월)",
-          "exp_dlr": 120682000,
-          "prev_exp_dlr": 71061000,
-          "exp_yoy": 69.8,
-          "exp_qoq": 15.6,
+          "exp_dlr": 22722000,
+          "prev_exp_dlr": 15895000,
+          "exp_yoy": 43.0,
+          "exp_qoq": 19.5,
           "prev_q_period": "2026Q3"
         },
-        "regression": {
-          "slope": 1.631,
-          "intercept": 214.5,
-          "r2": 0.843,
-          "mape_pct": 3.72,
-          "est_q_exp_musd": 181.0,
-          "est_rev_eok": 509.7,
-          "est_rev_qoq": 15.8
-        },
+        "regression": null,
         "export_profile": {
           "export_share_pct": 0.0,
           "indirect_high": true,
@@ -34374,7 +34334,7 @@
           "title": "주식시장 변동성에 노출",
           "broker": "신한투자증권",
           "date": "2026-11-12",
-          "views": 6252,
+          "views": 6316,
           "url": "https://m.stock.naver.com/investment/research/company/98060"
         },
         {
@@ -34382,7 +34342,7 @@
           "title": "소외되었던 26년보다 27년이 기대되는 회사",
           "broker": "iM증권",
           "date": "2026-11-12",
-          "views": 6087,
+          "views": 6137,
           "url": "https://m.stock.naver.com/investment/research/company/98053"
         },
         {
@@ -34390,7 +34350,7 @@
           "title": "3Q26 Re: 기대치 하회, 리스크 관리 능력에 초점",
           "broker": "키움증권",
           "date": "2026-11-12",
-          "views": 5428,
+          "views": 5473,
           "url": "https://m.stock.naver.com/investment/research/company/98039"
         },
         {
@@ -34398,7 +34358,7 @@
           "title": "화재가 견인한 2분기 서프",
           "broker": "대신증권",
           "date": "2026-08-14",
-          "views": 14930,
+          "views": 14952,
           "url": "https://m.stock.naver.com/investment/research/company/95633"
         },
         {
@@ -34406,7 +34366,7 @@
           "title": "차별화된 성장세 지속",
           "broker": "미래에셋증권",
           "date": "2026-08-14",
-          "views": 8578,
+          "views": 8599,
           "url": "https://m.stock.naver.com/investment/research/company/95592"
         }
       ],
@@ -37943,7 +37903,7 @@
           "volume": 540648
         }
       ],
-      "updated_at": "2027-01-01T12:00:42",
+      "updated_at": "2027-01-02T02:40:58",
       "sector_profile": {
         "industry_label": "금융·보험·지주",
         "categories": [
@@ -37985,7 +37945,7 @@
           "category": "증권",
           "broker": "유안타증권",
           "date": "2026-12-22",
-          "views": 10223,
+          "views": 10240,
           "url": "https://m.stock.naver.com/research/industry/47634"
         },
         {
@@ -37994,7 +37954,7 @@
           "category": "금융",
           "broker": "iM증권",
           "date": "2026-12-15",
-          "views": 2799,
+          "views": 2812,
           "url": "https://m.stock.naver.com/research/industry/47545"
         },
         {
@@ -38003,7 +37963,7 @@
           "category": "지주회사",
           "broker": "SK증권",
           "date": "2026-12-11",
-          "views": 2927,
+          "views": 2933,
           "url": "https://m.stock.naver.com/research/industry/47494"
         },
         {
@@ -38012,7 +37972,7 @@
           "category": "금융",
           "broker": "메리츠증권",
           "date": "2026-12-08",
-          "views": 2558,
+          "views": 2575,
           "url": "https://m.stock.naver.com/research/industry/47472"
         },
         {
@@ -38021,7 +37981,7 @@
           "category": "지주회사",
           "broker": "키움증권",
           "date": "2026-12-08",
-          "views": 2301,
+          "views": 2307,
           "url": "https://m.stock.naver.com/research/industry/47446"
         },
         {
@@ -38030,7 +37990,7 @@
           "category": "지주회사",
           "broker": "대신증권",
           "date": "2026-12-03",
-          "views": 8597,
+          "views": 8603,
           "url": "https://m.stock.naver.com/research/industry/47384"
         },
         {
@@ -38039,7 +37999,7 @@
           "category": "증권",
           "broker": "하나증권",
           "date": "2026-11-23",
-          "views": 1513,
+          "views": 1519,
           "url": "https://m.stock.naver.com/research/industry/47159"
         },
         {
@@ -38048,7 +38008,7 @@
           "category": "지주회사",
           "broker": "SK증권",
           "date": "2026-11-23",
-          "views": 898,
+          "views": 903,
           "url": "https://m.stock.naver.com/research/industry/47123"
         },
         {
@@ -38057,7 +38017,7 @@
           "category": "보험",
           "broker": "대신증권",
           "date": "2026-12-30",
-          "views": 2035,
+          "views": 2279,
           "url": "https://m.stock.naver.com/research/industry/47700"
         },
         {
@@ -38066,7 +38026,7 @@
           "category": "보험",
           "broker": "하나증권",
           "date": "2026-12-29",
-          "views": 2592,
+          "views": 2773,
           "url": "https://m.stock.naver.com/research/industry/47692"
         },
         {
@@ -38075,7 +38035,7 @@
           "category": "보험",
           "broker": "한화투자증권",
           "date": "2026-12-29",
-          "views": 4750,
+          "views": 4936,
           "url": "https://m.stock.naver.com/research/industry/47690"
         },
         {
@@ -38084,7 +38044,7 @@
           "category": "보험",
           "broker": "하나증권",
           "date": "2026-12-24",
-          "views": 3614,
+          "views": 3629,
           "url": "https://m.stock.naver.com/research/industry/47654"
         },
         {
@@ -38093,7 +38053,7 @@
           "category": "지주회사",
           "broker": "DS투자증권",
           "date": "2026-12-21",
-          "views": 5654,
+          "views": 5663,
           "url": "https://m.stock.naver.com/research/industry/47606"
         },
         {
@@ -38102,7 +38062,7 @@
           "category": "보험",
           "broker": "신한투자증권",
           "date": "2026-12-21",
-          "views": 2135,
+          "views": 2142,
           "url": "https://m.stock.naver.com/research/industry/47600"
         },
         {
@@ -38111,7 +38071,7 @@
           "category": "보험",
           "broker": "한화투자증권",
           "date": "2026-12-18",
-          "views": 9194,
+          "views": 9202,
           "url": "https://m.stock.naver.com/research/industry/47593"
         },
         {
@@ -38120,7 +38080,7 @@
           "category": "금융",
           "broker": "iM증권",
           "date": "2026-12-11",
-          "views": 2145,
+          "views": 2152,
           "url": "https://m.stock.naver.com/research/industry/47496"
         },
         {
@@ -38129,7 +38089,7 @@
           "category": "증권",
           "broker": "하나증권",
           "date": "2026-12-10",
-          "views": 2879,
+          "views": 2885,
           "url": "https://m.stock.naver.com/research/industry/47492"
         },
         {
@@ -38138,7 +38098,7 @@
           "category": "지주회사",
           "broker": "유안타증권",
           "date": "2026-12-09",
-          "views": 10626,
+          "views": 10631,
           "url": "https://m.stock.naver.com/research/industry/47480"
         },
         {
@@ -38147,7 +38107,7 @@
           "category": "보험",
           "broker": "iM증권",
           "date": "2026-12-09",
-          "views": 2413,
+          "views": 2419,
           "url": "https://m.stock.naver.com/research/industry/47475"
         },
         {
@@ -38156,7 +38116,7 @@
           "category": "보험",
           "broker": "신한투자증권",
           "date": "2026-12-08",
-          "views": 2073,
+          "views": 2078,
           "url": "https://m.stock.naver.com/research/industry/47458"
         }
       ],
@@ -38565,7 +38525,7 @@
           "title": "3Q26 Re - 평가손실 확대에 따른 컨센 미스",
           "broker": "하나증권",
           "date": "2026-11-02",
-          "views": 8861,
+          "views": 8916,
           "url": "https://m.stock.naver.com/investment/research/company/97488"
         },
         {
@@ -38573,7 +38533,7 @@
           "title": "괜찮아 배당은 별도 기준이니까",
           "broker": "유안타증권",
           "date": "2026-11-02",
-          "views": 6782,
+          "views": 6837,
           "url": "https://m.stock.naver.com/investment/research/company/97463"
         },
         {
@@ -38581,7 +38541,7 @@
           "title": "3Q26 Review: 2분기 호실적 요인이 역으로 작용",
           "broker": "SK증권",
           "date": "2026-11-02",
-          "views": 5215,
+          "views": 5260,
           "url": "https://m.stock.naver.com/investment/research/company/97422"
         },
         {
@@ -38589,7 +38549,7 @@
           "title": "그래도 영업이익은 선방",
           "broker": "신한투자증권",
           "date": "2026-11-02",
-          "views": 4365,
+          "views": 4395,
           "url": "https://m.stock.naver.com/investment/research/company/97417"
         },
         {
@@ -38597,7 +38557,7 @@
           "title": "3Q26 Review: 거래대금 하락에 법인세를 싸서 드셔보세요",
           "broker": "iM증권",
           "date": "2026-11-02",
-          "views": 4180,
+          "views": 4206,
           "url": "https://m.stock.naver.com/investment/research/company/97393"
         }
       ],
@@ -42124,7 +42084,7 @@
           "volume": 625397
         }
       ],
-      "updated_at": "2027-01-01T12:00:52",
+      "updated_at": "2027-01-02T02:41:13",
       "sector_profile": {
         "industry_label": "증권·금융",
         "categories": [
@@ -42164,7 +42124,7 @@
           "category": "증권",
           "broker": "유안타증권",
           "date": "2026-12-22",
-          "views": 10223,
+          "views": 10240,
           "url": "https://m.stock.naver.com/research/industry/47634"
         },
         {
@@ -42173,7 +42133,7 @@
           "category": "금융",
           "broker": "iM증권",
           "date": "2026-12-15",
-          "views": 2799,
+          "views": 2812,
           "url": "https://m.stock.naver.com/research/industry/47545"
         },
         {
@@ -42182,7 +42142,7 @@
           "category": "증권",
           "broker": "하나증권",
           "date": "2026-12-10",
-          "views": 2879,
+          "views": 2885,
           "url": "https://m.stock.naver.com/research/industry/47492"
         },
         {
@@ -42191,7 +42151,7 @@
           "category": "금융",
           "broker": "메리츠증권",
           "date": "2026-12-08",
-          "views": 2558,
+          "views": 2575,
           "url": "https://m.stock.naver.com/research/industry/47472"
         },
         {
@@ -42200,7 +42160,7 @@
           "category": "증권",
           "broker": "SK증권",
           "date": "2026-12-02",
-          "views": 1714,
+          "views": 1718,
           "url": "https://m.stock.naver.com/research/industry/47348"
         },
         {
@@ -42209,7 +42169,7 @@
           "category": "증권",
           "broker": "키움증권",
           "date": "2026-12-02",
-          "views": 1145,
+          "views": 1151,
           "url": "https://m.stock.naver.com/research/industry/47340"
         },
         {
@@ -42218,7 +42178,7 @@
           "category": "금융",
           "broker": "iM증권",
           "date": "2026-12-11",
-          "views": 2145,
+          "views": 2152,
           "url": "https://m.stock.naver.com/research/industry/47496"
         },
         {
@@ -42227,7 +42187,7 @@
           "category": "증권",
           "broker": "유안타증권",
           "date": "2026-12-03",
-          "views": 8392,
+          "views": 8400,
           "url": "https://m.stock.naver.com/research/industry/47382"
         },
         {
@@ -42236,7 +42196,7 @@
           "category": "증권",
           "broker": "대신증권",
           "date": "2026-12-01",
-          "views": 3075,
+          "views": 3082,
           "url": "https://m.stock.naver.com/research/industry/47331"
         },
         {
@@ -42245,7 +42205,7 @@
           "category": "증권",
           "broker": "하나증권",
           "date": "2026-12-01",
-          "views": 1438,
+          "views": 1444,
           "url": "https://m.stock.naver.com/research/industry/47325"
         },
         {
@@ -42254,7 +42214,7 @@
           "category": "증권",
           "broker": "하나증권",
           "date": "2026-11-23",
-          "views": 1513,
+          "views": 1519,
           "url": "https://m.stock.naver.com/research/industry/47159"
         },
         {
@@ -42263,7 +42223,7 @@
           "category": "증권",
           "broker": "SK증권",
           "date": "2026-11-23",
-          "views": 1485,
+          "views": 1490,
           "url": "https://m.stock.naver.com/research/industry/47151"
         },
         {
@@ -42272,7 +42232,7 @@
           "category": "게임",
           "broker": "IBK투자증권",
           "date": "2026-12-31",
-          "views": 1505,
+          "views": 1921,
           "url": "https://m.stock.naver.com/research/industry/47704"
         },
         {
@@ -42281,7 +42241,7 @@
           "category": "인터넷포탈",
           "broker": "IBK투자증권",
           "date": "2026-12-30",
-          "views": 2905,
+          "views": 3135,
           "url": "https://m.stock.naver.com/research/industry/47694"
         },
         {
@@ -42290,7 +42250,7 @@
           "category": "게임",
           "broker": "IBK투자증권",
           "date": "2026-12-29",
-          "views": 4664,
+          "views": 4836,
           "url": "https://m.stock.naver.com/research/industry/47684"
         },
         {
@@ -42299,7 +42259,7 @@
           "category": "게임",
           "broker": "IBK투자증권",
           "date": "2026-12-28",
-          "views": 3042,
+          "views": 3081,
           "url": "https://m.stock.naver.com/research/industry/47661"
         },
         {
@@ -42308,7 +42268,7 @@
           "category": "음식료",
           "broker": "키움증권",
           "date": "2026-12-28",
-          "views": 3441,
+          "views": 3484,
           "url": "https://m.stock.naver.com/research/industry/47660"
         },
         {
@@ -42317,7 +42277,7 @@
           "category": "기타",
           "broker": "IBK투자증권",
           "date": "2026-12-28",
-          "views": 3361,
+          "views": 3412,
           "url": "https://m.stock.naver.com/research/industry/47658"
         },
         {
@@ -42326,7 +42286,7 @@
           "category": "인터넷포탈",
           "broker": "IBK투자증권",
           "date": "2026-12-24",
-          "views": 8471,
+          "views": 8486,
           "url": "https://m.stock.naver.com/research/industry/47655"
         },
         {
@@ -42335,7 +42295,7 @@
           "category": "인터넷포탈",
           "broker": "IBK투자증권",
           "date": "2026-12-23",
-          "views": 8009,
+          "views": 8015,
           "url": "https://m.stock.naver.com/research/industry/47640"
         }
       ],
@@ -42744,7 +42704,7 @@
           "title": "더멘털 강화와 주주 환원 확대",
           "broker": "DS투자증권",
           "date": "2026-12-23",
-          "views": 5464,
+          "views": 5544,
           "url": "https://m.stock.naver.com/investment/research/company/98893"
         },
         {
@@ -42752,7 +42712,7 @@
           "title": "최선의 공격은 방어다",
           "broker": "신한투자증권",
           "date": "2026-12-14",
-          "views": 9029,
+          "views": 9092,
           "url": "https://m.stock.naver.com/investment/research/company/98761"
         },
         {
@@ -42760,7 +42720,7 @@
           "title": "가격 인상과 밸류업 전략에 주목",
           "broker": "키움증권",
           "date": "2026-12-14",
-          "views": 6681,
+          "views": 6740,
           "url": "https://m.stock.naver.com/investment/research/company/98747"
         },
         {
@@ -42768,7 +42728,7 @@
           "title": "글로벌 수요가 만드는 성장의 선순환",
           "broker": "신한투자증권",
           "date": "2026-11-23",
-          "views": 7202,
+          "views": 7234,
           "url": "https://m.stock.naver.com/investment/research/company/98399"
         },
         {
@@ -42776,7 +42736,7 @@
           "title": "러시아가 이끄는 이익 성장",
           "broker": "유안타증권",
           "date": "2026-10-21",
-          "views": 7021,
+          "views": 7053,
           "url": "https://m.stock.naver.com/investment/research/company/96910"
         }
       ],
@@ -46926,7 +46886,7 @@
           "volume": 205981
         }
       ],
-      "updated_at": "2027-01-01T12:00:58",
+      "updated_at": "2027-01-02T02:41:20",
       "sector_profile": {
         "industry_label": "음식료·제과",
         "categories": [
@@ -47028,7 +46988,7 @@
           "category": "음식료",
           "broker": "키움증권",
           "date": "2026-12-28",
-          "views": 3441,
+          "views": 3484,
           "url": "https://m.stock.naver.com/research/industry/47660"
         },
         {
@@ -47037,7 +46997,7 @@
           "category": "음식료",
           "broker": "키움증권",
           "date": "2026-12-21",
-          "views": 3457,
+          "views": 3461,
           "url": "https://m.stock.naver.com/research/industry/47597"
         },
         {
@@ -47046,7 +47006,7 @@
           "category": "음식료",
           "broker": "하나증권",
           "date": "2026-12-14",
-          "views": 1904,
+          "views": 1912,
           "url": "https://m.stock.naver.com/research/industry/47531"
         },
         {
@@ -47055,7 +47015,7 @@
           "category": "음식료",
           "broker": "키움증권",
           "date": "2026-12-14",
-          "views": 1500,
+          "views": 1505,
           "url": "https://m.stock.naver.com/research/industry/47510"
         },
         {
@@ -47064,7 +47024,7 @@
           "category": "음식료",
           "broker": "메리츠증권",
           "date": "2026-12-08",
-          "views": 2511,
+          "views": 2523,
           "url": "https://m.stock.naver.com/research/industry/47467"
         },
         {
@@ -47073,7 +47033,7 @@
           "category": "음식료",
           "broker": "키움증권",
           "date": "2026-12-07",
-          "views": 2806,
+          "views": 2810,
           "url": "https://m.stock.naver.com/research/industry/47419"
         },
         {
@@ -47082,7 +47042,7 @@
           "category": "음식료",
           "broker": "키움증권",
           "date": "2026-11-30",
-          "views": 1023,
+          "views": 1026,
           "url": "https://m.stock.naver.com/research/industry/47278"
         },
         {
@@ -47091,7 +47051,7 @@
           "category": "음식료",
           "broker": "하나증권",
           "date": "2026-12-18",
-          "views": 2894,
+          "views": 2901,
           "url": "https://m.stock.naver.com/research/industry/47591"
         },
         {
@@ -47100,7 +47060,7 @@
           "category": "음식료",
           "broker": "한화투자증권",
           "date": "2026-12-07",
-          "views": 3745,
+          "views": 3749,
           "url": "https://m.stock.naver.com/research/industry/47437"
         },
         {
@@ -47109,7 +47069,7 @@
           "category": "음식료",
           "broker": "하나증권",
           "date": "2026-12-07",
-          "views": 1821,
+          "views": 1828,
           "url": "https://m.stock.naver.com/research/industry/47425"
         },
         {
@@ -47118,7 +47078,7 @@
           "category": "음식료",
           "broker": "하나증권",
           "date": "2026-12-04",
-          "views": 2236,
+          "views": 2243,
           "url": "https://m.stock.naver.com/research/industry/47396"
         },
         {
@@ -47127,7 +47087,7 @@
           "category": "음식료",
           "broker": "키움증권",
           "date": "2026-11-24",
-          "views": 1314,
+          "views": 1318,
           "url": "https://m.stock.naver.com/research/industry/47179"
         },
         {
@@ -47136,7 +47096,7 @@
           "category": "음식료",
           "broker": "하나증권",
           "date": "2026-11-23",
-          "views": 1085,
+          "views": 1089,
           "url": "https://m.stock.naver.com/research/industry/47137"
         },
         {
@@ -47145,7 +47105,7 @@
           "category": "음식료",
           "broker": "하나증권",
           "date": "2026-11-23",
-          "views": 1034,
+          "views": 1039,
           "url": "https://m.stock.naver.com/research/industry/47135"
         },
         {
@@ -47154,7 +47114,7 @@
           "category": "유틸리티",
           "broker": "신한투자증권",
           "date": "2026-12-28",
-          "views": 2192,
+          "views": 2243,
           "url": "https://m.stock.naver.com/research/industry/47665"
         },
         {
@@ -47163,7 +47123,7 @@
           "category": "조선",
           "broker": "SK증권",
           "date": "2026-12-28",
-          "views": 2430,
+          "views": 2503,
           "url": "https://m.stock.naver.com/research/industry/47659"
         },
         {
@@ -47172,7 +47132,7 @@
           "category": "철강금속",
           "broker": "하나증권",
           "date": "2026-12-21",
-          "views": 2623,
+          "views": 2680,
           "url": "https://m.stock.naver.com/research/industry/47616"
         },
         {
@@ -47181,7 +47141,7 @@
           "category": "기타",
           "broker": "유안타증권",
           "date": "2026-12-15",
-          "views": 5432,
+          "views": 5437,
           "url": "https://m.stock.naver.com/research/industry/47550"
         },
         {
@@ -47190,7 +47150,7 @@
           "category": "철강금속",
           "broker": "하나증권",
           "date": "2026-12-14",
-          "views": 1982,
+          "views": 1989,
           "url": "https://m.stock.naver.com/research/industry/47533"
         },
         {
@@ -47199,7 +47159,7 @@
           "category": "자동차",
           "broker": "하나증권",
           "date": "2026-12-11",
-          "views": 7120,
+          "views": 7125,
           "url": "https://m.stock.naver.com/research/industry/47503"
         }
       ],
@@ -47208,7 +47168,7 @@
           "hs_code": "190590",
           "label": "비스킷·스낵·과자류 (주력 제과)",
           "hs_desc": "빵",
-          "updated_at": "2027-01-01T12:01:24",
+          "updated_at": "2027-01-02T02:41:50",
           "latest_ym": "202611",
           "rec12_exp": 482465202,
           "rec12_imp": 504408335,
@@ -47721,7 +47681,7 @@
           "hs_code": "180690",
           "label": "초콜릿과자·파이류 (초코파이 업황)",
           "hs_desc": "초콜릿과 초콜릿 과자",
-          "updated_at": "2027-01-01T12:01:21",
+          "updated_at": "2027-01-02T02:41:46",
           "latest_ym": "202611",
           "rec12_exp": 30128967,
           "rec12_imp": 185221666,
